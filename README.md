@@ -8,6 +8,17 @@ A single static executable that serves the CUDA Toolkit documentation to MCP cli
 
 Download the archive for your platform from the GitHub Release (`linux_amd64` tar.gz or `windows_amd64` zip), verify it against `SHA256SUMS`, and put the binary on your `PATH`. Or build: `make build-all` (output in `dist/`).
 
+To put it at `/usr/local/bin/cuda-docs-mcp`:
+
+```bash
+# from a release tarball
+tar -xzf cuda-docs-mcp_<ver>_linux_amd64.tar.gz cuda-docs-mcp
+sudo install -m 755 cuda-docs-mcp /usr/local/bin/cuda-docs-mcp
+
+# or from source
+make build && sudo install -m 755 dist/cuda-docs-mcp /usr/local/bin/cuda-docs-mcp
+```
+
 ## Quick start
 
 ```bash
