@@ -1,4 +1,4 @@
-<img src="logo.svg" alt="cuda-docs-mcp logo" width="96" align="left">
+<img src="logo.svg" alt="cuda-docs-mcp logo" width="96" align="right">
 
 # cuda-docs-mcp
 
