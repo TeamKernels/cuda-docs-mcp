@@ -1,0 +1,721 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en-us" xml:lang="en-us"><head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+      <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+      <meta name="copyright" content="(C) Copyright 2005"/>
+      <meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+      <meta name="DC.Type" content="cppModule"/>
+      <meta name="DC.Title" content="Data types used by CUDA Runtime"/>
+      <meta name="abstract" content=""/>
+      <meta name="description" content=""/>
+      <meta name="DC.Format" content="XHTML"/>
+      <meta name="DC.Identifier" content="group__CUDART__TYPES"/>
+      
+      
+      <title>CUDA Runtime API :: CUDA Toolkit Documentation</title>
+      <!--[if lt IE 9]>
+      <script src="../common/formatting/html5shiv-printshiv.min.js"></script>
+      <![endif]-->
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      <link rel="canonical" href="https://docs.nvidia.com/cuda/cuda-runtime-api/index.html"/>
+      
+   </head>
+   <body>
+      
+      <header id="header"><span id="company">NVIDIA</span><span id="site-title">CUDA Toolkit Documentation</span><form id="search" method="get" action="search">
+            <input type="text" name="search-text"/><fieldset id="search-location">
+               <legend>Search In:</legend>
+               <label><input type="radio" name="search-type" value="site"/>Entire Site</label>
+               <label><input type="radio" name="search-type" value="document"/>Just This Document</label>
+</fieldset>
+            <button type="reset">clear search</button>
+            <button id="submit" type="submit">search</button>
+</form>
+      </header>
+      <div id="site-content">
+         
+         <div id="resize-nav"></div>
+         
+         
+         <div id="contents-container">
+            <div id="breadcrumbs-container">
+               <div id="breadcrumbs">
+<a href="group__CUDART__PROFILER.html" shape="rect">&lt; Previous</a> | <a href="annotated.html" shape="rect">Next &gt;</a>
+</div>
+               <div id="release-info">CUDA Runtime API
+                  (<a href="../pdf/CUDA_Runtime_API.pdf">PDF</a>)
+                  -
+                   
+                  
+                  
+                  v12.6.0
+                  (<a href="https://developer.nvidia.com/cuda-toolkit-archive">older</a>)
+                  -
+                  Last updated August 1, 2024
+                  -
+                  <a href="mailto:CUDAIssues@nvidia.com?subject=CUDA%20Toolkit%20Documentation%20Feedback:%20CUDA%20Runtime%20API">Send Feedback</a>
+</div>
+            </div>
+            <article id="contents">
+               <div class="topic reference apiRef apiPackage cppModule" id="group__CUDART__TYPES">
+<a name="group__CUDART__TYPES" shape="rect">
+                     <!-- --></a><h2 class="topictitle2 cppModule">6.35. Data types used by CUDA Runtime</h2>
+                  <div class="section">
+                     <p></p>
+                  </div>
+                  <h3 class="fake_sectiontitle member_header">Classes</h3>
+                  <dl class="members"></dl>
+                  <h3 class="fake_sectiontitle member_header">Defines</h3>
+                  <dl class="members"><dt>
+<span class="member_type">#define </span><span class="member_name"><a href="#group__CUDART__TYPES_1ged347a89ec289c787faa116b851708fc" shape="rect">cudaStreamDefault</a> 0x00</span>
+</dt>
+                     <dd class="shortdesc">
+<span></span><span class="desc"></span>
+</dd>
+                     <dt>
+<span class="member_type">#define </span><span class="member_name"><a href="#group__CUDART__TYPES_1g5dbd11a1723d9f5938a133cedbc525e3" shape="rect">cudaStreamNonBlocking</a> 0x01</span>
+</dt>
+                     <dd class="shortdesc">
+<span></span><span class="desc"></span>
+</dd>
+                     </dl>
+                  <h3 class="fake_sectiontitle member_header">Typedefs</h3>
+                  <dl class="members"><dt>
+<span class="member_type">typedef <a href="group__CUDART__TYPES.html#group__CUDART__TYPES_1g3f51e3575c2178246db0a94a430e0038" shape="rect" title="">enumcudaError</a> </span><span class="member_name"><a href="#group__CUDART__TYPES_1gf599e5b8b829ce7db0f5216928f6ecb6" shape="rect">cudaError_t</a></span>
+</dt>
+                     <dd class="shortdesc">
+<span></span><span class="desc"></span>
+</dd>
+                     <dt>
+<span class="member_type">typedef CUstream_st *  </span><span class="member_name"><a href="#group__CUDART__TYPES_1ge15d9c8b7a240312b533d6122558085a" shape="rect">cudaStream_t</a></span>
+</dt>
+                     <dd class="shortdesc">
+<span></span><span class="desc"></span>
+</dd>
+                     </dl>
+                  <h3 class="fake_sectiontitle member_header">Enumerations</h3>
+                  <dl class="members"><dt>
+<span class="member_type">enum </span><span class="member_name"><a href="#group__CUDART__TYPES_1g3f51e3575c2178246db0a94a430e0038" shape="rect">cudaError</a></span>
+</dt>
+                     <dd class="shortdesc">
+<span></span><span class="desc"></span>
+</dd>
+                     <dt>
+<span class="member_type">enum </span><span class="member_name"><a href="#group__CUDART__TYPES_1g18fa99055ee694244a270e4d5101e95b" shape="rect">cudaMemcpyKind</a></span>
+</dt>
+                     <dd class="shortdesc">
+<span></span><span class="desc"></span>
+</dd>
+                     </dl>
+                  <div class="description">
+                     <h3 class="sectiontitle">Defines</h3>
+                     <dl class="description"><dt class="description">
+<a id="group__CUDART__TYPES_1ged347a89ec289c787faa116b851708fc" name="group__CUDART__TYPES_1ged347a89ec289c787faa116b851708fc" shape="rect">
+                              <!-- --></a><span>#define cudaStreamDefault 0x00</span>
+</dt>
+                        <dd class="description">
+                           <div class="section">
+                              <p>Default stream flag </p>
+                           </div>
+                        </dd>
+                        <dt class="description">
+<a id="group__CUDART__TYPES_1g5dbd11a1723d9f5938a133cedbc525e3" name="group__CUDART__TYPES_1g5dbd11a1723d9f5938a133cedbc525e3" shape="rect">
+                              <!-- --></a><span>#define cudaStreamNonBlocking 0x01</span>
+</dt>
+                        <dd class="description">
+                           <div class="section">
+                              <p>Stream does not synchronize with stream 0 (the NULL stream) </p>
+                           </div>
+                        </dd>
+                        </dl>
+                  </div>
+                  <div class="description">
+                     <h3 class="sectiontitle">Typedefs</h3>
+                     <dl class="description"><dt class="description">
+<a id="group__CUDART__TYPES_1gf599e5b8b829ce7db0f5216928f6ecb6" name="group__CUDART__TYPES_1gf599e5b8b829ce7db0f5216928f6ecb6" shape="rect">
+                              <!-- --></a><span>typedef <a href="group__CUDART__TYPES.html#group__CUDART__TYPES_1g3f51e3575c2178246db0a94a430e0038" shape="rect" title="">enumcudaError</a> cudaError_t</span>
+</dt>
+                        <dd class="description">
+                           <div class="section">
+                              <p> CUDA Error types </p>
+                           </div>
+                        </dd>
+                        <dt class="description">
+<a id="group__CUDART__TYPES_1ge15d9c8b7a240312b533d6122558085a" name="group__CUDART__TYPES_1ge15d9c8b7a240312b533d6122558085a" shape="rect">
+                              <!-- --></a><span>typedef CUstream_st *  cudaStream_t</span>
+</dt>
+                        <dd class="description">
+                           <div class="section">
+                              <p> CUDA stream </p>
+                           </div>
+                        </dd>
+                        </dl>
+                  </div>
+                  <div class="description">
+                     <h3 class="sectiontitle">Enumerations</h3>
+                     <dl class="description"><dt class="description">
+<a id="group__CUDART__TYPES_1g3f51e3575c2178246db0a94a430e0038" name="group__CUDART__TYPES_1g3f51e3575c2178246db0a94a430e0038" shape="rect">
+                              <!-- --></a><span>enum cudaError</span>
+</dt>
+                        <dd class="description">
+                           <div class="section">
+                              <p>CUDA error types </p>
+                           </div>
+                           <div class="enum-members">
+                              <h6 class="enumerator_header">
+                                 Values
+                                 
+                              </h6>
+                              <dl class="enumerator">
+                                 <dt><span class="enum-member-name-def">cudaSuccess = <span class="ph ph apiData">0</span></span></dt>
+                                 <dd>The API call returned with no errors. In the case of query calls, this also means that the operation being queried is complete
+                                    (see <a class="xref" href="group__CUDART__EVENT.html#group__CUDART__EVENT_1g2bf738909b4a059023537eaa29d8a5b7" shape="rect" title="Queries an event&#39;s status.">cudaEventQuery()</a> and <a class="xref" href="group__CUDART__STREAM.html#group__CUDART__STREAM_1g2021adeb17905c7ec2a3c1bf125c5435" shape="rect" title="Queries an asynchronous stream for completion status.">cudaStreamQuery()</a>). 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorInvalidValue = <span class="ph ph apiData">1</span></span></dt>
+                                 <dd>This indicates that one or more of the parameters passed to the API call is not within an acceptable range of values. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorMemoryAllocation = <span class="ph ph apiData">2</span></span></dt>
+                                 <dd>The API call failed because it was unable to allocate enough memory or other resources to perform the requested operation.
+                                    
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorInitializationError = <span class="ph ph apiData">3</span></span></dt>
+                                 <dd>The API call failed because the CUDA driver and runtime could not be initialized. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorCudartUnloading = <span class="ph ph apiData">4</span></span></dt>
+                                 <dd>This indicates that a CUDA Runtime API call cannot be executed because it is being called during process shut down, at a point
+                                    in time after CUDA driver has been unloaded. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorProfilerDisabled = <span class="ph ph apiData">5</span></span></dt>
+                                 <dd>This indicates profiler is not initialized for this run. This can happen when the application is running with external profiling
+                                    tools like visual profiler. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorProfilerNotInitialized = <span class="ph ph apiData">6</span></span></dt>
+                                 <dd>
+                                    <h6 class="deprecated_header"><a class="xref xrefsect-title" href="deprecated.html#deprecated__deprecated_1_deprecated000052" shape="rect">Deprecated</a></h6>
+                                    <p><span class="ph xrefsect-description">This error return is deprecated as of CUDA 5.0. It is no longer an error to attempt to enable/disable the profiling via <a class="xref" href="group__CUDART__PROFILER.html#group__CUDART__PROFILER_1gf536d75bb382356e10e3b4e89f4a5374" shape="rect" title="Enable profiling.">cudaProfilerStart</a> or <a class="xref" href="group__CUDART__PROFILER.html#group__CUDART__PROFILER_1g826922d9d1d0090d4a9a6b8b249cebb5" shape="rect" title="Disable profiling.">cudaProfilerStop</a> without initialization. </span></p>
+                                    <p></p>
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorProfilerAlreadyStarted = <span class="ph ph apiData">7</span></span></dt>
+                                 <dd>
+                                    <h6 class="deprecated_header"><a class="xref xrefsect-title" href="deprecated.html#deprecated__deprecated_1_deprecated000053" shape="rect">Deprecated</a></h6>
+                                    <p><span class="ph xrefsect-description">This error return is deprecated as of CUDA 5.0. It is no longer an error to call <a class="xref" href="group__CUDART__PROFILER.html#group__CUDART__PROFILER_1gf536d75bb382356e10e3b4e89f4a5374" shape="rect" title="Enable profiling.">cudaProfilerStart()</a> when profiling is already enabled. </span></p>
+                                    <p></p>
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorProfilerAlreadyStopped = <span class="ph ph apiData">8</span></span></dt>
+                                 <dd>
+                                    <h6 class="deprecated_header"><a class="xref xrefsect-title" href="deprecated.html#deprecated__deprecated_1_deprecated000054" shape="rect">Deprecated</a></h6>
+                                    <p><span class="ph xrefsect-description">This error return is deprecated as of CUDA 5.0. It is no longer an error to call <a class="xref" href="group__CUDART__PROFILER.html#group__CUDART__PROFILER_1g826922d9d1d0090d4a9a6b8b249cebb5" shape="rect" title="Disable profiling.">cudaProfilerStop()</a> when profiling is already disabled. </span></p>
+                                    <p></p>
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorInvalidConfiguration = <span class="ph ph apiData">9</span></span></dt>
+                                 <dd>This indicates that a kernel launch is requesting resources that can never be satisfied by the current device. Requesting
+                                    more shared memory per block than the device supports will trigger this error, as will requesting too many threads or blocks.
+                                    See <a class="xref" href="structcudaDeviceProp.html#structcudaDeviceProp" shape="rect">cudaDeviceProp</a> for more device limitations. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorInvalidPitchValue = <span class="ph ph apiData">12</span></span></dt>
+                                 <dd>This indicates that one or more of the pitch-related parameters passed to the API call is not within the acceptable range
+                                    for pitch. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorInvalidSymbol = <span class="ph ph apiData">13</span></span></dt>
+                                 <dd>This indicates that the symbol name/identifier passed to the API call is not a valid name or identifier. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorInvalidHostPointer = <span class="ph ph apiData">16</span></span></dt>
+                                 <dd>
+                                    <h6 class="deprecated_header"><a class="xref xrefsect-title" href="deprecated.html#deprecated__deprecated_1_deprecated000055" shape="rect">Deprecated</a></h6>
+                                    <p><span class="ph xrefsect-description">This error return is deprecated as of CUDA 10.1. </span></p>
+                                    <p>This indicates that at least one host pointer passed to the API call is not a valid host pointer. 
+                                       
+                                    </p>
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorInvalidDevicePointer = <span class="ph ph apiData">17</span></span></dt>
+                                 <dd>
+                                    <h6 class="deprecated_header"><a class="xref xrefsect-title" href="deprecated.html#deprecated__deprecated_1_deprecated000056" shape="rect">Deprecated</a></h6>
+                                    <p><span class="ph xrefsect-description">This error return is deprecated as of CUDA 10.1. </span></p>
+                                    <p>This indicates that at least one device pointer passed to the API call is not a valid device pointer. 
+                                       
+                                    </p>
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorInvalidTexture = <span class="ph ph apiData">18</span></span></dt>
+                                 <dd>This indicates that the texture passed to the API call is not a valid texture. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorInvalidTextureBinding = <span class="ph ph apiData">19</span></span></dt>
+                                 <dd>This indicates that the texture binding is not valid. This occurs if you call cudaGetTextureAlignmentOffset() with an unbound
+                                    texture. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorInvalidChannelDescriptor = <span class="ph ph apiData">20</span></span></dt>
+                                 <dd>This indicates that the channel descriptor passed to the API call is not valid. This occurs if the format is not one of the
+                                    formats specified by <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1g8085eac5cb54b4228f3619a60f235119" shape="rect">cudaChannelFormatKind</a>, or if one of the dimensions is invalid. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorInvalidMemcpyDirection = <span class="ph ph apiData">21</span></span></dt>
+                                 <dd>This indicates that the direction of the memcpy passed to the API call is not one of the types specified by <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1g18fa99055ee694244a270e4d5101e95b" shape="rect">cudaMemcpyKind</a>. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorAddressOfConstant = <span class="ph ph apiData">22</span></span></dt>
+                                 <dd>
+                                    <h6 class="deprecated_header"><a class="xref xrefsect-title" href="deprecated.html#deprecated__deprecated_1_deprecated000057" shape="rect">Deprecated</a></h6>
+                                    <p><span class="ph xrefsect-description">This error return is deprecated as of CUDA 3.1. Variables in constant memory may now have their address taken by the runtime
+                                          via <a class="xref" href="group__CUDART__MEMORY.html#group__CUDART__MEMORY_1g4f513be54d3794667c2017146b3d6a2b" shape="rect" title="Finds the address associated with a CUDA symbol.">cudaGetSymbolAddress()</a>. </span></p>
+                                    <p>This indicated that the user has taken the address of a constant variable, which was forbidden up until the CUDA 3.1 release.
+                                       
+                                       
+                                    </p>
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorTextureFetchFailed = <span class="ph ph apiData">23</span></span></dt>
+                                 <dd>
+                                    <h6 class="deprecated_header"><a class="xref xrefsect-title" href="deprecated.html#deprecated__deprecated_1_deprecated000058" shape="rect">Deprecated</a></h6>
+                                    <p><span class="ph xrefsect-description">This error return is deprecated as of CUDA 3.1. Device emulation mode was removed with the CUDA 3.1 release. </span></p>
+                                    <p>This indicated that a texture fetch was not able to be performed. This was previously used for device emulation of texture
+                                       operations. 
+                                       
+                                    </p>
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorTextureNotBound = <span class="ph ph apiData">24</span></span></dt>
+                                 <dd>
+                                    <h6 class="deprecated_header"><a class="xref xrefsect-title" href="deprecated.html#deprecated__deprecated_1_deprecated000059" shape="rect">Deprecated</a></h6>
+                                    <p><span class="ph xrefsect-description">This error return is deprecated as of CUDA 3.1. Device emulation mode was removed with the CUDA 3.1 release. </span></p>
+                                    <p>This indicated that a texture was not bound for access. This was previously used for device emulation of texture operations.
+                                       
+                                       
+                                    </p>
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorSynchronizationError = <span class="ph ph apiData">25</span></span></dt>
+                                 <dd>
+                                    <h6 class="deprecated_header"><a class="xref xrefsect-title" href="deprecated.html#deprecated__deprecated_1_deprecated000060" shape="rect">Deprecated</a></h6>
+                                    <p><span class="ph xrefsect-description">This error return is deprecated as of CUDA 3.1. Device emulation mode was removed with the CUDA 3.1 release. </span></p>
+                                    <p>This indicated that a synchronization operation had failed. This was previously used for some device emulation functions.
+                                       
+                                       
+                                    </p>
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorInvalidFilterSetting = <span class="ph ph apiData">26</span></span></dt>
+                                 <dd>This indicates that a non-float texture was being accessed with linear filtering. This is not supported by CUDA. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorInvalidNormSetting = <span class="ph ph apiData">27</span></span></dt>
+                                 <dd>This indicates that an attempt was made to read a non-float texture as a normalized float. This is not supported by CUDA.
+                                    
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorMixedDeviceExecution = <span class="ph ph apiData">28</span></span></dt>
+                                 <dd>
+                                    <h6 class="deprecated_header"><a class="xref xrefsect-title" href="deprecated.html#deprecated__deprecated_1_deprecated000061" shape="rect">Deprecated</a></h6>
+                                    <p><span class="ph xrefsect-description">This error return is deprecated as of CUDA 3.1. Device emulation mode was removed with the CUDA 3.1 release. </span></p>
+                                    <p>Mixing of device and device emulation code was not allowed. 
+                                       
+                                    </p>
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorNotYetImplemented = <span class="ph ph apiData">31</span></span></dt>
+                                 <dd>
+                                    <h6 class="deprecated_header"><a class="xref xrefsect-title" href="deprecated.html#deprecated__deprecated_1_deprecated000062" shape="rect">Deprecated</a></h6>
+                                    <p><span class="ph xrefsect-description">This error return is deprecated as of CUDA 4.1. </span></p>
+                                    <p>This indicates that the API call is not yet implemented. Production releases of CUDA will never return this error. 
+                                       
+                                    </p>
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorMemoryValueTooLarge = <span class="ph ph apiData">32</span></span></dt>
+                                 <dd>
+                                    <h6 class="deprecated_header"><a class="xref xrefsect-title" href="deprecated.html#deprecated__deprecated_1_deprecated000063" shape="rect">Deprecated</a></h6>
+                                    <p><span class="ph xrefsect-description">This error return is deprecated as of CUDA 3.1. Device emulation mode was removed with the CUDA 3.1 release. </span></p>
+                                    <p>This indicated that an emulated device pointer exceeded the 32-bit address range. 
+                                       
+                                    </p>
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorStubLibrary = <span class="ph ph apiData">34</span></span></dt>
+                                 <dd>This indicates that the CUDA driver that the application has loaded is a stub library. Applications that run with the stub
+                                    rather than a real driver loaded will result in CUDA API returning this error. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorInsufficientDriver = <span class="ph ph apiData">35</span></span></dt>
+                                 <dd>This indicates that the installed NVIDIA CUDA driver is older than the CUDA runtime library. This is not a supported configuration.
+                                    Users should install an updated NVIDIA display driver to allow the application to run. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorCallRequiresNewerDriver = <span class="ph ph apiData">36</span></span></dt>
+                                 <dd>This indicates that the API call requires a newer CUDA driver than the one currently installed. Users should install an updated
+                                    NVIDIA CUDA driver to allow the API call to succeed. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorInvalidSurface = <span class="ph ph apiData">37</span></span></dt>
+                                 <dd>This indicates that the surface passed to the API call is not a valid surface. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorDuplicateVariableName = <span class="ph ph apiData">43</span></span></dt>
+                                 <dd>This indicates that multiple global or constant variables (across separate CUDA source files in the application) share the
+                                    same string name. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorDuplicateTextureName = <span class="ph ph apiData">44</span></span></dt>
+                                 <dd>This indicates that multiple textures (across separate CUDA source files in the application) share the same string name. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorDuplicateSurfaceName = <span class="ph ph apiData">45</span></span></dt>
+                                 <dd>This indicates that multiple surfaces (across separate CUDA source files in the application) share the same string name. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorDevicesUnavailable = <span class="ph ph apiData">46</span></span></dt>
+                                 <dd>This indicates that all CUDA devices are busy or unavailable at the current time. Devices are often busy/unavailable due to
+                                    use of <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg7eb25f5413a962faad0956d92bae10d0fc71b88518e4501544d6e65b5f3671b6" shape="rect">cudaComputeModeProhibited</a>, <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg7eb25f5413a962faad0956d92bae10d02cd032834fecbec513ea1018145b111d" shape="rect">cudaComputeModeExclusiveProcess</a>, or when long running CUDA kernels have filled up the GPU and are blocking new work from starting. They can also be unavailable
+                                    due to memory constraints on a device that already has active CUDA work being performed. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorIncompatibleDriverContext = <span class="ph ph apiData">49</span></span></dt>
+                                 <dd>This indicates that the current context is not compatible with this the CUDA Runtime. This can only occur if you are using
+                                    CUDA Runtime/Driver interoperability and have created an existing Driver context using the driver API. The Driver context
+                                    may be incompatible either because the Driver context was created using an older version of the API, because the Runtime API
+                                    call expects a primary driver context and the Driver context is not primary, or because the Driver context has been destroyed.
+                                    Please see <a class="xref" href="group__CUDART__DRIVER.html#group__CUDART__DRIVER" shape="rect">Interactions</a> with the CUDA Driver API&#34; for more information. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorMissingConfiguration = <span class="ph ph apiData">52</span></span></dt>
+                                 <dd>The device function being invoked (usually via <a class="xref" href="group__CUDART__EXECUTION.html#group__CUDART__EXECUTION_1g5064cdf5d8e6741ace56fd8be951783c" shape="rect" title="Launches a device function.">cudaLaunchKernel()</a>) was not previously configured via the cudaConfigureCall() function. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorPriorLaunchFailure = <span class="ph ph apiData">53</span></span></dt>
+                                 <dd>
+                                    <h6 class="deprecated_header"><a class="xref xrefsect-title" href="deprecated.html#deprecated__deprecated_1_deprecated000064" shape="rect">Deprecated</a></h6>
+                                    <p><span class="ph xrefsect-description">This error return is deprecated as of CUDA 3.1. Device emulation mode was removed with the CUDA 3.1 release. </span></p>
+                                    <p>This indicated that a previous kernel launch failed. This was previously used for device emulation of kernel launches. 
+                                       
+                                    </p>
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorLaunchMaxDepthExceeded = <span class="ph ph apiData">65</span></span></dt>
+                                 <dd>This error indicates that a device runtime grid launch did not occur because the depth of the child grid would exceed the
+                                    maximum supported number of nested grid launches. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorLaunchFileScopedTex = <span class="ph ph apiData">66</span></span></dt>
+                                 <dd>This error indicates that a grid launch did not occur because the kernel uses file-scoped textures which are unsupported by
+                                    the device runtime. Kernels launched via the device runtime only support textures created with the Texture Object API&#39;s. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorLaunchFileScopedSurf = <span class="ph ph apiData">67</span></span></dt>
+                                 <dd>This error indicates that a grid launch did not occur because the kernel uses file-scoped surfaces which are unsupported by
+                                    the device runtime. Kernels launched via the device runtime only support surfaces created with the Surface Object API&#39;s. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorSyncDepthExceeded = <span class="ph ph apiData">68</span></span></dt>
+                                 <dd>This error indicates that a call to <a class="xref" href="group__CUDART__DEVICE.html#group__CUDART__DEVICE_1g10e20b05a95f638a4071a655503df25d" shape="rect" title="Wait for compute device to finish.">cudaDeviceSynchronize</a> made from the device runtime failed because the call was made at grid depth greater than than either the default (2 levels
+                                    of grids) or user specified device limit <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg4c4b34c054d383b0e9a63ab0ffc9365123c4900be4af436cb769e4c72d07be11" shape="rect">cudaLimitDevRuntimeSyncDepth</a>. To be able to synchronize on launched grids at a greater depth successfully, the maximum nested depth at which <a class="xref" href="group__CUDART__DEVICE.html#group__CUDART__DEVICE_1g10e20b05a95f638a4071a655503df25d" shape="rect" title="Wait for compute device to finish.">cudaDeviceSynchronize</a> will be called must be specified with the <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg4c4b34c054d383b0e9a63ab0ffc9365123c4900be4af436cb769e4c72d07be11" shape="rect">cudaLimitDevRuntimeSyncDepth</a> limit to the <a class="xref" href="group__CUDART__DEVICE.html#group__CUDART__DEVICE_1g05956f16eaa47ef3a4efee84563ccb7d" shape="rect" title="Set resource limits.">cudaDeviceSetLimit</a> api before the host-side launch of a kernel using the device runtime. Keep in mind that additional levels of sync depth require
+                                    the runtime to reserve large amounts of device memory that cannot be used for user allocations. Note that <a class="xref" href="group__CUDART__DEVICE.html#group__CUDART__DEVICE_1g10e20b05a95f638a4071a655503df25d" shape="rect" title="Wait for compute device to finish.">cudaDeviceSynchronize</a> made from device runtime is only supported on devices of compute capability &lt; 9.0. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorLaunchPendingCountExceeded = <span class="ph ph apiData">69</span></span></dt>
+                                 <dd>This error indicates that a device runtime grid launch failed because the launch would exceed the limit <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg4c4b34c054d383b0e9a63ab0ffc9365118712cb05d2c3efaeea73afba823d916" shape="rect">cudaLimitDevRuntimePendingLaunchCount</a>. For this launch to proceed successfully, <a class="xref" href="group__CUDART__DEVICE.html#group__CUDART__DEVICE_1g05956f16eaa47ef3a4efee84563ccb7d" shape="rect" title="Set resource limits.">cudaDeviceSetLimit</a> must be called to set the <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg4c4b34c054d383b0e9a63ab0ffc9365118712cb05d2c3efaeea73afba823d916" shape="rect">cudaLimitDevRuntimePendingLaunchCount</a> to be higher than the upper bound of outstanding launches that can be issued to the device runtime. Keep in mind that raising
+                                    the limit of pending device runtime launches will require the runtime to reserve device memory that cannot be used for user
+                                    allocations. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorInvalidDeviceFunction = <span class="ph ph apiData">98</span></span></dt>
+                                 <dd>The requested device function does not exist or is not compiled for the proper device architecture. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorNoDevice = <span class="ph ph apiData">100</span></span></dt>
+                                 <dd>This indicates that no CUDA-capable devices were detected by the installed CUDA driver. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorInvalidDevice = <span class="ph ph apiData">101</span></span></dt>
+                                 <dd>This indicates that the device ordinal supplied by the user does not correspond to a valid CUDA device or that the action
+                                    requested is invalid for the specified device. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorDeviceNotLicensed = <span class="ph ph apiData">102</span></span></dt>
+                                 <dd>This indicates that the device doesn&#39;t have a valid Grid License. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorSoftwareValidityNotEstablished = <span class="ph ph apiData">103</span></span></dt>
+                                 <dd>By default, the CUDA runtime may perform a minimal set of self-tests, as well as CUDA driver tests, to establish the validity
+                                    of both. Introduced in CUDA 11.2, this error return indicates that at least one of these tests has failed and the validity
+                                    of either the runtime or the driver could not be established. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorStartupFailure = <span class="ph ph apiData">127</span></span></dt>
+                                 <dd>This indicates an internal startup failure in the CUDA runtime. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorInvalidKernelImage = <span class="ph ph apiData">200</span></span></dt>
+                                 <dd>This indicates that the device kernel image is invalid. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorDeviceUninitialized = <span class="ph ph apiData">201</span></span></dt>
+                                 <dd>This most frequently indicates that there is no context bound to the current thread. This can also be returned if the context
+                                    passed to an API call is not a valid handle (such as a context that has had <a class="xref" href="../cuda-driver-api/group__CUDA__CTX.html#group__CUDA__CTX_1g27a365aebb0eb548166309f58a1e8b8e" shape="rect" target="_blank">cuCtxDestroy()</a> invoked on it). This can also be returned if a user mixes different API versions (i.e. 3010 context with 3020 API calls).
+                                    See <a class="xref" href="../cuda-driver-api/group__CUDA__CTX.html#group__CUDA__CTX_1g088a90490dafca5893ef6fbebc8de8fb" shape="rect" target="_blank">cuCtxGetApiVersion()</a> for more details. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorMapBufferObjectFailed = <span class="ph ph apiData">205</span></span></dt>
+                                 <dd>This indicates that the buffer object could not be mapped. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorUnmapBufferObjectFailed = <span class="ph ph apiData">206</span></span></dt>
+                                 <dd>This indicates that the buffer object could not be unmapped. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorArrayIsMapped = <span class="ph ph apiData">207</span></span></dt>
+                                 <dd>This indicates that the specified array is currently mapped and thus cannot be destroyed. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorAlreadyMapped = <span class="ph ph apiData">208</span></span></dt>
+                                 <dd>This indicates that the resource is already mapped. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorNoKernelImageForDevice = <span class="ph ph apiData">209</span></span></dt>
+                                 <dd>This indicates that there is no kernel image available that is suitable for the device. This can occur when a user specifies
+                                    code generation options for a particular CUDA source file that do not include the corresponding device configuration. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorAlreadyAcquired = <span class="ph ph apiData">210</span></span></dt>
+                                 <dd>This indicates that a resource has already been acquired. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorNotMapped = <span class="ph ph apiData">211</span></span></dt>
+                                 <dd>This indicates that a resource is not mapped. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorNotMappedAsArray = <span class="ph ph apiData">212</span></span></dt>
+                                 <dd>This indicates that a mapped resource is not available for access as an array. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorNotMappedAsPointer = <span class="ph ph apiData">213</span></span></dt>
+                                 <dd>This indicates that a mapped resource is not available for access as a pointer. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorECCUncorrectable = <span class="ph ph apiData">214</span></span></dt>
+                                 <dd>This indicates that an uncorrectable ECC error was detected during execution. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorUnsupportedLimit = <span class="ph ph apiData">215</span></span></dt>
+                                 <dd>This indicates that the <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1g4c4b34c054d383b0e9a63ab0ffc93651" shape="rect">cudaLimit</a> passed to the API call is not supported by the active device. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorDeviceAlreadyInUse = <span class="ph ph apiData">216</span></span></dt>
+                                 <dd>This indicates that a call tried to access an exclusive-thread device that is already in use by a different thread. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorPeerAccessUnsupported = <span class="ph ph apiData">217</span></span></dt>
+                                 <dd>This error indicates that P2P access is not supported across the given devices. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorInvalidPtx = <span class="ph ph apiData">218</span></span></dt>
+                                 <dd>A PTX compilation failed. The runtime may fall back to compiling PTX if an application does not contain a suitable binary
+                                    for the current device. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorInvalidGraphicsContext = <span class="ph ph apiData">219</span></span></dt>
+                                 <dd>This indicates an error with the OpenGL or DirectX context. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorNvlinkUncorrectable = <span class="ph ph apiData">220</span></span></dt>
+                                 <dd>This indicates that an uncorrectable NVLink error was detected during the execution. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorJitCompilerNotFound = <span class="ph ph apiData">221</span></span></dt>
+                                 <dd>This indicates that the PTX JIT compiler library was not found. The JIT Compiler library is used for PTX compilation. The
+                                    runtime may fall back to compiling PTX if an application does not contain a suitable binary for the current device. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorUnsupportedPtxVersion = <span class="ph ph apiData">222</span></span></dt>
+                                 <dd>This indicates that the provided PTX was compiled with an unsupported toolchain. The most common reason for this, is the PTX
+                                    was generated by a compiler newer than what is supported by the CUDA driver and PTX JIT compiler. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorJitCompilationDisabled = <span class="ph ph apiData">223</span></span></dt>
+                                 <dd>This indicates that the JIT compilation was disabled. The JIT compilation compiles PTX. The runtime may fall back to compiling
+                                    PTX if an application does not contain a suitable binary for the current device. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorUnsupportedExecAffinity = <span class="ph ph apiData">224</span></span></dt>
+                                 <dd>This indicates that the provided execution affinity is not supported by the device. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorUnsupportedDevSideSync = <span class="ph ph apiData">225</span></span></dt>
+                                 <dd>This indicates that the code to be compiled by the PTX JIT contains unsupported call to cudaDeviceSynchronize. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorInvalidSource = <span class="ph ph apiData">300</span></span></dt>
+                                 <dd>This indicates that the device kernel source is invalid. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorFileNotFound = <span class="ph ph apiData">301</span></span></dt>
+                                 <dd>This indicates that the file specified was not found. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorSharedObjectSymbolNotFound = <span class="ph ph apiData">302</span></span></dt>
+                                 <dd>This indicates that a link to a shared object failed to resolve. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorSharedObjectInitFailed = <span class="ph ph apiData">303</span></span></dt>
+                                 <dd>This indicates that initialization of a shared object failed. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorOperatingSystem = <span class="ph ph apiData">304</span></span></dt>
+                                 <dd>This error indicates that an OS call failed. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorInvalidResourceHandle = <span class="ph ph apiData">400</span></span></dt>
+                                 <dd>This indicates that a resource handle passed to the API call was not valid. Resource handles are opaque types like <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1ge15d9c8b7a240312b533d6122558085a" shape="rect">cudaStream_t</a> and <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gea2f543a9fc0e52fe4ae712920fd1247" shape="rect">cudaEvent_t</a>. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorIllegalState = <span class="ph ph apiData">401</span></span></dt>
+                                 <dd>This indicates that a resource required by the API call is not in a valid state to perform the requested operation. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorLossyQuery = <span class="ph ph apiData">402</span></span></dt>
+                                 <dd>This indicates an attempt was made to introspect an object in a way that would discard semantically important information.
+                                    This is either due to the object using funtionality newer than the API version used to introspect it or omission of optional
+                                    return arguments. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorSymbolNotFound = <span class="ph ph apiData">500</span></span></dt>
+                                 <dd>This indicates that a named symbol was not found. Examples of symbols are global/constant variable names, driver function
+                                    names, texture names, and surface names. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorNotReady = <span class="ph ph apiData">600</span></span></dt>
+                                 <dd>This indicates that asynchronous operations issued previously have not completed yet. This result is not actually an error,
+                                    but must be indicated differently than <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e0038e355f04607d824883b4a50662830d591" shape="rect">cudaSuccess</a> (which indicates completion). Calls that may return this value include <a class="xref" href="group__CUDART__EVENT.html#group__CUDART__EVENT_1g2bf738909b4a059023537eaa29d8a5b7" shape="rect" title="Queries an event&#39;s status.">cudaEventQuery()</a> and <a class="xref" href="group__CUDART__STREAM.html#group__CUDART__STREAM_1g2021adeb17905c7ec2a3c1bf125c5435" shape="rect" title="Queries an asynchronous stream for completion status.">cudaStreamQuery()</a>. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorIllegalAddress = <span class="ph ph apiData">700</span></span></dt>
+                                 <dd>The device encountered a load or store instruction on an invalid memory address. This leaves the process in an inconsistent
+                                    state and any further CUDA work will return the same error. To continue using CUDA, the process must be terminated and relaunched.
+                                    
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorLaunchOutOfResources = <span class="ph ph apiData">701</span></span></dt>
+                                 <dd>This indicates that a launch did not occur because it did not have appropriate resources. Although this error is similar to
+                                    <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e0038d3934977826b2e1488dfeb7e0614e776" shape="rect">cudaErrorInvalidConfiguration</a>, this error usually indicates that the user has attempted to pass too many arguments to the device kernel, or the kernel
+                                    launch specifies too many threads for the kernel&#39;s register count. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorLaunchTimeout = <span class="ph ph apiData">702</span></span></dt>
+                                 <dd>This indicates that the device kernel took too long to execute. This can only occur if timeouts are enabled - see the device
+                                    property <a class="xref" href="structcudaDeviceProp.html#structcudaDeviceProp_19a63114766c4d2309f00403c1bf056c8" shape="rect">kernelExecTimeoutEnabled</a> for more information. This leaves the process in an inconsistent state and any further CUDA work will return the same error.
+                                    To continue using CUDA, the process must be terminated and relaunched. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorLaunchIncompatibleTexturing = <span class="ph ph apiData">703</span></span></dt>
+                                 <dd>This error indicates a kernel launch that uses an incompatible texturing mode. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorPeerAccessAlreadyEnabled = <span class="ph ph apiData">704</span></span></dt>
+                                 <dd>This error indicates that a call to <a class="xref" href="group__CUDART__PEER.html#group__CUDART__PEER_1g2b0adabf90db37e5cfddc92cbb2589f3" shape="rect" title="Enables direct access to memory allocations on a peer device.">cudaDeviceEnablePeerAccess()</a> is trying to re-enable peer addressing on from a context which has already had peer addressing enabled. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorPeerAccessNotEnabled = <span class="ph ph apiData">705</span></span></dt>
+                                 <dd>This error indicates that <a class="xref" href="group__CUDART__PEER.html#group__CUDART__PEER_1g9663734ad02653207ad6836053bf572e" shape="rect" title="Disables direct access to memory allocations on a peer device.">cudaDeviceDisablePeerAccess()</a> is trying to disable peer addressing which has not been enabled yet via <a class="xref" href="group__CUDART__PEER.html#group__CUDART__PEER_1g2b0adabf90db37e5cfddc92cbb2589f3" shape="rect" title="Enables direct access to memory allocations on a peer device.">cudaDeviceEnablePeerAccess()</a>. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorSetOnActiveProcess = <span class="ph ph apiData">708</span></span></dt>
+                                 <dd>This indicates that the user has called <a class="xref" href="group__CUDART__DEVICE.html#group__CUDART__DEVICE_1g1b9336c70f2299405f67a4f8496d7cfe" shape="rect" title="Set a list of devices that can be used for CUDA.">cudaSetValidDevices()</a>, <a class="xref" href="group__CUDART__DEVICE.html#group__CUDART__DEVICE_1g69e73c7dda3fc05306ae7c811a690fac" shape="rect" title="Sets flags to be used for device executions.">cudaSetDeviceFlags()</a>, <a class="xref" href="group__CUDART__D3D9.html#group__CUDART__D3D9_1g0733a6f0bdc8aca6c6812da66c6d814a" shape="rect" title="Sets the Direct3D 9 device to use for interoperability with a CUDA device.">cudaD3D9SetDirect3DDevice()</a>, <a class="xref" href="group__CUDART__D3D10__DEPRECATED.html#group__CUDART__D3D10__DEPRECATED_1g7c942225222284fbfc3794a4ed6edf98" shape="rect" title="Sets the Direct3D 10 device to use for interoperability with a CUDA device.">cudaD3D10SetDirect3DDevice</a>, <a class="xref" href="group__CUDART__D3D11__DEPRECATED.html#group__CUDART__D3D11__DEPRECATED_1g533524c773e7ca4ef57c0698b157d670" shape="rect" title="Sets the Direct3D 11 device to use for interoperability with a CUDA device.">cudaD3D11SetDirect3DDevice()</a>, or <a class="xref" href="group__CUDART__VDPAU.html#group__CUDART__VDPAU_1g2a9ccfe8e6c87fe694bafd8cfcc67586" shape="rect" title="Sets a CUDA device to use VDPAU interoperability.">cudaVDPAUSetVDPAUDevice()</a> after initializing the CUDA runtime by calling non-device management operations (allocating memory and launching kernels
+                                    are examples of non-device management operations). This error can also be returned if using runtime/driver interoperability
+                                    and there is an existing <a class="xref" href="../cuda-driver-api/group__CUDA__TYPES.html#group__CUDA__TYPES_1gf9f5bd81658f866613785b3a0bb7d7d9" shape="rect" target="_blank">CUcontext</a> active on the host thread. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorContextIsDestroyed = <span class="ph ph apiData">709</span></span></dt>
+                                 <dd>This error indicates that the context current to the calling thread has been destroyed using <a class="xref" href="../cuda-driver-api/group__CUDA__CTX.html#group__CUDA__CTX_1g27a365aebb0eb548166309f58a1e8b8e" shape="rect" target="_blank">cuCtxDestroy</a>, or is a primary context which has not yet been initialized. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorAssert = <span class="ph ph apiData">710</span></span></dt>
+                                 <dd>An assert triggered in device code during kernel execution. The device cannot be used again. All existing allocations are
+                                    invalid. To continue using CUDA, the process must be terminated and relaunched. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorTooManyPeers = <span class="ph ph apiData">711</span></span></dt>
+                                 <dd>This error indicates that the hardware resources required to enable peer access have been exhausted for one or more of the
+                                    devices passed to cudaEnablePeerAccess(). 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorHostMemoryAlreadyRegistered = <span class="ph ph apiData">712</span></span></dt>
+                                 <dd>This error indicates that the memory range passed to <a class="xref" href="group__CUDART__MEMORY.html#group__CUDART__MEMORY_1ge8d5c17670f16ac4fc8fcb4181cb490c" shape="rect" title="Registers an existing host memory range for use by CUDA.">cudaHostRegister()</a> has already been registered. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorHostMemoryNotRegistered = <span class="ph ph apiData">713</span></span></dt>
+                                 <dd>This error indicates that the pointer passed to <a class="xref" href="group__CUDART__MEMORY.html#group__CUDART__MEMORY_1g81fd4101862bbefdb42a62d60e515eea" shape="rect" title="Unregisters a memory range that was registered with cudaHostRegister.">cudaHostUnregister()</a> does not correspond to any currently registered memory region. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorHardwareStackError = <span class="ph ph apiData">714</span></span></dt>
+                                 <dd>Device encountered an error in the call stack during kernel execution, possibly due to stack corruption or exceeding the stack
+                                    size limit. This leaves the process in an inconsistent state and any further CUDA work will return the same error. To continue
+                                    using CUDA, the process must be terminated and relaunched. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorIllegalInstruction = <span class="ph ph apiData">715</span></span></dt>
+                                 <dd>The device encountered an illegal instruction during kernel execution This leaves the process in an inconsistent state and
+                                    any further CUDA work will return the same error. To continue using CUDA, the process must be terminated and relaunched. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorMisalignedAddress = <span class="ph ph apiData">716</span></span></dt>
+                                 <dd>The device encountered a load or store instruction on a memory address which is not aligned. This leaves the process in an
+                                    inconsistent state and any further CUDA work will return the same error. To continue using CUDA, the process must be terminated
+                                    and relaunched. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorInvalidAddressSpace = <span class="ph ph apiData">717</span></span></dt>
+                                 <dd>While executing a kernel, the device encountered an instruction which can only operate on memory locations in certain address
+                                    spaces (global, shared, or local), but was supplied a memory address not belonging to an allowed address space. This leaves
+                                    the process in an inconsistent state and any further CUDA work will return the same error. To continue using CUDA, the process
+                                    must be terminated and relaunched. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorInvalidPc = <span class="ph ph apiData">718</span></span></dt>
+                                 <dd>The device encountered an invalid program counter. This leaves the process in an inconsistent state and any further CUDA work
+                                    will return the same error. To continue using CUDA, the process must be terminated and relaunched. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorLaunchFailure = <span class="ph ph apiData">719</span></span></dt>
+                                 <dd>An exception occurred on the device while executing a kernel. Common causes include dereferencing an invalid device pointer
+                                    and accessing out of bounds shared memory. Less common cases can be system specific - more information about these cases can
+                                    be found in the system specific user guide. This leaves the process in an inconsistent state and any further CUDA work will
+                                    return the same error. To continue using CUDA, the process must be terminated and relaunched. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorCooperativeLaunchTooLarge = <span class="ph ph apiData">720</span></span></dt>
+                                 <dd>This error indicates that the number of blocks launched per grid for a kernel that was launched via either <a class="xref" href="group__CUDART__HIGHLEVEL.html#group__CUDART__HIGHLEVEL_1g7c4cb6c44a6c4608da36c44374499b31" shape="rect" title="Launches a device function.">cudaLaunchCooperativeKernel</a> or <a class="xref" href="group__CUDART__EXECUTION.html#group__CUDART__EXECUTION_1g63685d849da7565b5774f5321a342f05" shape="rect" title="Launches device functions on multiple devices where thread blocks can cooperate and synchronize as they execute.">cudaLaunchCooperativeKernelMultiDevice</a> exceeds the maximum number of blocks as allowed by <a class="xref" href="group__CUDART__HIGHLEVEL.html#group__CUDART__HIGHLEVEL_1g5a5d67a3c907371559ba692195e8a38c" shape="rect" title="Returns occupancy for a device function.">cudaOccupancyMaxActiveBlocksPerMultiprocessor</a> or <a class="xref" href="group__CUDART__HIGHLEVEL.html#group__CUDART__HIGHLEVEL_1g603b86b20b37823253ff89fe8688ba83" shape="rect" title="Returns occupancy for a device function with the specified flags.">cudaOccupancyMaxActiveBlocksPerMultiprocessorWithFlags</a> times the number of multiprocessors as specified by the device attribute <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg49e2f8c2c0bd6fe264f2fc970912e5cd74de9ed281f917c8e4ef272da09f338a" shape="rect">cudaDevAttrMultiProcessorCount</a>. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorNotPermitted = <span class="ph ph apiData">800</span></span></dt>
+                                 <dd>This error indicates the attempted operation is not permitted. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorNotSupported = <span class="ph ph apiData">801</span></span></dt>
+                                 <dd>This error indicates the attempted operation is not supported on the current system or device. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorSystemNotReady = <span class="ph ph apiData">802</span></span></dt>
+                                 <dd>This error indicates that the system is not yet ready to start any CUDA work. To continue using CUDA, verify the system configuration
+                                    is in a valid state and all required driver daemons are actively running. More information about this error can be found in
+                                    the system specific user guide. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorSystemDriverMismatch = <span class="ph ph apiData">803</span></span></dt>
+                                 <dd>This error indicates that there is a mismatch between the versions of the display driver and the CUDA driver. Refer to the
+                                    compatibility documentation for supported versions. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorCompatNotSupportedOnDevice = <span class="ph ph apiData">804</span></span></dt>
+                                 <dd>This error indicates that the system was upgraded to run with forward compatibility but the visible hardware detected by CUDA
+                                    does not support this configuration. Refer to the compatibility documentation for the supported hardware matrix or ensure
+                                    that only supported hardware is visible during initialization via the CUDA_VISIBLE_DEVICES environment variable. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorMpsConnectionFailed = <span class="ph ph apiData">805</span></span></dt>
+                                 <dd>This error indicates that the MPS client failed to connect to the MPS control daemon or the MPS server. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorMpsRpcFailure = <span class="ph ph apiData">806</span></span></dt>
+                                 <dd>This error indicates that the remote procedural call between the MPS server and the MPS client failed. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorMpsServerNotReady = <span class="ph ph apiData">807</span></span></dt>
+                                 <dd>This error indicates that the MPS server is not ready to accept new MPS client requests. This error can be returned when the
+                                    MPS server is in the process of recovering from a fatal failure. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorMpsMaxClientsReached = <span class="ph ph apiData">808</span></span></dt>
+                                 <dd>This error indicates that the hardware resources required to create MPS client have been exhausted. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorMpsMaxConnectionsReached = <span class="ph ph apiData">809</span></span></dt>
+                                 <dd>This error indicates the the hardware resources required to device connections have been exhausted. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorMpsClientTerminated = <span class="ph ph apiData">810</span></span></dt>
+                                 <dd>This error indicates that the MPS client has been terminated by the server. To continue using CUDA, the process must be terminated
+                                    and relaunched. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorCdpNotSupported = <span class="ph ph apiData">811</span></span></dt>
+                                 <dd>This error indicates, that the program is using CUDA Dynamic Parallelism, but the current configuration, like MPS, does not
+                                    support it. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorCdpVersionMismatch = <span class="ph ph apiData">812</span></span></dt>
+                                 <dd>This error indicates, that the program contains an unsupported interaction between different versions of CUDA Dynamic Parallelism.
+                                    
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorStreamCaptureUnsupported = <span class="ph ph apiData">900</span></span></dt>
+                                 <dd>The operation is not permitted when the stream is capturing. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorStreamCaptureInvalidated = <span class="ph ph apiData">901</span></span></dt>
+                                 <dd>The current capture sequence on the stream has been invalidated due to a previous error. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorStreamCaptureMerge = <span class="ph ph apiData">902</span></span></dt>
+                                 <dd>The operation would have resulted in a merge of two independent capture sequences. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorStreamCaptureUnmatched = <span class="ph ph apiData">903</span></span></dt>
+                                 <dd>The capture was not initiated in this stream. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorStreamCaptureUnjoined = <span class="ph ph apiData">904</span></span></dt>
+                                 <dd>The capture sequence contains a fork that was not joined to the primary stream. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorStreamCaptureIsolation = <span class="ph ph apiData">905</span></span></dt>
+                                 <dd>A dependency would have been created which crosses the capture sequence boundary. Only implicit in-stream ordering dependencies
+                                    are allowed to cross the boundary. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorStreamCaptureImplicit = <span class="ph ph apiData">906</span></span></dt>
+                                 <dd>The operation would have resulted in a disallowed implicit dependency on a current capture sequence from cudaStreamLegacy.
+                                    
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorCapturedEvent = <span class="ph ph apiData">907</span></span></dt>
+                                 <dd>The operation is not permitted on an event which was last recorded in a capturing stream. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorStreamCaptureWrongThread = <span class="ph ph apiData">908</span></span></dt>
+                                 <dd>A stream capture sequence not initiated with the cudaStreamCaptureModeRelaxed argument to <a class="xref" href="group__CUDART__STREAM.html#group__CUDART__STREAM_1g793d7d4e474388ddfda531603dc34aa3" shape="rect" title="Begins graph capture on a stream.">cudaStreamBeginCapture</a> was passed to <a class="xref" href="group__CUDART__STREAM.html#group__CUDART__STREAM_1gf5a0efebc818054ceecd1e3e5e76d93e" shape="rect" title="Ends capture on a stream, returning the captured graph.">cudaStreamEndCapture</a> in a different thread. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorTimeout = <span class="ph ph apiData">909</span></span></dt>
+                                 <dd>This indicates that the wait operation has timed out. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorGraphExecUpdateFailure = <span class="ph ph apiData">910</span></span></dt>
+                                 <dd>This error indicates that the graph update was not performed because it included changes which violated constraints specific
+                                    to instantiated graph update. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorExternalDevice = <span class="ph ph apiData">911</span></span></dt>
+                                 <dd>This indicates that an async error has occurred in a device outside of CUDA. If CUDA was waiting for an external device&#39;s
+                                    signal before consuming shared data, the external device signaled an error indicating that the data is not valid for consumption.
+                                    This leaves the process in an inconsistent state and any further CUDA work will return the same error. To continue using CUDA,
+                                    the process must be terminated and relaunched. 
+                                 </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorInvalidClusterSize = <span class="ph ph apiData">912</span></span></dt>
+                                 <dd>This indicates that a kernel launch error has occurred due to cluster misconfiguration. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorFunctionNotLoaded = <span class="ph ph apiData">913</span></span></dt>
+                                 <dd>Indiciates a function handle is not loaded when calling an API that requires a loaded function. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorInvalidResourceType = <span class="ph ph apiData">914</span></span></dt>
+                                 <dd>This error indicates one or more resources passed in are not valid resource types for the operation. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorInvalidResourceConfiguration = <span class="ph ph apiData">915</span></span></dt>
+                                 <dd>This error indicates one or more resources are insufficient or non-applicable for the operation. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorUnknown = <span class="ph ph apiData">999</span></span></dt>
+                                 <dd>This indicates that an unknown internal error has occurred. </dd>
+                                 <dt><span class="enum-member-name-def">cudaErrorApiFailureBase = <span class="ph ph apiData">10000</span></span></dt>
+                                 <dd></dd>
+                              </dl>
+                           </div>
+                        </dd>
+                        <dt class="description">
+<a id="group__CUDART__TYPES_1g18fa99055ee694244a270e4d5101e95b" name="group__CUDART__TYPES_1g18fa99055ee694244a270e4d5101e95b" shape="rect">
+                              <!-- --></a><span>enum cudaMemcpyKind</span>
+</dt>
+                        <dd class="description">
+                           <div class="section">
+                              <p>CUDA memory copy types </p>
+                           </div>
+                           <div class="enum-members">
+                              <h6 class="enumerator_header">
+                                 Values
+                                 
+                              </h6>
+                              <dl class="enumerator">
+                                 <dt><span class="enum-member-name-def">cudaMemcpyHostToHost = <span class="ph ph apiData">0</span></span></dt>
+                                 <dd>Host -&gt; Host </dd>
+                                 <dt><span class="enum-member-name-def">cudaMemcpyHostToDevice = <span class="ph ph apiData">1</span></span></dt>
+                                 <dd>Host -&gt; Device </dd>
+                                 <dt><span class="enum-member-name-def">cudaMemcpyDeviceToHost = <span class="ph ph apiData">2</span></span></dt>
+                                 <dd>Device -&gt; Host </dd>
+                                 <dt><span class="enum-member-name-def">cudaMemcpyDeviceToDevice = <span class="ph ph apiData">3</span></span></dt>
+                                 <dd>Device -&gt; Device </dd>
+                                 <dt><span class="enum-member-name-def">cudaMemcpyDefault = <span class="ph ph apiData">4</span></span></dt>
+                                 <dd>Direction of the transfer is inferred from the pointer values. Requires unified virtual addressing </dd>
+                              </dl>
+                           </div>
+                        </dd>
+                        </dl>
+                  </div>
+               </div>
+               
+               
+            </article>
+            <footer id="footer"><img src="../common/formatting/NVIDIA-LogoBlack.svg"/><div>
+<a href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/" target="_blank">Privacy Policy</a> |
+                  <a href="https://www.nvidia.com/en-us/privacy-center/" target="_blank">Manage My Privacy</a> |
+                  <a href="https://www.nvidia.com/en-us/preferences/email-preferences/" target="_blank">Do Not Sell or Share My Data</a> |
+                  <a href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/" target="_blank">Terms of Service</a> |
+                  <a href="https://www.nvidia.com/en-us/about-nvidia/accessibility/" target="_blank">Accessibility</a> |
+                  <a href="https://www.nvidia.com/en-us/about-nvidia/company-policies/" target="_blank">Corporate Policies</a> |
+                  <a href="https://www.nvidia.com/en-us/product-security/" target="_blank">Product Security</a> |
+                  <a href="https://www.nvidia.com/en-us/contact/" target="_blank">Contact</a>
+</div>
+               <div class="copyright">Copyright ©2007-2024 NVIDIA Corporation</div>
+            </footer>
+         </div>
+      </div>
+      
+      
+      
+      
+
+
+</body></html>

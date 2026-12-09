@@ -1,0 +1,995 @@
+<!DOCTYPE html><html class="writer-html5" lang="en"><head>
+  <meta charset="utf-8"/>
+<meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/"/>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>4. Single Precision Mathematical Functions — CUDA Math API Reference Manual 12.6 documentation</title>
+      
+      
+      
+      
+      
+      
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    
+    <link rel="index" title="Index" href="../genindex.html"/>
+    <link rel="search" title="Search" href="../search.html"/>
+    <link rel="next" title="5. Single Precision Intrinsics" href="group__CUDA__MATH__INTRINSIC__SINGLE.html"/>
+    <link rel="prev" title="3.8. Bfloat162 Math Functions" href="group__CUDA__MATH____BFLOAT162__FUNCTIONS.html"/>
+ 
+
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+
+
+  
+
+<li>
+<a class="icon icon-home" href="../../index.html"></a> »</li>
+  
+<li>
+<span class="section-number">4. </span>Single Precision Mathematical Functions</li>
+
+      <li class="wy-breadcrumbs-aside">
+      </li>
+<li class="wy-breadcrumbs-aside">
+
+
+  <span>v12.6 |</span>
+
+
+
+
+
+  <a class="reference external" href="../../pdf/CUDA_Math_API.pdf">PDF</a>
+
+
+
+
+  <span>|</span>
+
+
+
+  <a class="reference external" href="https://developer.nvidia.com/cuda-toolkit-archive">Archive</a>
+
+
+  <span> </span>
+</li>
+
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="single-precision-mathematical-functions">
+<h1>
+<span class="section-number">4. </span>Single Precision Mathematical Functions<a class="headerlink" href="#single-precision-mathematical-functions" title="Permalink to this headline"></a>
+</h1>
+<p id="group__cuda__math__single">This section describes single precision mathematical functions. </p>
+<p>To use these functions you do not need to include any additional header files in your program. </p>
+<p class="rubric-h2 rubric">Functions</p>
+<div class="dl-as-table docutils container">
+<dl class="simple">
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga63d1c22538561dc228fc230d10d85dca"><span class="std std-ref">acosf</span></a>(float x)</dt>
+<dd>
+<p>Calculate the arc cosine of the input argument.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1gab0f45cada398311319b50a00ff7e826e"><span class="std std-ref">acoshf</span></a>(float x)</dt>
+<dd>
+<p>Calculate the nonnegative inverse hyperbolic cosine of the input argument.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga82b2bb388724796ae8a30069abb3b386"><span class="std std-ref">asinf</span></a>(float x)</dt>
+<dd>
+<p>Calculate the arc sine of the input argument.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga74d4dabb94aa5c77ce31fd0ea987c083"><span class="std std-ref">asinhf</span></a>(float x)</dt>
+<dd>
+<p>Calculate the inverse hyperbolic sine of the input argument.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga3f0bdfc73288f9dda45e5c9be7811c9d"><span class="std std-ref">atan2f</span></a>(float y, float x)</dt>
+<dd>
+<p>Calculate the arc tangent of the ratio of first and second input arguments.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga82629bb4eec2d8c9c95b9c69188beff9"><span class="std std-ref">atanf</span></a>(float x)</dt>
+<dd>
+<p>Calculate the arc tangent of the input argument.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga1b176d9d72adbf998b1960f830ad9dcc"><span class="std std-ref">atanhf</span></a>(float x)</dt>
+<dd>
+<p>Calculate the inverse hyperbolic tangent of the input argument.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga96d2384128af36ea9cb9b20d366900c7"><span class="std std-ref">cbrtf</span></a>(float x)</dt>
+<dd>
+<p>Calculate the cube root of the input argument.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga43a6f3aa4ccdb026b038a3fe9a80f65d"><span class="std std-ref">ceilf</span></a>(float x)</dt>
+<dd>
+<p>Calculate ceiling of the input argument.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1gaf624240731f96c35e2bbf9aaa9217ad6"><span class="std std-ref">copysignf</span></a>(float x, float y)</dt>
+<dd>
+<p>Create value with given magnitude, copying sign of second value.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga20858ddd8f75a2c8332bdecd536057bf"><span class="std std-ref">cosf</span></a>(float x)</dt>
+<dd>
+<p>Calculate the cosine of the input argument.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga34a53cc088d117bc7045caa111279799"><span class="std std-ref">coshf</span></a>(float x)</dt>
+<dd>
+<p>Calculate the hyperbolic cosine of the input argument.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga6fc515121cf408a92ef611a3c6fdc5cc"><span class="std std-ref">cospif</span></a>(float x)</dt>
+<dd>
+<p>Calculate the cosine of the input argument <span class="math notranslate nohighlight">\(\times \pi\)</span> .</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1gaee787afb8a173c23b99d89239e245c59"><span class="std std-ref">cyl_bessel_i0f</span></a>(float x)</dt>
+<dd>
+<p>Calculate the value of the regular modified cylindrical Bessel function of order 0 for the input argument.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga2505fc93886666a3ceec465ac5bfda1c"><span class="std std-ref">cyl_bessel_i1f</span></a>(float x)</dt>
+<dd>
+<p>Calculate the value of the regular modified cylindrical Bessel function of order 1 for the input argument.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga31faaaeab2a785191c3e0e66e030ceca"><span class="std std-ref">erfcf</span></a>(float x)</dt>
+<dd>
+<p>Calculate the complementary error function of the input argument.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga47e42e1bbdda4a98b07fbca5e2a5c396"><span class="std std-ref">erfcinvf</span></a>(float x)</dt>
+<dd>
+<p>Calculate the inverse complementary error function of the input argument.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1gaec797649c94f21aecb8dc033a7b97353"><span class="std std-ref">erfcxf</span></a>(float x)</dt>
+<dd>
+<p>Calculate the scaled complementary error function of the input argument.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga3b8115ff34a107f4608152fd943dbf81"><span class="std std-ref">erff</span></a>(float x)</dt>
+<dd>
+<p>Calculate the error function of the input argument.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga5f5bf3cdea7cff0a0e4256ee4821b3df"><span class="std std-ref">erfinvf</span></a>(float x)</dt>
+<dd>
+<p>Calculate the inverse error function of the input argument.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga60f1de4fe78a907d915a52be29a799e7"><span class="std std-ref">exp10f</span></a>(float x)</dt>
+<dd>
+<p>Calculate the base 10 exponential of the input argument.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga3e2984de99de67ca680c9bb4f4427f81"><span class="std std-ref">exp2f</span></a>(float x)</dt>
+<dd>
+<p>Calculate the base 2 exponential of the input argument.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1gae2d7656fe00f9e750c6f3bde8cc0dca6"><span class="std std-ref">expf</span></a>(float x)</dt>
+<dd>
+<p>Calculate the base <span class="math notranslate nohighlight">\(e\)</span> exponential of the input argument.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga832817212e7b0debe05d23ea37bdd748"><span class="std std-ref">expm1f</span></a>(float x)</dt>
+<dd>
+<p>Calculate the base <span class="math notranslate nohighlight">\(e\)</span> exponential of the input argument, minus 1.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1gab00f8593e1bfb1985526020fbec4e0fc"><span class="std std-ref">fabsf</span></a>(float x)</dt>
+<dd>
+<p>Calculate the absolute value of its argument.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga13959e5ca19c910e0d6f8e6ca5492149"><span class="std std-ref">fdimf</span></a>(float x, float y)</dt>
+<dd>
+<p>Compute the positive difference between <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code> .</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga26852224a1347ee9b5edee12c869d206"><span class="std std-ref">fdividef</span></a>(float x, float y)</dt>
+<dd>
+<p>Divide two floating-point values.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1gadbff62f4c1647b9694f35d053eff5288"><span class="std std-ref">floorf</span></a>(float x)</dt>
+<dd>
+<p>Calculate the largest integer less than or equal to <code class="docutils literal notranslate"><span class="pre">x</span></code> .</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga5910ee832dab4f5d37118e0a6811c195"><span class="std std-ref">fmaf</span></a>(float x, float y, float z)</dt>
+<dd>
+<p>Compute <span class="math notranslate nohighlight">\(x \times y + z\)</span> as a single operation.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga6e7516db46be25c33fb26e203287f2a3"><span class="std std-ref">fmaxf</span></a>(float x, float y)</dt>
+<dd>
+<p>Determine the maximum numeric value of the arguments.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1gabf48322ad520d7b12542edf990dde8c0"><span class="std std-ref">fminf</span></a>(float x, float y)</dt>
+<dd>
+<p>Determine the minimum numeric value of the arguments.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga9255f64a2585463fea365c8273d23904"><span class="std std-ref">fmodf</span></a>(float x, float y)</dt>
+<dd>
+<p>Calculate the floating-point remainder of <code class="docutils literal notranslate"><span class="pre">x</span></code> / <code class="docutils literal notranslate"><span class="pre">y</span></code> .</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga56e8cba742e2f80647903dac9c93eb37"><span class="std std-ref">frexpf</span></a>(float x, int *nptr)</dt>
+<dd>
+<p>Extract mantissa and exponent of a floating-point value.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga2880a4ebf5500aeb74fb01340ea91215"><span class="std std-ref">hypotf</span></a>(float x, float y)</dt>
+<dd>
+<p>Calculate the square root of the sum of squares of two arguments.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ int</span> <a class="reference internal" href="#group__cuda__math__single_1ga4e9bcb254b97eb63abf3092233464131"><span class="std std-ref">ilogbf</span></a>(float x)</dt>
+<dd>
+<p>Compute the unbiased integer exponent of the argument.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ __RETURN_TYPE</span> <a class="reference internal" href="#group__cuda__math__single_1ga57a3c8313f570282a1a7bcc78743b08e"><span class="std std-ref">isfinite</span></a>(float a)</dt>
+<dd>
+<p>Determine whether argument is finite.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ __RETURN_TYPE</span> <a class="reference internal" href="#group__cuda__math__single_1ga0a62e45f335a23ee64ecad3fb87a72e3"><span class="std std-ref">isinf</span></a>(float a)</dt>
+<dd>
+<p>Determine whether argument is infinite.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ __RETURN_TYPE</span> <a class="reference internal" href="#group__cuda__math__single_1gaf8093cd7c372f91c9837a82fd368c711"><span class="std std-ref">isnan</span></a>(float a)</dt>
+<dd>
+<p>Determine whether argument is a NaN.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1gaba3e4bad4109f5e8509dc1925fade7ce"><span class="std std-ref">j0f</span></a>(float x)</dt>
+<dd>
+<p>Calculate the value of the Bessel function of the first kind of order 0 for the input argument.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga462954bfc6ada6132f28bd7fce41334e"><span class="std std-ref">j1f</span></a>(float x)</dt>
+<dd>
+<p>Calculate the value of the Bessel function of the first kind of order 1 for the input argument.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1gadcd52a43c4f2d8d9148a022d6d6851dd"><span class="std std-ref">jnf</span></a>(int n, float x)</dt>
+<dd>
+<p>Calculate the value of the Bessel function of the first kind of order n for the input argument.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga7d82accff3d8e3307d61e028c19c30cd"><span class="std std-ref">ldexpf</span></a>(float x, int exp)</dt>
+<dd>
+<p>Calculate the value of <span class="math notranslate nohighlight">\(x\cdot 2^{exp}\)</span> .</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1gaf7ffab2d685130195ba255e954e21130"><span class="std std-ref">lgammaf</span></a>(float x)</dt>
+<dd>
+<p>Calculate the natural logarithm of the absolute value of the gamma function of the input argument.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ long long int</span> <a class="reference internal" href="#group__cuda__math__single_1ga7d4af230b5deee73fbfa9801f44f0616"><span class="std std-ref">llrintf</span></a>(float x)</dt>
+<dd>
+<p>Round input to nearest integer value.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ long long int</span> <a class="reference internal" href="#group__cuda__math__single_1gaf2a7fe8fb57e5b39886d776f75fdf5d6"><span class="std std-ref">llroundf</span></a>(float x)</dt>
+<dd>
+<p>Round to nearest integer value.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1gab49e218cf742a0eb08e5516dd5160585"><span class="std std-ref">log10f</span></a>(float x)</dt>
+<dd>
+<p>Calculate the base 10 logarithm of the input argument.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga9d53128ab5f7d6ebc4798f243481a6d7"><span class="std std-ref">log1pf</span></a>(float x)</dt>
+<dd>
+<p>Calculate the value of <span class="math notranslate nohighlight">\(\log_{e}(1+x)\)</span> .</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1gafc9ae1bd4ebb4cd9533a50f1bf486f08"><span class="std std-ref">log2f</span></a>(float x)</dt>
+<dd>
+<p>Calculate the base 2 logarithm of the input argument.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga9a86f57d529d7000b04cb30e859a21b7"><span class="std std-ref">logbf</span></a>(float x)</dt>
+<dd>
+<p>Calculate the floating-point representation of the exponent of the input argument.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1gacdaf041c4071f63cba0e51658b89ffa4"><span class="std std-ref">logf</span></a>(float x)</dt>
+<dd>
+<p>Calculate the natural logarithm of the input argument.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ long int</span> <a class="reference internal" href="#group__cuda__math__single_1ga639a876a55da8142dcd917ce6c12c27d"><span class="std std-ref">lrintf</span></a>(float x)</dt>
+<dd>
+<p>Round input to nearest integer value.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ long int</span> <a class="reference internal" href="#group__cuda__math__single_1ga4d10236b2afbafda2fd85825811b84e3"><span class="std std-ref">lroundf</span></a>(float x)</dt>
+<dd>
+<p>Round to nearest integer value.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga41e13ea2493aa9d89eb0745c9101c995"><span class="std std-ref">max</span></a>(const float a, const float b)</dt>
+<dd>
+<p>Calculate the maximum value of the input <code class="docutils literal notranslate"><span class="pre">float</span></code> arguments.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1gac9f96a25ba62de9d44d4a7ca098aed5e"><span class="std std-ref">min</span></a>(const float a, const float b)</dt>
+<dd>
+<p>Calculate the minimum value of the input <code class="docutils literal notranslate"><span class="pre">float</span></code> arguments.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga7c49d2e467f6ca3cfc0362d84bb474ab"><span class="std std-ref">modff</span></a>(float x, float *iptr)</dt>
+<dd>
+<p>Break down the input argument into fractional and integral parts.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga372c640f910303dc4a7f17ce684322c5"><span class="std std-ref">nanf</span></a>(const char *tagp)</dt>
+<dd>
+<p>Returns &#34;Not a Number&#34; value.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga53c10d923def0d85af5a2b65b1a021f0"><span class="std std-ref">nearbyintf</span></a>(float x)</dt>
+<dd>
+<p>Round the input argument to the nearest integer.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga997fc003282f27b1c02c8a44fb4189f0"><span class="std std-ref">nextafterf</span></a>(float x, float y)</dt>
+<dd>
+<p>Return next representable single-precision floating-point value after argument <code class="docutils literal notranslate"><span class="pre">x</span></code> in the direction of <code class="docutils literal notranslate"><span class="pre">y</span></code> .</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga921612f74ed8a71e62d40c547cab6dcf"><span class="std std-ref">norm3df</span></a>(float a, float b, float c)</dt>
+<dd>
+<p>Calculate the square root of the sum of squares of three coordinates of the argument.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga2334d82818e94dcac4251cd045e1e281"><span class="std std-ref">norm4df</span></a>(float a, float b, float c, float d)</dt>
+<dd>
+<p>Calculate the square root of the sum of squares of four coordinates of the argument.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga48e61ee0399db68ffbf01d4ce916153a"><span class="std std-ref">normcdff</span></a>(float x)</dt>
+<dd>
+<p>Calculate the standard normal cumulative distribution function.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga943a96334db31757c898d805df00b7b2"><span class="std std-ref">normcdfinvf</span></a>(float x)</dt>
+<dd>
+<p>Calculate the inverse of the standard normal cumulative distribution function.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga3384242f7010ba3d90f29ee0f3a67d9d"><span class="std std-ref">normf</span></a>(int dim, float const *p)</dt>
+<dd>
+<p>Calculate the square root of the sum of squares of any number of coordinates.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1gab519b517c0036b3604d602f716a919dd"><span class="std std-ref">powf</span></a>(float x, float y)</dt>
+<dd>
+<p>Calculate the value of first argument to the power of second argument.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga937164a0d40347821ad16b5cb5069c92"><span class="std std-ref">rcbrtf</span></a>(float x)</dt>
+<dd>
+<p>Calculate reciprocal cube root function.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga36179ffa51305653b55c1e76f44154ff"><span class="std std-ref">remainderf</span></a>(float x, float y)</dt>
+<dd>
+<p>Compute single-precision floating-point remainder.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1gaa0d8ebba46ca705859d1c7462b53118d"><span class="std std-ref">remquof</span></a>(float x, float y, int *quo)</dt>
+<dd>
+<p>Compute single-precision floating-point remainder and part of quotient.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1gaa53c41aebb09f501ea5e09a01145a932"><span class="std std-ref">rhypotf</span></a>(float x, float y)</dt>
+<dd>
+<p>Calculate one over the square root of the sum of squares of two arguments.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga7791cd93108ffc6d24524f2e8635ccfd"><span class="std std-ref">rintf</span></a>(float x)</dt>
+<dd>
+<p>Round input to nearest integer value in floating-point.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1gaf97228e858bd11e2934c26cf54a1dff6"><span class="std std-ref">rnorm3df</span></a>(float a, float b, float c)</dt>
+<dd>
+<p>Calculate one over the square root of the sum of squares of three coordinates.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga66a3b53292754ba1c455fb9b30b1e40a"><span class="std std-ref">rnorm4df</span></a>(float a, float b, float c, float d)</dt>
+<dd>
+<p>Calculate one over the square root of the sum of squares of four coordinates.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1gac1a6c8305122ef2456ad9133e676138e"><span class="std std-ref">rnormf</span></a>(int dim, float const *p)</dt>
+<dd>
+<p>Calculate the reciprocal of square root of the sum of squares of any number of coordinates.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1gaa1c1521079e51b4f54771b16a7f8aeea"><span class="std std-ref">roundf</span></a>(float x)</dt>
+<dd>
+<p>Round to nearest integer value in floating-point.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga5a9bc318028131cfd13d10abfae1ae13"><span class="std std-ref">rsqrtf</span></a>(float x)</dt>
+<dd>
+<p>Calculate the reciprocal of the square root of the input argument.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1gac94fa1e3aea5f190b7ceb47917e722be"><span class="std std-ref">scalblnf</span></a>(float x, long int n)</dt>
+<dd>
+<p>Scale floating-point input by integer power of two.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1gae5d0f588dbdbce27abe79ac3280a429f"><span class="std std-ref">scalbnf</span></a>(float x, int n)</dt>
+<dd>
+<p>Scale floating-point input by integer power of two.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ __RETURN_TYPE</span> <a class="reference internal" href="#group__cuda__math__single_1gaf105073ad5ef209e40942216f4ba6d8c"><span class="std std-ref">signbit</span></a>(float a)</dt>
+<dd>
+<p>Return the sign bit of the input.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ void</span> <a class="reference internal" href="#group__cuda__math__single_1ga9456ff9df91a3874180d89a94b36fd46"><span class="std std-ref">sincosf</span></a>(float x, float *sptr, float *cptr)</dt>
+<dd>
+<p>Calculate the sine and cosine of the first input argument.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ void</span> <a class="reference internal" href="#group__cuda__math__single_1gaab8978300988c385e0aa4b6cba44225e"><span class="std std-ref">sincospif</span></a>(float x, float *sptr, float *cptr)</dt>
+<dd>
+<p>Calculate the sine and cosine of the first input argument <span class="math notranslate nohighlight">\(\times \pi\)</span> .</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga4677d53159664972c54bb697b9c1bace"><span class="std std-ref">sinf</span></a>(float x)</dt>
+<dd>
+<p>Calculate the sine of the input argument.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga72c262cde9f805d08492c316fc0158d9"><span class="std std-ref">sinhf</span></a>(float x)</dt>
+<dd>
+<p>Calculate the hyperbolic sine of the input argument.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga85a985e497f4199be19462387e062ae2"><span class="std std-ref">sinpif</span></a>(float x)</dt>
+<dd>
+<p>Calculate the sine of the input argument <span class="math notranslate nohighlight">\(\times \pi\)</span> .</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1gacb80df3c252b3feb3cc88f992b955a14"><span class="std std-ref">sqrtf</span></a>(float x)</dt>
+<dd>
+<p>Calculate the square root of the input argument.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga561a1e0eab1092d294d331caf9bb93c5"><span class="std std-ref">tanf</span></a>(float x)</dt>
+<dd>
+<p>Calculate the tangent of the input argument.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga7d925743801795775ca98ae83d4ba6e6"><span class="std std-ref">tanhf</span></a>(float x)</dt>
+<dd>
+<p>Calculate the hyperbolic tangent of the input argument.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga0e556a6b5d691277e3234f4548d9ae23"><span class="std std-ref">tgammaf</span></a>(float x)</dt>
+<dd>
+<p>Calculate the gamma function of the input argument.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga86499f47865e04e1ca845927f41b3322"><span class="std std-ref">truncf</span></a>(float x)</dt>
+<dd>
+<p>Truncate input argument to the integral part.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga87d0270856e29b6a34038c017513f811"><span class="std std-ref">y0f</span></a>(float x)</dt>
+<dd>
+<p>Calculate the value of the Bessel function of the second kind of order 0 for the input argument.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1gabba94fdcb53f6a12f8bf5191697e8359"><span class="std std-ref">y1f</span></a>(float x)</dt>
+<dd>
+<p>Calculate the value of the Bessel function of the second kind of order 1 for the input argument.</p>
+</dd>
+<dt>
+<span class="tag-as-table-cell">__device__ float</span> <a class="reference internal" href="#group__cuda__math__single_1ga383612b6d78a55003343521bca193ecd"><span class="std std-ref">ynf</span></a>(int n, float x)</dt>
+<dd>
+<p>Calculate the value of the Bessel function of the second kind of order n for the input argument.</p>
+</dd>
+</dl>
+</div>
+<section id="functions">
+<h2>
+<span class="section-number">4.1. </span>Functions<a class="headerlink" href="#functions" title="Permalink to this headline"></a>
+</h2>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv45acosff">
+<span id="_CPPv35acosff"></span><span id="_CPPv25acosff"></span><span id="acosf__float"></span><span class="target" id="group__cuda__math__single_1ga63d1c22538561dc228fc230d10d85dca"></span><span class="pre">__device__</span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">acosf</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">x</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv45acosff" title="Permalink to this definition"></a><br/>
+</dt>
+<dd>
+<p>Calculate the arc cosine of the input argument. </p>
+<p>Calculate the principal value of the arc cosine of the input argument <code class="docutils literal notranslate"><span class="pre">x</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For accuracy information see the CUDA C++ Programming Guide, Mathematical Functions Appendix, Single-Precision Floating-Point Functions section. </p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Returns</dt>
+<dd class="field-odd">
+<p>Result will be in radians, in the interval [0, <span class="math notranslate nohighlight">\( \pi \)</span> ] for <code class="docutils literal notranslate"><span class="pre">x</span></code> inside [-1, +1].</p>
+<ul class="simple">
+<li><p>acosf(1) returns +0.</p></li>
+<li><p>acosf(<code class="docutils literal notranslate"><span class="pre">x</span></code>) returns NaN for <code class="docutils literal notranslate"><span class="pre">x</span></code> outside [-1, +1].</p></li>
+<li><p>acosf(NaN) returns NaN.</p></li>
+</ul>
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv46acoshff">
+<span id="_CPPv36acoshff"></span><span id="_CPPv26acoshff"></span><span id="acoshf__float"></span><span class="target" id="group__cuda__math__single_1gab0f45cada398311319b50a00ff7e826e"></span><span class="pre">__device__</span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">acoshf</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">x</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv46acoshff" title="Permalink to this definition"></a><br/>
+</dt>
+<dd>
+<p>Calculate the nonnegative inverse hyperbolic cosine of the input argument. </p>
+<p>Calculate the nonnegative inverse hyperbolic cosine of the input argument <code class="docutils literal notranslate"><span class="pre">x</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For accuracy information see the CUDA C++ Programming Guide, Mathematical Functions Appendix, Single-Precision Floating-Point Functions section. </p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Returns</dt>
+<dd class="field-odd">
+<p>Result will be in the interval [0, <span class="math notranslate nohighlight">\( +\infty \)</span> ].</p>
+<ul class="simple">
+<li><p>acoshf(1) returns 0.</p></li>
+<li><p>acoshf(<code class="docutils literal notranslate"><span class="pre">x</span></code>) returns NaN for <code class="docutils literal notranslate"><span class="pre">x</span></code> in the interval [ <span class="math notranslate nohighlight">\( -\infty \)</span> , 1).</p></li>
+<li><p>acoshf( <span class="math notranslate nohighlight">\( +\infty \)</span> ) returns <span class="math notranslate nohighlight">\( +\infty \)</span>.</p></li>
+<li><p>acoshf(NaN) returns NaN.</p></li>
+</ul>
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv45asinff">
+<span id="_CPPv35asinff"></span><span id="_CPPv25asinff"></span><span id="asinf__float"></span><span class="target" id="group__cuda__math__single_1ga82b2bb388724796ae8a30069abb3b386"></span><span class="pre">__device__</span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">asinf</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">x</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv45asinff" title="Permalink to this definition"></a><br/>
+</dt>
+<dd>
+<p>Calculate the arc sine of the input argument. </p>
+<p>Calculate the principal value of the arc sine of the input argument <code class="docutils literal notranslate"><span class="pre">x</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For accuracy information see the CUDA C++ Programming Guide, Mathematical Functions Appendix, Single-Precision Floating-Point Functions section. </p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Returns</dt>
+<dd class="field-odd">
+<p>Result will be in radians, in the interval [- <span class="math notranslate nohighlight">\( \pi/2 \)</span> , + <span class="math notranslate nohighlight">\( \pi/2 \)</span> ] for <code class="docutils literal notranslate"><span class="pre">x</span></code> inside [-1, +1].</p>
+<ul class="simple">
+<li><p>asinf( <span class="math notranslate nohighlight">\( \pm 0 \)</span> ) returns <span class="math notranslate nohighlight">\( \pm 0 \)</span>.</p></li>
+<li><p>asinf(<code class="docutils literal notranslate"><span class="pre">x</span></code>) returns NaN for <code class="docutils literal notranslate"><span class="pre">x</span></code> outside [-1, +1].</p></li>
+<li><p>asinf(NaN) returns NaN.</p></li>
+</ul>
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv46asinhff">
+<span id="_CPPv36asinhff"></span><span id="_CPPv26asinhff"></span><span id="asinhf__float"></span><span class="target" id="group__cuda__math__single_1ga74d4dabb94aa5c77ce31fd0ea987c083"></span><span class="pre">__device__</span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">asinhf</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">x</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv46asinhff" title="Permalink to this definition"></a><br/>
+</dt>
+<dd>
+<p>Calculate the inverse hyperbolic sine of the input argument. </p>
+<p>Calculate the inverse hyperbolic sine of the input argument <code class="docutils literal notranslate"><span class="pre">x</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For accuracy information see the CUDA C++ Programming Guide, Mathematical Functions Appendix, Single-Precision Floating-Point Functions section. </p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Returns</dt>
+<dd class="field-odd">
+<p></p>
+<ul class="simple">
+<li><p>asinhf( <span class="math notranslate nohighlight">\( \pm 0 \)</span> ) returns <span class="math notranslate nohighlight">\( \pm 0 \)</span>.</p></li>
+<li><p>asinhf( <span class="math notranslate nohighlight">\( \pm \infty \)</span> ) returns <span class="math notranslate nohighlight">\( \pm \infty \)</span>.</p></li>
+<li><p>asinhf(NaN) returns NaN.</p></li>
+</ul>
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv46atan2fff">
+<span id="_CPPv36atan2fff"></span><span id="_CPPv26atan2fff"></span><span id="atan2f__float.float"></span><span class="target" id="group__cuda__math__single_1ga3f0bdfc73288f9dda45e5c9be7811c9d"></span><span class="pre">__device__</span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">atan2f</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">y</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">x</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv46atan2fff" title="Permalink to this definition"></a><br/>
+</dt>
+<dd>
+<p>Calculate the arc tangent of the ratio of first and second input arguments. </p>
+<p>Calculate the principal value of the arc tangent of the ratio of first and second input arguments <code class="docutils literal notranslate"><span class="pre">y</span></code> / <code class="docutils literal notranslate"><span class="pre">x</span></code>. The quadrant of the result is determined by the signs of inputs <code class="docutils literal notranslate"><span class="pre">y</span></code> and <code class="docutils literal notranslate"><span class="pre">x</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For accuracy information see the CUDA C++ Programming Guide, Mathematical Functions Appendix, Single-Precision Floating-Point Functions section. </p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Returns</dt>
+<dd class="field-odd">
+<p>Result will be in radians, in the interval [- <span class="math notranslate nohighlight">\( \pi \)</span> , + <span class="math notranslate nohighlight">\( \pi \)</span> ].</p>
+<ul class="simple">
+<li><p>atan2f( <span class="math notranslate nohighlight">\( \pm 0 \)</span> , -0) returns <span class="math notranslate nohighlight">\( \pm \pi \)</span>.</p></li>
+<li><p>atan2f( <span class="math notranslate nohighlight">\( \pm 0 \)</span> , +0) returns <span class="math notranslate nohighlight">\( \pm 0 \)</span>.</p></li>
+<li><p>atan2f( <span class="math notranslate nohighlight">\( \pm 0 \)</span> , <code class="docutils literal notranslate"><span class="pre">x</span></code>) returns <span class="math notranslate nohighlight">\( \pm \pi \)</span> for <code class="docutils literal notranslate"><span class="pre">x</span></code> &lt; 0.</p></li>
+<li><p>atan2f( <span class="math notranslate nohighlight">\( \pm 0 \)</span> , <code class="docutils literal notranslate"><span class="pre">x</span></code>) returns <span class="math notranslate nohighlight">\( \pm 0 \)</span> for <code class="docutils literal notranslate"><span class="pre">x</span></code> &gt; 0.</p></li>
+<li><p>atan2f(<code class="docutils literal notranslate"><span class="pre">y</span></code>, <span class="math notranslate nohighlight">\( \pm 0 \)</span> ) returns <span class="math notranslate nohighlight">\( -\pi \)</span> /2 for <code class="docutils literal notranslate"><span class="pre">y</span></code> &lt; 0.</p></li>
+<li><p>atan2f(<code class="docutils literal notranslate"><span class="pre">y</span></code>, <span class="math notranslate nohighlight">\( \pm 0 \)</span> ) returns <span class="math notranslate nohighlight">\( \pi \)</span> /2 for <code class="docutils literal notranslate"><span class="pre">y</span></code> &gt; 0.</p></li>
+<li><p>atan2f( <span class="math notranslate nohighlight">\( \pm y \)</span> , <span class="math notranslate nohighlight">\( -\infty \)</span> ) returns <span class="math notranslate nohighlight">\( \pm \pi \)</span> for finite <code class="docutils literal notranslate"><span class="pre">y</span></code> &gt; 0.</p></li>
+<li><p>atan2f( <span class="math notranslate nohighlight">\( \pm y \)</span> , <span class="math notranslate nohighlight">\( +\infty \)</span> ) returns <span class="math notranslate nohighlight">\( \pm 0 \)</span> for finite <code class="docutils literal notranslate"><span class="pre">y</span></code> &gt; 0.</p></li>
+<li><p>atan2f( <span class="math notranslate nohighlight">\( \pm \infty \)</span> , <code class="docutils literal notranslate"><span class="pre">x</span></code>) returns <span class="math notranslate nohighlight">\( \pm \pi \)</span> /2 for finite <code class="docutils literal notranslate"><span class="pre">x</span></code>.</p></li>
+<li><p>atan2f( <span class="math notranslate nohighlight">\( \pm \infty \)</span> , <span class="math notranslate nohighlight">\( -\infty \)</span> ) returns <span class="math notranslate nohighlight">\( \pm 3\pi \)</span> /4.</p></li>
+<li><p>atan2f( <span class="math notranslate nohighlight">\( \pm \infty \)</span> , <span class="math notranslate nohighlight">\( +\infty \)</span> ) returns <span class="math notranslate nohighlight">\( \pm \pi \)</span> /4.</p></li>
+<li><p>If either argument is NaN, NaN is returned.</p></li>
+</ul>
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv45atanff">
+<span id="_CPPv35atanff"></span><span id="_CPPv25atanff"></span><span id="atanf__float"></span><span class="target" id="group__cuda__math__single_1ga82629bb4eec2d8c9c95b9c69188beff9"></span><span class="pre">__device__</span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">atanf</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">x</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv45atanff" title="Permalink to this definition"></a><br/>
+</dt>
+<dd>
+<p>Calculate the arc tangent of the input argument. </p>
+<p>Calculate the principal value of the arc tangent of the input argument <code class="docutils literal notranslate"><span class="pre">x</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For accuracy information see the CUDA C++ Programming Guide, Mathematical Functions Appendix, Single-Precision Floating-Point Functions section. </p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Returns</dt>
+<dd class="field-odd">
+<p>Result will be in radians, in the interval [- <span class="math notranslate nohighlight">\( \pi/2 \)</span> , + <span class="math notranslate nohighlight">\( \pi/2 \)</span> ].</p>
+<ul class="simple">
+<li><p>atanf( <span class="math notranslate nohighlight">\( \pm 0 \)</span> ) returns <span class="math notranslate nohighlight">\( \pm 0 \)</span>.</p></li>
+<li><p>atanf( <span class="math notranslate nohighlight">\( \pm \infty \)</span> ) returns <span class="math notranslate nohighlight">\( \pm \pi \)</span> /2.</p></li>
+<li><p>atanf(NaN) returns NaN.</p></li>
+</ul>
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv46atanhff">
+<span id="_CPPv36atanhff"></span><span id="_CPPv26atanhff"></span><span id="atanhf__float"></span><span class="target" id="group__cuda__math__single_1ga1b176d9d72adbf998b1960f830ad9dcc"></span><span class="pre">__device__</span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">atanhf</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">x</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv46atanhff" title="Permalink to this definition"></a><br/>
+</dt>
+<dd>
+<p>Calculate the inverse hyperbolic tangent of the input argument. </p>
+<p>Calculate the inverse hyperbolic tangent of the input argument <code class="docutils literal notranslate"><span class="pre">x</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For accuracy information see the CUDA C++ Programming Guide, Mathematical Functions Appendix, Single-Precision Floating-Point Functions section. </p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Returns</dt>
+<dd class="field-odd">
+<p></p>
+<ul class="simple">
+<li><p>atanhf( <span class="math notranslate nohighlight">\( \pm 0 \)</span> ) returns <span class="math notranslate nohighlight">\( \pm 0 \)</span>.</p></li>
+<li><p>atanhf( <span class="math notranslate nohighlight">\( \pm 1 \)</span> ) returns <span class="math notranslate nohighlight">\( \pm \infty \)</span>.</p></li>
+<li><p>atanhf(<code class="docutils literal notranslate"><span class="pre">x</span></code>) returns NaN for <code class="docutils literal notranslate"><span class="pre">x</span></code> outside interval [-1, 1].</p></li>
+<li><p>atanhf(NaN) returns NaN.</p></li>
+</ul>
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv45cbrtff">
+<span id="_CPPv35cbrtff"></span><span id="_CPPv25cbrtff"></span><span id="cbrtf__float"></span><span class="target" id="group__cuda__math__single_1ga96d2384128af36ea9cb9b20d366900c7"></span><span class="pre">__device__</span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">cbrtf</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">x</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv45cbrtff" title="Permalink to this definition"></a><br/>
+</dt>
+<dd>
+<p>Calculate the cube root of the input argument. </p>
+<p>Calculate the cube root of <code class="docutils literal notranslate"><span class="pre">x</span></code>, <span class="math notranslate nohighlight">\( x^{1/3} \)</span>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For accuracy information see the CUDA C++ Programming Guide, Mathematical Functions Appendix, Single-Precision Floating-Point Functions section. </p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Returns</dt>
+<dd class="field-odd">
+<p>Returns <span class="math notranslate nohighlight">\( x^{1/3} \)</span>.</p>
+<ul class="simple">
+<li><p>cbrtf( <span class="math notranslate nohighlight">\( \pm 0 \)</span> ) returns <span class="math notranslate nohighlight">\( \pm 0 \)</span>.</p></li>
+<li><p>cbrtf( <span class="math notranslate nohighlight">\( \pm \infty \)</span> ) returns <span class="math notranslate nohighlight">\( \pm \infty \)</span>.</p></li>
+<li><p>cbrtf(NaN) returns NaN.</p></li>
+</ul>
+
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+<img src="../../_static/NVIDIA-LogoBlack.svg" class="only-light"/>
+<img src="../../_static/NVIDIA-LogoWhite.svg" class="only-dark"/>
+
+<p class="notices">
+<a href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/" target="_blank">Privacy Policy</a>
+|
+<a href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/" target="_blank">Manage My Privacy</a>
+|
+<a href="https://www.nvidia.com/en-us/preferences/start/" target="_blank">Do Not Sell or Share My Data</a>
+|
+<a href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/" target="_blank">Terms of Service</a>
+|
+<a href="https://www.nvidia.com/en-us/about-nvidia/accessibility/" target="_blank">Accessibility</a>
+|
+<a href="https://www.nvidia.com/en-us/about-nvidia/company-policies/" target="_blank">Corporate Policies</a>
+|
+<a href="https://www.nvidia.com/en-us/product-security/" target="_blank">Product Security</a>
+|
+<a href="https://www.nvidia.com/en-us/contact/" target="_blank">Contact</a>
+</p>
+
+<p>
+  Copyright © 2007-2024, NVIDIA Corporation &amp; affiliates. All rights reserved.
+</p>
+
+    <p>
+      <span class="lastupdated">Last updated on Aug 1, 2024.
+      </span></p>
+
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+ 
+
+
+
+
+
+</body></html>

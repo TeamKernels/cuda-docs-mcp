@@ -1,0 +1,911 @@
+<!DOCTYPE html><html class="writer-html5" lang="en"><head>
+  <meta charset="utf-8"/><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/"/>
+<meta content="The programming guide to the CUDA model and interface." name="description"/>
+<meta content="CUDA C++, CUDA C++ programming model, CUDA C++ programming interface, CUDA C++ performance guidelines, CUDA C++ language extensions, CUDA C++ mathematical functions, __global__, execution configuration, memory hierarchy, threads, heterogeneous programming, compute capability, SM version, Pascal, NVIDIA Ampere GPU, Volta, Maxwell, Turing, Tesla, Fermi, Hopper, Ada, environment variables, CUDA_VISIBLE_DEVICES, CUDA_MANAGED_FORCE_DEVICE_ALLOC, CUDA_DEVICE_ORDER, CUDA_CACHE_DISABLE, CUDA_CACHE_PATH, CUDA_CACHE_MAXSIZE, CUDA_FORCE_PTX_JIT, CUDA_DISABLE_PTX_JIT, CUDA_FORCE_JIT, CUDA_DISABLE_JIT, CUDA_LAUNCH_BLOCKING, CUDA_DEVICE_MAX_CONNECTIONS, CUDA_AUTO_BOOST, CUDA_DEVICE_WAITS_ON_EXCEPTION, CUDA_DEVICE_DEFAULT_PERSISTING_L2_CACHE_PERCENTAGE_LIMIT, CUDA_MODULE_LOADING, CUDA_FORCE_PRELOAD_LIBRARIES" name="keywords"/>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CUDA C++ Programming Guide</title>
+      
+      
+      
+      
+      
+      
+      
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    
+    <link rel="index" title="Index" href="genindex.html"/>
+    <link rel="search" title="Search" href="search.html"/>
+    <link rel="prev" title="Contents" href="contents.html"/>
+ 
+
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+
+
+  
+
+<li><a class="icon icon-home" href="../index.html"></a> »</li>
+  
+<li><span class="section-number">1. </span>Introduction</li>
+
+      <li class="wy-breadcrumbs-aside">
+      </li>
+<li class="wy-breadcrumbs-aside">
+
+
+  <span>v12.6 |</span>
+
+
+
+  <a class="reference external" href="../pdf/CUDA_C_Programming_Guide.pdf">PDF</a>
+
+
+
+  <span>|</span>
+
+
+
+  <a class="reference external" href="https://developer.nvidia.com/cuda-toolkit-archive">Archive</a>
+
+
+  <span> </span>
+</li>
+
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rubric-h1 rubric">CUDA C++ Programming Guide</p>
+<p>The programming guide to the CUDA model and interface.</p>
+<p class="rubric-h1 rubric">Changes from Version 12.5</p>
+<ul class="simple">
+<li><p>Added sections <a class="reference internal" href="#um-atomics"><span class="std std-ref">Atomic accesses &amp; synchronization primitives</span></a> and <a class="reference internal" href="#um-memcpy-memset"><span class="std std-ref">Memcpy()/Memset() Behavior With Unified Memory</span></a>.</p></li>
+<li><p>Added section <a class="reference internal" href="#encoding-a-tensor-map-on-device"><span class="std std-ref">Encoding a Tensor Map on Device</span></a>.</p></li>
+</ul>
+<section id="introduction">
+<h1><span class="section-number">1. </span>Introduction<a class="headerlink" href="#introduction" title="Permalink to this headline"></a></h1>
+<section id="the-benefits-of-using-gpus">
+<h2><span class="section-number">1.1. </span>The Benefits of Using GPUs<a class="headerlink" href="#the-benefits-of-using-gpus" title="Permalink to this headline"></a></h2>
+<p>The Graphics Processing Unit (GPU)<a class="footnote-reference brackets" href="#fn1" id="id1">1</a> provides much higher instruction throughput and memory bandwidth than the CPU within a similar price and power envelope. Many applications leverage these higher capabilities to run faster on the GPU than on the CPU (see <a class="reference external" href="https://www.nvidia.com/object/gpu-applications.html">GPU Applications</a>). Other computing devices, like FPGAs, are also very energy efficient, but offer much less programming flexibility than GPUs.</p>
+<p>This difference in capabilities between the GPU and the CPU exists because they are designed with different goals in mind. While the CPU is designed to excel at executing a sequence of operations, called a <em>thread</em>, as fast as possible and can execute a few tens of these threads in parallel, the GPU is designed to excel at executing thousands of them in parallel (amortizing the slower single-thread performance to achieve greater throughput).</p>
+<p>The GPU is specialized for highly parallel computations and therefore designed such that more transistors are devoted to data processing rather than data caching and flow control. The schematic <a class="reference external" href="index.html#from-graphics-processing-to-general-purpose-parallel-computing-gpu-devotes-more-transistors-to-data-processing">Figure 1</a> shows an example distribution of chip resources for a CPU versus a GPU.</p>
+<figure class="align-center" id="from-graphics-processing-to-general-purpose-parallel-computing-gpu-devotes-more-transistors-to-data-processing">
+<a class="reference internal image-reference" href="_images/gpu-devotes-more-transistors-to-data-processing.png"><img alt="The GPU Devotes More Transistors to Data Processing" src="_images/gpu-devotes-more-transistors-to-data-processing.png" style="width: 600px;"/></a>
+<figcaption>
+<p><span class="caption-number">Figure 1 </span><span class="caption-text">The GPU Devotes More Transistors to Data Processing</span><a class="headerlink" href="#from-graphics-processing-to-general-purpose-parallel-computing-gpu-devotes-more-transistors-to-data-processing" title="Permalink to this image"></a></p>
+</figcaption>
+</figure>
+<p>Devoting more transistors to data processing, for example, floating-point computations, is beneficial for highly parallel computations; the GPU can hide memory access latencies with computation, instead of relying on large data caches and complex flow control to avoid long memory access latencies, both of which are expensive in terms of transistors.</p>
+<p>In general, an application has a mix of parallel parts and sequential parts, so systems are designed with a mix of GPUs and CPUs in order to maximize overall performance. Applications with a high degree of parallelism can exploit this massively parallel nature of the GPU to achieve higher performance than on the CPU.</p>
+</section>
+<section id="cuda-a-general-purpose-parallel-computing-platform-and-programming-model">
+<h2><span class="section-number">1.2. </span>CUDA®: A General-Purpose Parallel Computing Platform and Programming Model<a class="headerlink" href="#cuda-a-general-purpose-parallel-computing-platform-and-programming-model" title="Permalink to this headline"></a></h2>
+<p>In November 2006, NVIDIA<sup>®</sup> introduced CUDA<sup>®</sup>, a general purpose parallel computing platform and programming model that leverages the parallel compute engine in NVIDIA GPUs to solve many complex computational problems in a more efficient way than on a CPU.</p>
+<p>CUDA comes with a software environment that allows developers to use C++ as a high-level programming language. As illustrated by <a class="reference external" href="index.html#cuda-general-purpose-parallel-computing-architecture-cuda-is-designed-to-support-various-languages-and-application-programming-interfaces">Figure 2</a>, other languages, application programming interfaces, or directives-based approaches are supported, such as FORTRAN, DirectCompute, OpenACC.</p>
+<figure class="align-center" id="cuda-general-purpose-parallel-computing-architecture-cuda-is-designed-to-support-various-languages-and-application-programming-interfaces">
+<a class="reference internal image-reference" href="_images/gpu-computing-applications.png"><img alt="GPU Computing Applications. CUDA is designed to support various languages and application programming interfaces." src="_images/gpu-computing-applications.png" style="width: 800px;"/></a>
+<figcaption>
+<p><span class="caption-number">Figure 2 </span><span class="caption-text">GPU Computing Applications. CUDA is designed to support various languages and application programming interfaces.</span><a class="headerlink" href="#cuda-general-purpose-parallel-computing-architecture-cuda-is-designed-to-support-various-languages-and-application-programming-interfaces" title="Permalink to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="a-scalable-programming-model">
+<h2><span class="section-number">1.3. </span>A Scalable Programming Model<a class="headerlink" href="#a-scalable-programming-model" title="Permalink to this headline"></a></h2>
+<p>The advent of multicore CPUs and manycore GPUs means that mainstream processor chips are now parallel systems. The challenge is to develop application software that transparently scales its parallelism to leverage the increasing number of processor cores, much as 3D graphics applications transparently scale their parallelism to manycore GPUs with widely varying numbers of cores.</p>
+<p>The CUDA parallel programming model is designed to overcome this challenge while maintaining a low learning curve for programmers familiar with standard programming languages such as C.</p>
+<p>At its core are three key abstractions — a hierarchy of thread groups, shared memories, and barrier synchronization — that are simply exposed to the programmer as a minimal set of language extensions.</p>
+<p>These abstractions provide fine-grained data parallelism and thread parallelism, nested within coarse-grained data parallelism and task parallelism. They guide the programmer to partition the problem into coarse sub-problems that can be solved independently in parallel by blocks of threads, and each sub-problem into finer pieces that can be solved cooperatively in parallel by all threads within the block.</p>
+<p>This decomposition preserves language expressivity by allowing threads to cooperate when solving each sub-problem, and at the same time enables automatic scalability. Indeed, each block of threads can be scheduled on any of the available multiprocessors within a GPU, in any order, concurrently or sequentially, so that a compiled CUDA program can execute on any number of multiprocessors as illustrated by <a class="reference external" href="index.html#scalable-programming-model-automatic-scalability">Figure 3</a>, and only the runtime system needs to know the physical multiprocessor count.</p>
+<p>This scalable programming model allows the GPU architecture to span a wide market range by simply scaling the number of multiprocessors and memory partitions: from the high-performance enthusiast GeForce GPUs and professional Quadro and Tesla computing products to a variety of inexpensive, mainstream GeForce GPUs (see <a class="reference external" href="index.html#cuda-enabled-gpus">CUDA-Enabled GPUs</a> for a list of all CUDA-enabled GPUs).</p>
+<figure class="align-center" id="scalable-programming-model-automatic-scalability">
+<img alt="Automatic Scalability" src="_images/automatic-scalability.png"/>
+<figcaption>
+<p><span class="caption-number">Figure 3 </span><span class="caption-text">Automatic Scalability</span><a class="headerlink" href="#scalable-programming-model-automatic-scalability" title="Permalink to this image"></a></p>
+<div class="legend">
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A GPU is built around an array of Streaming Multiprocessors (SMs) (see <a class="reference external" href="index.html#hardware-implementation">Hardware Implementation</a> for more details). A multithreaded program is partitioned into blocks of threads that execute independently from each other, so that a GPU with more multiprocessors will automatically execute the program in less time than a GPU with fewer multiprocessors.</p>
+</div>
+</div>
+</figcaption>
+</figure>
+</section>
+<section id="document-structure">
+<h2><span class="section-number">1.4. </span>Document Structure<a class="headerlink" href="#document-structure" title="Permalink to this headline"></a></h2>
+<p>This document is organized into the following sections:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="index.html#introduction">Introduction</a> is a general introduction to CUDA.</p></li>
+<li><p><a class="reference external" href="index.html#programming-model">Programming Model</a> outlines the CUDA programming model.</p></li>
+<li><p><a class="reference external" href="index.html#programming-interface">Programming Interface</a> describes the programming interface.</p></li>
+<li><p><a class="reference external" href="index.html#hardware-implementation">Hardware Implementation</a> describes the hardware implementation.</p></li>
+<li><p><a class="reference external" href="index.html#performance-guidelines">Performance Guidelines</a> gives some guidance on how to achieve maximum performance.</p></li>
+<li><p><a class="reference external" href="index.html#cuda-enabled-gpus">CUDA-Enabled GPUs</a> lists all CUDA-enabled devices.</p></li>
+<li><p><a class="reference external" href="index.html#c-language-extensions">C++ Language Extensions</a> is a detailed description of all extensions to the C++ language.</p></li>
+<li><p><a class="reference external" href="index.html#cooperative-groups">Cooperative Groups</a> describes synchronization primitives for various groups of CUDA threads.</p></li>
+<li><p><a class="reference external" href="index.html#cuda-dynamic-parallelism">CUDA Dynamic Parallelism</a> describes how to launch and synchronize one kernel from another.</p></li>
+<li><p><a class="reference external" href="index.html#virtual-memory-management">Virtual Memory Management</a> describes how to manage the unified virtual address space.</p></li>
+<li><p><a class="reference external" href="index.html#stream-ordered-memory-allocator">Stream Ordered Memory Allocator</a> describes how applications can order memory allocation and deallocation.</p></li>
+<li><p><a class="reference external" href="index.html#graph-memory-nodes">Graph Memory Nodes</a> describes how graphs can create and own memory allocations.</p></li>
+<li><p><a class="reference external" href="index.html#mathematical-functions-appendix">Mathematical Functions</a> lists the mathematical functions supported in CUDA.</p></li>
+<li><p><a class="reference external" href="index.html#c-cplusplus-language-support">C++ Language Support</a> lists the C++ features supported in device code.</p></li>
+<li><p><a class="reference external" href="index.html#texture-fetching">Texture Fetching</a> gives more details on texture fetching.</p></li>
+<li><p><a class="reference external" href="index.html#compute-capabilities">Compute Capabilities</a> gives the technical specifications of various devices, as well as more architectural details.</p></li>
+<li><p><a class="reference external" href="index.html#driver-api">Driver API</a> introduces the low-level driver API.</p></li>
+<li><p><a class="reference external" href="index.html#env-vars">CUDA Environment Variables</a> lists all the CUDA environment variables.</p></li>
+<li><p><a class="reference external" href="index.html#um-unified-memory-programming-hd">Unified Memory Programming</a> introduces the Unified Memory programming model.</p></li>
+</ul>
+<dl class="footnote brackets">
+<dt class="label" id="fn1"><span class="brackets"><a class="fn-backref" href="#id1">1</a></span></dt>
+<dd><p>The <em>graphics</em> qualifier comes from the fact that when the GPU was originally created, two decades ago, it was designed as a specialized processor to accelerate graphics rendering. Driven by the insatiable market demand for real-time, high-definition, 3D graphics, it has evolved into a general processor used for many more workloads than just graphics rendering.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="programming-model">
+<h1><span class="section-number">2. </span>Programming Model<a class="headerlink" href="#programming-model" title="Permalink to this headline"></a></h1>
+<p>This chapter introduces the main concepts behind the CUDA programming model by outlining how they are exposed in C++.</p>
+<p>An extensive description of CUDA C++ is given in <a class="reference external" href="index.html#programming-interface">Programming Interface</a>.</p>
+<p>Full code for the vector addition example used in this chapter and the next can be found in the <a class="reference external" href="https://docs.nvidia.com/cuda/cuda-samples/index.html#vector-addition">vectorAdd CUDA sample</a>.</p>
+<section id="kernels">
+<h2><span class="section-number">2.1. </span>Kernels<a class="headerlink" href="#kernels" title="Permalink to this headline"></a></h2>
+<p>CUDA C++ extends C++ by allowing the programmer to define C++ functions, called <em>kernels</em>, that, when called, are executed N times in parallel by N different <em>CUDA threads</em>, as opposed to only once like regular C++ functions.</p>
+<p>A kernel is defined using the <code class="docutils literal notranslate"><span class="pre">__global__</span></code> declaration specifier and the number of CUDA threads that execute that kernel for a given kernel call is specified using a new <code class="docutils literal notranslate"><span class="pre">&lt;&lt;&lt;...&gt;&gt;&gt;</span></code><em>execution configuration</em> syntax (see <a class="reference external" href="index.html#c-language-extensions">C++ Language Extensions</a>). Each thread that executes the kernel is given a unique <em>thread ID</em> that is accessible within the kernel through built-in variables.</p>
+<p>As an illustration, the following sample code, using the built-in variable <code class="docutils literal notranslate"><span class="pre">threadIdx</span></code>, adds two vectors <em>A</em> and <em>B</em> of size <em>N</em> and stores the result into vector <em>C</em>:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="c1">// Kernel definition</span>
+<span class="n">__global__</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">VecAdd</span><span class="p">(</span><span class="kt">float</span><span class="o">*</span><span class="w"> </span><span class="n">A</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="o">*</span><span class="w"> </span><span class="n">B</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="o">*</span><span class="w"> </span><span class="n">C</span><span class="p">)</span><span class="w"></span>
+<span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">threadIdx</span><span class="p">.</span><span class="n">x</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="n">C</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">A</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">B</span><span class="p">[</span><span class="n">i</span><span class="p">];</span><span class="w"></span>
+<span class="p">}</span><span class="w"></span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"></span>
+<span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="p">...</span><span class="w"></span>
+<span class="w">    </span><span class="c1">// Kernel invocation with N threads</span>
+<span class="w">    </span><span class="n">VecAdd</span><span class="o">&lt;&lt;&lt;</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">N</span><span class="o">&gt;&gt;&gt;</span><span class="p">(</span><span class="n">A</span><span class="p">,</span><span class="w"> </span><span class="n">B</span><span class="p">,</span><span class="w"> </span><span class="n">C</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="p">...</span><span class="w"></span>
+<span class="p">}</span><span class="w"></span>
+</pre></div>
+</div>
+<p>Here, each of the <em>N</em> threads that execute <code class="docutils literal notranslate"><span class="pre">VecAdd()</span></code> performs one pair-wise addition.</p>
+</section>
+<section id="thread-hierarchy">
+<h2><span class="section-number">2.2. </span>Thread Hierarchy<a class="headerlink" href="#thread-hierarchy" title="Permalink to this headline"></a></h2>
+<p>For convenience, <code class="docutils literal notranslate"><span class="pre">threadIdx</span></code> is a 3-component vector, so that threads can be identified using a one-dimensional, two-dimensional, or three-dimensional <em>thread index</em>, forming a one-dimensional, two-dimensional, or three-dimensional block of threads, called a <em>thread block</em>. This provides a natural way to invoke computation across the elements in a domain such as a vector, matrix, or volume.</p>
+<p>The index of a thread and its thread ID relate to each other in a straightforward way: For a one-dimensional block, they are the same; for a two-dimensional block of size <em>(Dx, Dy)</em>, the thread ID of a thread of index <em>(x, y)</em> is <em>(x + y Dx)</em>; for a three-dimensional block of size <em>(Dx, Dy, Dz)</em>, the thread ID of a thread of index <em>(x, y, z)</em> is <em>(x + y Dx + z Dx Dy)</em>.</p>
+<p>As an example, the following code adds two matrices <em>A</em> and <em>B</em> of size <em>NxN</em> and stores the result into matrix <em>C</em>:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="c1">// Kernel definition</span>
+<span class="n">__global__</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">MatAdd</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">A</span><span class="p">[</span><span class="n">N</span><span class="p">][</span><span class="n">N</span><span class="p">],</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">B</span><span class="p">[</span><span class="n">N</span><span class="p">][</span><span class="n">N</span><span class="p">],</span><span class="w"></span>
+<span class="w">                       </span><span class="kt">float</span><span class="w"> </span><span class="n">C</span><span class="p">[</span><span class="n">N</span><span class="p">][</span><span class="n">N</span><span class="p">])</span><span class="w"></span>
+<span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">threadIdx</span><span class="p">.</span><span class="n">x</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">threadIdx</span><span class="p">.</span><span class="n">y</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="n">C</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">A</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">B</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">];</span><span class="w"></span>
+<span class="p">}</span><span class="w"></span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"></span>
+<span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="p">...</span><span class="w"></span>
+<span class="w">    </span><span class="c1">// Kernel invocation with one block of N * N * 1 threads</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">numBlocks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="n">dim3</span><span class="w"> </span><span class="nf">threadsPerBlock</span><span class="p">(</span><span class="n">N</span><span class="p">,</span><span class="w"> </span><span class="n">N</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="n">MatAdd</span><span class="o">&lt;&lt;&lt;</span><span class="n">numBlocks</span><span class="p">,</span><span class="w"> </span><span class="n">threadsPerBlock</span><span class="o">&gt;&gt;&gt;</span><span class="p">(</span><span class="n">A</span><span class="p">,</span><span class="w"> </span><span class="n">B</span><span class="p">,</span><span class="w"> </span><span class="n">C</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="p">...</span><span class="w"></span>
+<span class="p">}</span><span class="w"></span>
+</pre></div>
+</div>
+<p>There is a limit to the number of threads per block, since all threads of a block are expected to reside on the same streaming multiprocessor core and must share the limited memory resources of that core. On current GPUs, a thread block may contain up to 1024 threads.</p>
+<p>However, a kernel can be executed by multiple equally-shaped thread blocks, so that the total number of threads is equal to the number of threads per block times the number of blocks.</p>
+<p>Blocks are organized into a one-dimensional, two-dimensional, or three-dimensional <em>grid</em> of thread blocks as illustrated by <a class="reference external" href="index.html#thread-hierarchy-grid-of-thread-blocks">Figure 4</a>. The number of thread blocks in a grid is usually dictated by the size of the data being processed, which typically exceeds the number of processors in the system.</p>
+<figure class="align-center" id="thread-hierarchy-grid-of-thread-blocks">
+<a class="reference internal image-reference" href="_images/grid-of-thread-blocks.png"><img alt="Grid of Thread Blocks" src="_images/grid-of-thread-blocks.png" style="width: 454px;"/></a>
+<figcaption>
+<p><span class="caption-number">Figure 4 </span><span class="caption-text">Grid of Thread Blocks</span><a class="headerlink" href="#thread-hierarchy-grid-of-thread-blocks" title="Permalink to this image"></a></p>
+</figcaption>
+</figure>
+<p>The number of threads per block and the number of blocks per grid specified in the <code class="docutils literal notranslate"><span class="pre">&lt;&lt;&lt;...&gt;&gt;&gt;</span></code> syntax can be of type <code class="docutils literal notranslate"><span class="pre">int</span></code> or <code class="docutils literal notranslate"><span class="pre">dim3</span></code>. Two-dimensional blocks or grids can be specified as in the example above.</p>
+<p>Each block within the grid can be identified by a one-dimensional, two-dimensional, or three-dimensional unique index accessible within the kernel through the built-in <code class="docutils literal notranslate"><span class="pre">blockIdx</span></code> variable. The dimension of the thread block is accessible within the kernel through the built-in <code class="docutils literal notranslate"><span class="pre">blockDim</span></code> variable.</p>
+<p>Extending the previous <code class="docutils literal notranslate"><span class="pre">MatAdd()</span></code> example to handle multiple blocks, the code becomes as follows.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="c1">// Kernel definition</span>
+<span class="n">__global__</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">MatAdd</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">A</span><span class="p">[</span><span class="n">N</span><span class="p">][</span><span class="n">N</span><span class="p">],</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">B</span><span class="p">[</span><span class="n">N</span><span class="p">][</span><span class="n">N</span><span class="p">],</span><span class="w"></span>
+<span class="kt">float</span><span class="w"> </span><span class="n">C</span><span class="p">[</span><span class="n">N</span><span class="p">][</span><span class="n">N</span><span class="p">])</span><span class="w"></span>
+<span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">blockIdx</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">blockDim</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">threadIdx</span><span class="p">.</span><span class="n">x</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">blockIdx</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">blockDim</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">threadIdx</span><span class="p">.</span><span class="n">y</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">N</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">N</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="n">C</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">A</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">B</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">];</span><span class="w"></span>
+<span class="p">}</span><span class="w"></span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"></span>
+<span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="p">...</span><span class="w"></span>
+<span class="w">    </span><span class="c1">// Kernel invocation</span>
+<span class="w">    </span><span class="n">dim3</span><span class="w"> </span><span class="n">threadsPerBlock</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="n">dim3</span><span class="w"> </span><span class="nf">numBlocks</span><span class="p">(</span><span class="n">N</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">threadsPerBlock</span><span class="p">.</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">N</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">threadsPerBlock</span><span class="p">.</span><span class="n">y</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="n">MatAdd</span><span class="o">&lt;&lt;&lt;</span><span class="n">numBlocks</span><span class="p">,</span><span class="w"> </span><span class="n">threadsPerBlock</span><span class="o">&gt;&gt;&gt;</span><span class="p">(</span><span class="n">A</span><span class="p">,</span><span class="w"> </span><span class="n">B</span><span class="p">,</span><span class="w"> </span><span class="n">C</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="p">...</span><span class="w"></span>
+<span class="p">}</span><span class="w"></span>
+</pre></div>
+</div>
+<p>A thread block size of 16x16 (256 threads), although arbitrary in this case, is a common choice. The grid is created with enough blocks to have one thread per matrix element as before. For simplicity, this example assumes that the number of threads per grid in each dimension is evenly divisible by the number of threads per block in that dimension, although that need not be the case.</p>
+<p>Thread blocks are required to execute independently: It must be possible to execute them in any order, in parallel or in series. This independence requirement allows thread blocks to be scheduled in any order across any number of cores as illustrated by <a class="reference external" href="index.html#scalable-programming-model-automatic-scalability">Figure 3</a>, enabling programmers to write code that scales with the number of cores.</p>
+<p>Threads within a block can cooperate by sharing data through some <em>shared memory</em> and by synchronizing their execution to coordinate memory accesses. More precisely, one can specify synchronization points in the kernel by calling the <code class="docutils literal notranslate"><span class="pre">__syncthreads()</span></code> intrinsic function; <code class="docutils literal notranslate"><span class="pre">__syncthreads()</span></code> acts as a barrier at which all threads in the block must wait before any is allowed to proceed. <a class="reference external" href="index.html#shared-memory">Shared Memory</a> gives an example of using shared memory. In addition to <code class="docutils literal notranslate"><span class="pre">__syncthreads()</span></code>, the <a class="reference external" href="index.html#cooperative-groups">Cooperative Groups API</a> provides a rich set of thread-synchronization primitives.</p>
+<p>For efficient cooperation, the shared memory is expected to be a low-latency memory near each processor core (much like an L1 cache) and <code class="docutils literal notranslate"><span class="pre">__syncthreads()</span></code> is expected to be lightweight.</p>
+<section id="thread-block-clusters">
+<h3><span class="section-number">2.2.1. </span>Thread Block Clusters<a class="headerlink" href="#thread-block-clusters" title="Permalink to this headline"></a></h3>
+<p>With the introduction of NVIDIA <a class="reference external" href="index.html#compute-capability-9-0">Compute Capability 9.0</a>, the CUDA programming model introduces an optional level of hierarchy called Thread Block Clusters that are made up of thread blocks. Similar to how threads in a thread block are guaranteed to be co-scheduled on a streaming multiprocessor, thread blocks in a cluster are also guaranteed to be co-scheduled on a GPU Processing Cluster (GPC) in the GPU.</p>
+<p>Similar to thread blocks, clusters are also organized into a one-dimension, two-dimension, or three-dimension as illustrated by <a class="reference external" href="index.html#thread-block-clusters-grid-of-clusters">Figure 5</a>. The number of thread blocks in a cluster can be user-defined, and a maximum of 8 thread blocks in a cluster is supported as a portable cluster size in CUDA.
+Note that on GPU hardware or MIG configurations which are too small to support 8 multiprocessors the maximum cluster size will be reduced accordingly. Identification of these smaller configurations, as well as of larger configurations supporting a thread block cluster size beyond 8, is architecture-specific and can be queried using the <code class="docutils literal notranslate"><span class="pre">cudaOccupancyMaxPotentialClusterSize</span></code> API.</p>
+<figure class="align-center" id="thread-block-clusters-grid-of-clusters">
+<a class="reference internal image-reference" href="_images/grid-of-clusters.png"><img alt="Grid of Thread Block Clusters" src="_images/grid-of-clusters.png" style="width: 454px;"/></a>
+<figcaption>
+<p><span class="caption-number">Figure 5 </span><span class="caption-text">Grid of Thread Block Clusters</span><a class="headerlink" href="#thread-block-clusters-grid-of-clusters" title="Permalink to this image"></a></p>
+</figcaption>
+</figure>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In a kernel launched using cluster support, the gridDim variable still denotes the size in terms of number of thread blocks, for compatibility purposes. The rank of a block in a cluster can be found using the <a class="reference external" href="index.html#cluster-group">Cluster Group</a> API.</p>
+</div>
+<p>A thread block cluster can be enabled in a kernel either using a compiler time kernel attribute using <code class="docutils literal notranslate"><span class="pre">__cluster_dims__(X,Y,Z)</span></code> or using the CUDA kernel launch API <code class="docutils literal notranslate"><span class="pre">cudaLaunchKernelEx</span></code>. The example below shows how to launch a cluster using compiler time kernel attribute. The cluster size using kernel attribute is fixed at compile time and then the kernel can be launched using the classical <code class="docutils literal notranslate"><span class="pre">&lt;&lt;&lt;</span> <span class="pre">,</span> <span class="pre">&gt;&gt;&gt;</span></code>. If a kernel uses compile-time cluster size, the cluster size cannot be modified when launching the kernel.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="c1">// Kernel definition</span>
+<span class="c1">// Compile time cluster size 2 in X-dimension and 1 in Y and Z dimension</span>
+<span class="n">__global__</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">__cluster_dims__</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">cluster_kernel</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="o">*</span><span class="n">input</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="o">*</span><span class="w"> </span><span class="n">output</span><span class="p">)</span><span class="w"></span>
+<span class="p">{</span><span class="w"></span>
+
+<span class="p">}</span><span class="w"></span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"></span>
+<span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="o">*</span><span class="n">input</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">output</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="c1">// Kernel invocation with compile time cluster size</span>
+<span class="w">    </span><span class="n">dim3</span><span class="w"> </span><span class="nf">threadsPerBlock</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="n">dim3</span><span class="w"> </span><span class="nf">numBlocks</span><span class="p">(</span><span class="n">N</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">threadsPerBlock</span><span class="p">.</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">N</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">threadsPerBlock</span><span class="p">.</span><span class="n">y</span><span class="p">);</span><span class="w"></span>
+
+<span class="w">    </span><span class="c1">// The grid dimension is not affected by cluster launch, and is still enumerated</span>
+<span class="w">    </span><span class="c1">// using number of blocks.</span>
+<span class="w">    </span><span class="c1">// The grid dimension must be a multiple of cluster size.</span>
+<span class="w">    </span><span class="n">cluster_kernel</span><span class="o">&lt;&lt;&lt;</span><span class="n">numBlocks</span><span class="p">,</span><span class="w"> </span><span class="n">threadsPerBlock</span><span class="o">&gt;&gt;&gt;</span><span class="p">(</span><span class="n">input</span><span class="p">,</span><span class="w"> </span><span class="n">output</span><span class="p">);</span><span class="w"></span>
+<span class="p">}</span><span class="w"></span>
+</pre></div>
+</div>
+<p>A thread block cluster size can also be set at runtime and the kernel can be launched using the CUDA kernel launch API <code class="docutils literal notranslate"><span class="pre">cudaLaunchKernelEx</span></code>. The code example below shows how to launch a cluster kernel using the extensible API.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="c1">// Kernel definition</span>
+<span class="c1">// No compile time attribute attached to the kernel</span>
+<span class="n">__global__</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">cluster_kernel</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="o">*</span><span class="n">input</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="o">*</span><span class="w"> </span><span class="n">output</span><span class="p">)</span><span class="w"></span>
+<span class="p">{</span><span class="w"></span>
+
+<span class="p">}</span><span class="w"></span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"></span>
+<span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="o">*</span><span class="n">input</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">output</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="n">dim3</span><span class="w"> </span><span class="nf">threadsPerBlock</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="n">dim3</span><span class="w"> </span><span class="nf">numBlocks</span><span class="p">(</span><span class="n">N</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">threadsPerBlock</span><span class="p">.</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">N</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">threadsPerBlock</span><span class="p">.</span><span class="n">y</span><span class="p">);</span><span class="w"></span>
+
+<span class="w">    </span><span class="c1">// Kernel invocation with runtime cluster size</span>
+<span class="w">    </span><span class="p">{</span><span class="w"></span>
+<span class="w">        </span><span class="n">cudaLaunchConfig_t</span><span class="w"> </span><span class="n">config</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span><span class="w"></span>
+<span class="w">        </span><span class="c1">// The grid dimension is not affected by cluster launch, and is still enumerated</span>
+<span class="w">        </span><span class="c1">// using number of blocks.</span>
+<span class="w">        </span><span class="c1">// The grid dimension should be a multiple of cluster size.</span>
+<span class="w">        </span><span class="n">config</span><span class="p">.</span><span class="n">gridDim</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">numBlocks</span><span class="p">;</span><span class="w"></span>
+<span class="w">        </span><span class="n">config</span><span class="p">.</span><span class="n">blockDim</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">threadsPerBlock</span><span class="p">;</span><span class="w"></span>
+
+<span class="w">        </span><span class="n">cudaLaunchAttribute</span><span class="w"> </span><span class="n">attribute</span><span class="p">[</span><span class="mi">1</span><span class="p">];</span><span class="w"></span>
+<span class="w">        </span><span class="n">attribute</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cudaLaunchAttributeClusterDimension</span><span class="p">;</span><span class="w"></span>
+<span class="w">        </span><span class="n">attribute</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="n">val</span><span class="p">.</span><span class="n">clusterDim</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w"> </span><span class="c1">// Cluster size in X-dimension</span>
+<span class="w">        </span><span class="n">attribute</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="n">val</span><span class="p">.</span><span class="n">clusterDim</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"></span>
+<span class="w">        </span><span class="n">attribute</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="n">val</span><span class="p">.</span><span class="n">clusterDim</span><span class="p">.</span><span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"></span>
+<span class="w">        </span><span class="n">config</span><span class="p">.</span><span class="n">attrs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">attribute</span><span class="p">;</span><span class="w"></span>
+<span class="w">        </span><span class="n">config</span><span class="p">.</span><span class="n">numAttrs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"></span>
+
+<span class="w">        </span><span class="n">cudaLaunchKernelEx</span><span class="p">(</span><span class="o">&amp;</span><span class="n">config</span><span class="p">,</span><span class="w"> </span><span class="n">cluster_kernel</span><span class="p">,</span><span class="w"> </span><span class="n">input</span><span class="p">,</span><span class="w"> </span><span class="n">output</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="p">}</span><span class="w"></span>
+<span class="p">}</span><span class="w"></span>
+</pre></div>
+</div>
+<p>In GPUs with compute capability 9.0, all the thread blocks in the cluster are guaranteed to be co-scheduled on a single GPU Processing Cluster (GPC) and allow thread blocks in the cluster to perform hardware-supported synchronization using the <a class="reference external" href="index.html#cluster-group">Cluster Group</a> API <code class="docutils literal notranslate"><span class="pre">cluster.sync()</span></code>. Cluster group also provides member functions to query cluster group size in terms of number of threads or number of blocks using <code class="docutils literal notranslate"><span class="pre">num_threads()</span></code> and <code class="docutils literal notranslate"><span class="pre">num_blocks()</span></code> API respectively. The rank of a thread or block in the cluster group can be queried using <code class="docutils literal notranslate"><span class="pre">dim_threads()</span></code> and <code class="docutils literal notranslate"><span class="pre">dim_blocks()</span></code> API respectively.</p>
+<p>Thread blocks that belong to a cluster have access to the Distributed Shared Memory. Thread blocks in a cluster have the ability to read, write, and perform atomics to any address in the distributed shared memory. <a class="reference external" href="index.html#distributed-shared-memory">Distributed Shared Memory</a> gives an example of performing histograms in distributed shared memory.</p>
+</section>
+</section>
+<section id="memory-hierarchy">
+<h2><span class="section-number">2.3. </span>Memory Hierarchy<a class="headerlink" href="#memory-hierarchy" title="Permalink to this headline"></a></h2>
+<p>CUDA threads may access data from multiple memory spaces during their execution as illustrated by <a class="reference external" href="index.html#memory-hierarchy-memory-hierarchy-figure">Figure 6</a>. Each thread has private local memory. Each thread block has shared memory visible to all threads of the block and with the same lifetime as the block. Thread blocks in a thread block cluster can perform read, write, and atomics operations on each other’s shared memory. All threads have access to the same global memory.</p>
+<p>There are also two additional read-only memory spaces accessible by all threads: the constant and texture memory spaces. The global, constant, and texture memory spaces are optimized for different memory usages (see <a class="reference external" href="index.html#device-memory-accesses">Device Memory Accesses</a>). Texture memory also offers different addressing modes, as well as data filtering, for some specific data formats (see <a class="reference external" href="index.html#texture-and-surface-memory">Texture and Surface Memory</a>).</p>
+<p>The global, constant, and texture memory spaces are persistent across kernel launches by the same application.</p>
+<figure class="align-center" id="memory-hierarchy-memory-hierarchy-figure">
+<img alt="Memory Hierarchy" src="_images/memory-hierarchy.png"/>
+<figcaption>
+<p><span class="caption-number">Figure 6 </span><span class="caption-text">Memory Hierarchy</span><a class="headerlink" href="#memory-hierarchy-memory-hierarchy-figure" title="Permalink to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="heterogeneous-programming">
+<h2><span class="section-number">2.4. </span>Heterogeneous Programming<a class="headerlink" href="#heterogeneous-programming" title="Permalink to this headline"></a></h2>
+<p>As illustrated by <a class="reference external" href="index.html#heterogeneous-programming-heterogeneous-programming">Figure 7</a>, the CUDA programming model assumes that the CUDA threads execute on a physically separate <em>device</em> that operates as a coprocessor to the <em>host</em> running the C++ program. This is the case, for example, when the kernels execute on a GPU and the rest of the C++ program executes on a CPU.</p>
+<p>The CUDA programming model also assumes that both the host and the device maintain their own separate memory spaces in DRAM, referred to as <em>host memory</em> and <em>device memory</em>, respectively. Therefore, a program manages the global, constant, and texture memory spaces visible to kernels through calls to the CUDA runtime (described in <a class="reference external" href="index.html#programming-interface">Programming Interface</a>). This includes device memory allocation and deallocation as well as data transfer between host and device memory.</p>
+<p>Unified Memory provides <em>managed memory</em> to bridge the host and device memory spaces. Managed memory is accessible from all CPUs and GPUs in the system as a single, coherent memory image with a common address space. This capability enables oversubscription of device memory and can greatly simplify the task of porting applications by eliminating the need to explicitly mirror data on host and device. See <a class="reference external" href="index.html#um-unified-memory-programming-hd">Unified Memory Programming</a> for an introduction to Unified Memory.</p>
+<figure class="align-center" id="heterogeneous-programming-heterogeneous-programming">
+<img alt="Heterogeneous Programming" src="_images/heterogeneous-programming.png"/>
+<figcaption>
+<p><span class="caption-number">Figure 7 </span><span class="caption-text">Heterogeneous Programming</span><a class="headerlink" href="#heterogeneous-programming-heterogeneous-programming" title="Permalink to this image"></a></p>
+<div class="legend">
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Serial code executes on the host while parallel code executes on the device.</p>
+</div>
+</div>
+</figcaption>
+</figure>
+</section>
+<section id="asynchronous-simt-programming-model">
+<h2><span class="section-number">2.5. </span>Asynchronous SIMT Programming Model<a class="headerlink" href="#asynchronous-simt-programming-model" title="Permalink to this headline"></a></h2>
+<p>In the CUDA programming model a thread is the lowest level of abstraction for doing a computation or a memory operation. Starting with devices based on the NVIDIA Ampere GPU architecture, the CUDA programming model provides acceleration to memory operations via the asynchronous programming model. The asynchronous programming model defines the behavior of asynchronous operations with respect to CUDA threads.</p>
+<p>The asynchronous programming model defines the behavior of <a class="reference external" href="index.html#aw-barrier">Asynchronous Barrier</a> for synchronization between CUDA threads. The model also explains and defines how <a class="reference external" href="index.html#asynchronous-data-copies">cuda::memcpy_async</a> can be used to move data asynchronously from global memory while computing in the GPU.</p>
+<section id="asynchronous-operations">
+<h3><span class="section-number">2.5.1. </span>Asynchronous Operations<a class="headerlink" href="#asynchronous-operations" title="Permalink to this headline"></a></h3>
+<p>An asynchronous operation is defined as an operation that is initiated by a CUDA thread and is executed asynchronously as-if by another thread. In a well formed program one or more CUDA threads synchronize with the asynchronous operation. The CUDA thread that initiated the asynchronous operation is not required to be among the synchronizing threads.</p>
+<p>Such an asynchronous thread (an as-if thread) is always associated with the CUDA thread that initiated the asynchronous operation. An asynchronous operation uses a synchronization object to synchronize the completion of the operation. Such a synchronization object can be explicitly managed by a user (e.g., <code class="docutils literal notranslate"><span class="pre">cuda::memcpy_async</span></code>) or implicitly managed within a library (e.g., <code class="docutils literal notranslate"><span class="pre">cooperative_groups::memcpy_async</span></code>).</p>
+<p>A synchronization object could be a <code class="docutils literal notranslate"><span class="pre">cuda::barrier</span></code> or a <code class="docutils literal notranslate"><span class="pre">cuda::pipeline</span></code>. These objects are explained in detail in <a class="reference external" href="index.html#aw-barrier">Asynchronous Barrier</a> and <a class="reference external" href="index.html#asynchronous-data-copies">Asynchronous Data Copies using cuda::pipeline</a>. These synchronization objects can be used at different thread scopes. A scope defines the set of threads that may use the synchronization object to synchronize with the asynchronous operation. The following table defines the thread scopes available in CUDA C++ and the threads that can be synchronized with each.</p>
+<table class="table-no-stripes colwidths-given docutils align-default">
+<colgroup>
+<col style="width: 70%"/>
+<col style="width: 30%"/>
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Thread Scope</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cuda::thread_scope::thread_scope_thread</span></code></p></td>
+<td><p>Only the CUDA thread which initiated asynchronous operations synchronizes.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cuda::thread_scope::thread_scope_block</span></code></p></td>
+<td><p>All or any CUDA threads within the same thread block as the initiating thread synchronizes.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cuda::thread_scope::thread_scope_device</span></code></p></td>
+<td><p>All or any CUDA threads in the same GPU device as the initiating thread synchronizes.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cuda::thread_scope::thread_scope_system</span></code></p></td>
+<td><p>All or any CUDA or CPU threads in the same system as the initiating thread synchronizes.</p></td>
+</tr>
+</tbody>
+</table>
+<p>These thread scopes are implemented as extensions to standard C++ in the <a class="reference external" href="https://nvidia.github.io/libcudacxx/extended_api/memory_model.html#thread-scopes">CUDA Standard C++</a> library.</p>
+</section>
+</section>
+<section id="compute-capability">
+<h2><span class="section-number">2.6. </span>Compute Capability<a class="headerlink" href="#compute-capability" title="Permalink to this headline"></a></h2>
+<p>The <em>compute capability</em> of a device is represented by a version number, also sometimes called its “SM version”. This version number identifies the features supported by the GPU hardware and is used by applications at runtime to determine which hardware features and/or instructions are available on the present GPU.</p>
+<p>The compute capability comprises a major revision number <em>X</em> and a minor revision number <em>Y</em> and is denoted by <em>X.Y</em>.</p>
+<p>Devices with the same major revision number are of the same core architecture. The major revision number is 9 for devices based on the <em>NVIDIA Hopper GPU</em> architecture, 8 for devices based on the <em>NVIDIA Ampere GPU</em> architecture, 7 for devices based on the <em>Volta</em> architecture, 6 for devices based on the <em>Pascal</em> architecture, 5 for devices based on the <em>Maxwell</em> architecture, and 3 for devices based on the <em>Kepler</em> architecture.</p>
+<p>The minor revision number corresponds to an incremental improvement to the core architecture, possibly including new features.</p>
+<p><em>Turing</em> is the architecture for devices of compute capability 7.5, and is an incremental update based on the <em>Volta</em> architecture.</p>
+<p><a class="reference external" href="index.html#cuda-enabled-gpus">CUDA-Enabled GPUs</a> lists of all CUDA-enabled devices along with their compute capability. <a class="reference external" href="index.html#compute-capabilities">Compute Capabilities</a> gives the technical specifications of each compute capability.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The compute capability version of a particular GPU should not be confused with the CUDA version (for example, CUDA 7.5, CUDA 8, CUDA 9), which is the version of the CUDA <em>software platform</em>. The CUDA platform is used by application developers to create applications that run on many generations of GPU architectures, including future GPU architectures yet to be invented. While new versions of the CUDA platform often add native support for a new GPU architecture by supporting the compute capability version of that architecture, new versions of the CUDA platform typically also include software features that are independent of hardware generation.</p>
+</div>
+<p>The <em>Tesla</em> and <em>Fermi</em> architectures are no longer supported starting with CUDA 7.0 and CUDA 9.0, respectively.</p>
+</section>
+</section>
+<section id="programming-interface">
+<h1><span class="section-number">3. </span>Programming Interface<a class="headerlink" href="#programming-interface" title="Permalink to this headline"></a></h1>
+<p>CUDA C++ provides a simple path for users familiar with the C++ programming language to easily write programs for execution by the device.</p>
+<p>It consists of a minimal set of extensions to the C++ language and a runtime library.</p>
+<p>The core language extensions have been introduced in <a class="reference external" href="index.html#programming-model">Programming Model</a>. They allow programmers to define a kernel as a C++ function and use some new syntax to specify the grid and block dimension each time the function is called. A complete description of all extensions can be found in <a class="reference external" href="index.html#c-language-extensions">C++ Language Extensions</a>. Any source file that contains some of these extensions must be compiled with <code class="docutils literal notranslate"><span class="pre">nvcc</span></code> as outlined in <a class="reference external" href="index.html#compilation-with-nvcc">Compilation with NVCC</a>.</p>
+<p>The runtime is introduced in <a class="reference external" href="index.html#cuda-c-runtime">CUDA Runtime</a>. It provides C and C++ functions that execute on the host to allocate and deallocate device memory, transfer data between host memory and device memory, manage systems with multiple devices, etc. A complete description of the runtime can be found in the CUDA reference manual.</p>
+<p>The runtime is built on top of a lower-level C API, the CUDA driver API, which is also accessible by the application. The driver API provides an additional level of control by exposing lower-level concepts such as CUDA contexts - the analogue of host processes for the device - and CUDA modules - the analogue of dynamically loaded libraries for the device. Most applications do not use the driver API as they do not need this additional level of control and when using the runtime, context and module management are implicit, resulting in more concise code. As the runtime is interoperable with the driver API, most applications that need some driver API features can default to use the runtime API and only use the driver API where needed. The driver API is introduced in <a class="reference external" href="index.html#driver-api">Driver API</a> and fully described in the reference manual.</p>
+
+<section id="cuda-runtime">
+<span id="cuda-c-runtime"></span><h2><span class="section-number">3.2. </span>CUDA Runtime<a class="headerlink" href="#cuda-runtime" title="Permalink to this headline"></a></h2>
+<p>The runtime is implemented in the <code class="docutils literal notranslate"><span class="pre">cudart</span></code> library, which is linked to the application, either statically via <code class="docutils literal notranslate"><span class="pre">cudart.lib</span></code> or <code class="docutils literal notranslate"><span class="pre">libcudart.a</span></code>, or dynamically via <code class="docutils literal notranslate"><span class="pre">cudart.dll</span></code> or <code class="docutils literal notranslate"><span class="pre">libcudart.so</span></code>. Applications that require <code class="docutils literal notranslate"><span class="pre">cudart.dll</span></code> and/or <code class="docutils literal notranslate"><span class="pre">cudart.so</span></code> for dynamic linking typically include them as part of the application installation package. It is only safe to pass the address of CUDA runtime symbols between components that link to the same instance of the CUDA runtime.</p>
+<p>All its entry points are prefixed with <code class="docutils literal notranslate"><span class="pre">cuda</span></code>.</p>
+<p>As mentioned in <a class="reference external" href="index.html#heterogeneous-programming">Heterogeneous Programming</a>, the CUDA programming model assumes a system composed of a host and a device, each with their own separate memory. <a class="reference external" href="index.html#device-memory">Device Memory</a> gives an overview of the runtime functions used to manage device memory.</p>
+<p><a class="reference external" href="index.html#shared-memory">Shared Memory</a> illustrates the use of shared memory, introduced in <a class="reference external" href="index.html#thread-hierarchy">Thread Hierarchy</a>, to maximize performance.</p>
+<p><a class="reference external" href="index.html#page-locked-host-memory">Page-Locked Host Memory</a> introduces page-locked host memory that is required to overlap kernel execution with data transfers between host and device memory.</p>
+<p><a class="reference external" href="index.html#asynchronous-concurrent-execution">Asynchronous Concurrent Execution</a> describes the concepts and API used to enable asynchronous concurrent execution at various levels in the system.</p>
+<p><a class="reference external" href="index.html#multi-device-system">Multi-Device System</a> shows how the programming model extends to a system with multiple devices attached to the same host.</p>
+<p><a class="reference external" href="index.html#error-checking">Error Checking</a> describes how to properly check the errors generated by the runtime.</p>
+<p><a class="reference external" href="index.html#call-stack">Call Stack</a> mentions the runtime functions used to manage the CUDA C++ call stack.</p>
+<p><a class="reference external" href="index.html#texture-and-surface-memory">Texture and Surface Memory</a> presents the texture and surface memory spaces that provide another way to access device memory; they also expose a subset of the GPU texturing hardware.</p>
+<p><a class="reference external" href="index.html#graphics-interoperability">Graphics Interoperability</a> introduces the various functions the runtime provides to interoperate with the two main graphics APIs, OpenGL and Direct3D.</p>
+
+
+
+<section id="shared-memory">
+<h3><span class="section-number">3.2.4. </span>Shared Memory<a class="headerlink" href="#shared-memory" title="Permalink to this headline"></a></h3>
+<p>As detailed in <a class="reference external" href="index.html#variable-memory-space-specifiers">Variable Memory Space Specifiers</a> shared memory is allocated using the <code class="docutils literal notranslate"><span class="pre">__shared__</span></code> memory space specifier.</p>
+<p>Shared memory is expected to be much faster than global memory as mentioned in <a class="reference external" href="index.html#thread-hierarchy">Thread Hierarchy</a> and detailed in <a class="reference external" href="index.html#shared-memory">Shared Memory</a>. It can be used as scratchpad memory (or software managed cache) to minimize global memory accesses from a CUDA block as illustrated by the following matrix multiplication example.</p>
+<p>The following code sample is a straightforward implementation of matrix multiplication that does not take advantage of shared memory. Each thread reads one row of <em>A</em> and one column of <em>B</em> and computes the corresponding element of <em>C</em> as illustrated in <a class="reference external" href="index.html#shared-memory-matrix-multiplication-no-shared-memory">Figure 8</a>. <em>A</em> is therefore read <em>B.width</em> times from global memory and <em>B</em> is read <em>A.height</em> times.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="c1">// Matrices are stored in row-major order:</span>
+<span class="c1">// M(row, col) = *(M.elements + row * M.width + col)</span>
+<span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">width</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">height</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="kt">float</span><span class="o">*</span><span class="w"> </span><span class="n">elements</span><span class="p">;</span><span class="w"></span>
+<span class="p">}</span><span class="w"> </span><span class="n">Matrix</span><span class="p">;</span><span class="w"></span>
+
+<span class="c1">// Thread block size</span>
+<span class="cp">#define BLOCK_SIZE 16</span>
+
+<span class="c1">// Forward declaration of the matrix multiplication kernel</span>
+<span class="n">__global__</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">MatMulKernel</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Matrix</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Matrix</span><span class="p">,</span><span class="w"> </span><span class="n">Matrix</span><span class="p">);</span><span class="w"></span>
+
+<span class="c1">// Matrix multiplication - Host code</span>
+<span class="c1">// Matrix dimensions are assumed to be multiples of BLOCK_SIZE</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">MatMul</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Matrix</span><span class="w"> </span><span class="n">A</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Matrix</span><span class="w"> </span><span class="n">B</span><span class="p">,</span><span class="w"> </span><span class="n">Matrix</span><span class="w"> </span><span class="n">C</span><span class="p">)</span><span class="w"></span>
+<span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="c1">// Load A and B to device memory</span>
+<span class="w">    </span><span class="n">Matrix</span><span class="w"> </span><span class="n">d_A</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="n">d_A</span><span class="p">.</span><span class="n">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">A</span><span class="p">.</span><span class="n">width</span><span class="p">;</span><span class="w"> </span><span class="n">d_A</span><span class="p">.</span><span class="n">height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">A</span><span class="p">.</span><span class="n">height</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">A</span><span class="p">.</span><span class="n">width</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">A</span><span class="p">.</span><span class="n">height</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="kt">float</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="n">cudaMalloc</span><span class="p">(</span><span class="o">&amp;</span><span class="n">d_A</span><span class="p">.</span><span class="n">elements</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="n">cudaMemcpy</span><span class="p">(</span><span class="n">d_A</span><span class="p">.</span><span class="n">elements</span><span class="p">,</span><span class="w"> </span><span class="n">A</span><span class="p">.</span><span class="n">elements</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">,</span><span class="w"></span>
+<span class="w">               </span><span class="n">cudaMemcpyHostToDevice</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="n">Matrix</span><span class="w"> </span><span class="n">d_B</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="n">d_B</span><span class="p">.</span><span class="n">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">B</span><span class="p">.</span><span class="n">width</span><span class="p">;</span><span class="w"> </span><span class="n">d_B</span><span class="p">.</span><span class="n">height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">B</span><span class="p">.</span><span class="n">height</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">B</span><span class="p">.</span><span class="n">width</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">B</span><span class="p">.</span><span class="n">height</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="kt">float</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="n">cudaMalloc</span><span class="p">(</span><span class="o">&amp;</span><span class="n">d_B</span><span class="p">.</span><span class="n">elements</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="n">cudaMemcpy</span><span class="p">(</span><span class="n">d_B</span><span class="p">.</span><span class="n">elements</span><span class="p">,</span><span class="w"> </span><span class="n">B</span><span class="p">.</span><span class="n">elements</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">,</span><span class="w"></span>
+<span class="w">               </span><span class="n">cudaMemcpyHostToDevice</span><span class="p">);</span><span class="w"></span>
+
+<span class="w">    </span><span class="c1">// Allocate C in device memory</span>
+<span class="w">    </span><span class="n">Matrix</span><span class="w"> </span><span class="n">d_C</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="n">d_C</span><span class="p">.</span><span class="n">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">C</span><span class="p">.</span><span class="n">width</span><span class="p">;</span><span class="w"> </span><span class="n">d_C</span><span class="p">.</span><span class="n">height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">C</span><span class="p">.</span><span class="n">height</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">C</span><span class="p">.</span><span class="n">width</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">C</span><span class="p">.</span><span class="n">height</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="kt">float</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="n">cudaMalloc</span><span class="p">(</span><span class="o">&amp;</span><span class="n">d_C</span><span class="p">.</span><span class="n">elements</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">);</span><span class="w"></span>
+
+<span class="w">    </span><span class="c1">// Invoke kernel</span>
+<span class="w">    </span><span class="n">dim3</span><span class="w"> </span><span class="n">dimBlock</span><span class="p">(</span><span class="n">BLOCK_SIZE</span><span class="p">,</span><span class="w"> </span><span class="n">BLOCK_SIZE</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="n">dim3</span><span class="w"> </span><span class="n">dimGrid</span><span class="p">(</span><span class="n">B</span><span class="p">.</span><span class="n">width</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">dimBlock</span><span class="p">.</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">A</span><span class="p">.</span><span class="n">height</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">dimBlock</span><span class="p">.</span><span class="n">y</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="n">MatMulKernel</span><span class="o">&lt;&lt;&lt;</span><span class="n">dimGrid</span><span class="p">,</span><span class="w"> </span><span class="n">dimBlock</span><span class="o">&gt;&gt;&gt;</span><span class="p">(</span><span class="n">d_A</span><span class="p">,</span><span class="w"> </span><span class="n">d_B</span><span class="p">,</span><span class="w"> </span><span class="n">d_C</span><span class="p">);</span><span class="w"></span>
+
+<span class="w">    </span><span class="c1">// Read C from device memory</span>
+<span class="w">    </span><span class="n">cudaMemcpy</span><span class="p">(</span><span class="n">C</span><span class="p">.</span><span class="n">elements</span><span class="p">,</span><span class="w"> </span><span class="n">d_C</span><span class="p">.</span><span class="n">elements</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">,</span><span class="w"></span>
+<span class="w">               </span><span class="n">cudaMemcpyDeviceToHost</span><span class="p">);</span><span class="w"></span>
+
+<span class="w">    </span><span class="c1">// Free device memory</span>
+<span class="w">    </span><span class="n">cudaFree</span><span class="p">(</span><span class="n">d_A</span><span class="p">.</span><span class="n">elements</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="n">cudaFree</span><span class="p">(</span><span class="n">d_B</span><span class="p">.</span><span class="n">elements</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="n">cudaFree</span><span class="p">(</span><span class="n">d_C</span><span class="p">.</span><span class="n">elements</span><span class="p">);</span><span class="w"></span>
+<span class="p">}</span><span class="w"></span>
+
+<span class="c1">// Matrix multiplication kernel called by MatMul()</span>
+<span class="n">__global__</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">MatMulKernel</span><span class="p">(</span><span class="n">Matrix</span><span class="w"> </span><span class="n">A</span><span class="p">,</span><span class="w"> </span><span class="n">Matrix</span><span class="w"> </span><span class="n">B</span><span class="p">,</span><span class="w"> </span><span class="n">Matrix</span><span class="w"> </span><span class="n">C</span><span class="p">)</span><span class="w"></span>
+<span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="c1">// Each thread computes one element of C</span>
+<span class="w">    </span><span class="c1">// by accumulating results into Cvalue</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">Cvalue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">blockIdx</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">blockDim</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">threadIdx</span><span class="p">.</span><span class="n">y</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">col</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">blockIdx</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">blockDim</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">threadIdx</span><span class="p">.</span><span class="n">x</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">A</span><span class="p">.</span><span class="n">width</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">e</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="n">Cvalue</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">A</span><span class="p">.</span><span class="n">elements</span><span class="p">[</span><span class="n">row</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">A</span><span class="p">.</span><span class="n">width</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">e</span><span class="p">]</span><span class="w"></span>
+<span class="w">                </span><span class="o">*</span><span class="w"> </span><span class="n">B</span><span class="p">.</span><span class="n">elements</span><span class="p">[</span><span class="n">e</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">B</span><span class="p">.</span><span class="n">width</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">col</span><span class="p">];</span><span class="w"></span>
+<span class="w">    </span><span class="n">C</span><span class="p">.</span><span class="n">elements</span><span class="p">[</span><span class="n">row</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">C</span><span class="p">.</span><span class="n">width</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">col</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Cvalue</span><span class="p">;</span><span class="w"></span>
+<span class="p">}</span><span class="w"></span>
+</pre></div>
+</div>
+<figure class="align-default" id="shared-memory-matrix-multiplication-no-shared-memory">
+<img alt="_images/matrix-multiplication-without-shared-memory.png" src="_images/matrix-multiplication-without-shared-memory.png"/>
+<figcaption>
+<p><span class="caption-number">Figure 8 </span><span class="caption-text">Matrix Multiplication without Shared Memory</span><a class="headerlink" href="#shared-memory-matrix-multiplication-no-shared-memory" title="Permalink to this image"></a></p>
+</figcaption>
+</figure>
+<p>The following code sample is an implementation of matrix multiplication that does take advantage of shared memory. In this implementation, each thread block is responsible for computing one square sub-matrix <em>Csub</em> of <em>C</em> and each thread within the block is responsible for computing one element of <em>Csub</em>. As illustrated in <a class="reference external" href="index.html#shared-memory-matrix-multiplication-shared-memory">Figure 9</a>, <em>Csub</em> is equal to the product of two rectangular matrices: the sub-matrix of <em>A</em> of dimension (<em>A.width, block_size</em>) that has the same row indices as <em>Csub</em>, and the sub-matrix of <em>B</em> of dimension (<em>block_size, A.width</em> )that has the same column indices as <em>Csub</em>. In order to fit into the device’s resources, these two rectangular matrices are divided into as many square matrices of dimension <em>block_size</em> as necessary and <em>Csub</em> is computed as the sum of the products of these square matrices. Each of these products is performed by first loading the two corresponding square matrices from global memory to shared memory with one thread loading one element of each matrix, and then by having each thread compute one element of the product. Each thread accumulates the result of each of these products into a register and once done writes the result to global memory.</p>
+<p>By blocking the computation this way, we take advantage of fast shared memory and save a lot of global memory bandwidth since <em>A</em> is only read (<em>B.width / block_size</em>) times from global memory and <em>B</em> is read (<em>A.height / block_size</em>) times.</p>
+<p>The <em>Matrix</em> type from the previous code sample is augmented with a <em>stride</em> field, so that sub-matrices can be efficiently represented with the same type. <a class="reference external" href="index.html#device-function-specifier">__device__</a> functions are used to get and set elements and build any sub-matrix from a matrix.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="c1">// Matrices are stored in row-major order:</span>
+<span class="c1">// M(row, col) = *(M.elements + row * M.stride + col)</span>
+<span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">width</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">height</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">stride</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="kt">float</span><span class="o">*</span><span class="w"> </span><span class="n">elements</span><span class="p">;</span><span class="w"></span>
+<span class="p">}</span><span class="w"> </span><span class="n">Matrix</span><span class="p">;</span><span class="w"></span>
+<span class="c1">// Get a matrix element</span>
+<span class="n">__device__</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">GetElement</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Matrix</span><span class="w"> </span><span class="n">A</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">row</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">col</span><span class="p">)</span><span class="w"></span>
+<span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">A</span><span class="p">.</span><span class="n">elements</span><span class="p">[</span><span class="n">row</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">A</span><span class="p">.</span><span class="n">stride</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">col</span><span class="p">];</span><span class="w"></span>
+<span class="p">}</span><span class="w"></span>
+<span class="c1">// Set a matrix element</span>
+<span class="n">__device__</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">SetElement</span><span class="p">(</span><span class="n">Matrix</span><span class="w"> </span><span class="n">A</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">row</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">col</span><span class="p">,</span><span class="w"></span>
+<span class="w">                           </span><span class="kt">float</span><span class="w"> </span><span class="n">value</span><span class="p">)</span><span class="w"></span>
+<span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="n">A</span><span class="p">.</span><span class="n">elements</span><span class="p">[</span><span class="n">row</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">A</span><span class="p">.</span><span class="n">stride</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">col</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">value</span><span class="p">;</span><span class="w"></span>
+<span class="p">}</span><span class="w"></span>
+<span class="c1">// Get the BLOCK_SIZExBLOCK_SIZE sub-matrix Asub of A that is</span>
+<span class="c1">// located col sub-matrices to the right and row sub-matrices down</span>
+<span class="c1">// from the upper-left corner of A</span>
+<span class="w"> </span><span class="n">__device__</span><span class="w"> </span><span class="n">Matrix</span><span class="w"> </span><span class="n">GetSubMatrix</span><span class="p">(</span><span class="n">Matrix</span><span class="w"> </span><span class="n">A</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">row</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">col</span><span class="p">)</span><span class="w"></span>
+<span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="n">Matrix</span><span class="w"> </span><span class="n">Asub</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="n">Asub</span><span class="p">.</span><span class="n">width</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">BLOCK_SIZE</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="n">Asub</span><span class="p">.</span><span class="n">height</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">BLOCK_SIZE</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="n">Asub</span><span class="p">.</span><span class="n">stride</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">A</span><span class="p">.</span><span class="n">stride</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="n">Asub</span><span class="p">.</span><span class="n">elements</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">A</span><span class="p">.</span><span class="n">elements</span><span class="p">[</span><span class="n">A</span><span class="p">.</span><span class="n">stride</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">BLOCK_SIZE</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">row</span><span class="w"></span>
+<span class="w">                                         </span><span class="o">+</span><span class="w"> </span><span class="n">BLOCK_SIZE</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">col</span><span class="p">];</span><span class="w"></span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">Asub</span><span class="p">;</span><span class="w"></span>
+<span class="p">}</span><span class="w"></span>
+<span class="c1">// Thread block size</span>
+<span class="cp">#define BLOCK_SIZE 16</span>
+<span class="c1">// Forward declaration of the matrix multiplication kernel</span>
+<span class="n">__global__</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">MatMulKernel</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Matrix</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Matrix</span><span class="p">,</span><span class="w"> </span><span class="n">Matrix</span><span class="p">);</span><span class="w"></span>
+<span class="c1">// Matrix multiplication - Host code</span>
+<span class="c1">// Matrix dimensions are assumed to be multiples of BLOCK_SIZE</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">MatMul</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Matrix</span><span class="w"> </span><span class="n">A</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Matrix</span><span class="w"> </span><span class="n">B</span><span class="p">,</span><span class="w"> </span><span class="n">Matrix</span><span class="w"> </span><span class="n">C</span><span class="p">)</span><span class="w"></span>
+<span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="c1">// Load A and B to device memory</span>
+<span class="w">    </span><span class="n">Matrix</span><span class="w"> </span><span class="n">d_A</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="n">d_A</span><span class="p">.</span><span class="n">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d_A</span><span class="p">.</span><span class="n">stride</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">A</span><span class="p">.</span><span class="n">width</span><span class="p">;</span><span class="w"> </span><span class="n">d_A</span><span class="p">.</span><span class="n">height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">A</span><span class="p">.</span><span class="n">height</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">A</span><span class="p">.</span><span class="n">width</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">A</span><span class="p">.</span><span class="n">height</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="kt">float</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="n">cudaMalloc</span><span class="p">(</span><span class="o">&amp;</span><span class="n">d_A</span><span class="p">.</span><span class="n">elements</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="n">cudaMemcpy</span><span class="p">(</span><span class="n">d_A</span><span class="p">.</span><span class="n">elements</span><span class="p">,</span><span class="w"> </span><span class="n">A</span><span class="p">.</span><span class="n">elements</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">,</span><span class="w"></span>
+<span class="w">               </span><span class="n">cudaMemcpyHostToDevice</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="n">Matrix</span><span class="w"> </span><span class="n">d_B</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="n">d_B</span><span class="p">.</span><span class="n">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d_B</span><span class="p">.</span><span class="n">stride</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">B</span><span class="p">.</span><span class="n">width</span><span class="p">;</span><span class="w"> </span><span class="n">d_B</span><span class="p">.</span><span class="n">height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">B</span><span class="p">.</span><span class="n">height</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">B</span><span class="p">.</span><span class="n">width</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">B</span><span class="p">.</span><span class="n">height</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="kt">float</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="n">cudaMalloc</span><span class="p">(</span><span class="o">&amp;</span><span class="n">d_B</span><span class="p">.</span><span class="n">elements</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="n">cudaMemcpy</span><span class="p">(</span><span class="n">d_B</span><span class="p">.</span><span class="n">elements</span><span class="p">,</span><span class="w"> </span><span class="n">B</span><span class="p">.</span><span class="n">elements</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">,</span><span class="w"></span>
+<span class="w">    </span><span class="n">cudaMemcpyHostToDevice</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="c1">// Allocate C in device memory</span>
+<span class="w">    </span><span class="n">Matrix</span><span class="w"> </span><span class="n">d_C</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="n">d_C</span><span class="p">.</span><span class="n">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d_C</span><span class="p">.</span><span class="n">stride</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">C</span><span class="p">.</span><span class="n">width</span><span class="p">;</span><span class="w"> </span><span class="n">d_C</span><span class="p">.</span><span class="n">height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">C</span><span class="p">.</span><span class="n">height</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">C</span><span class="p">.</span><span class="n">width</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">C</span><span class="p">.</span><span class="n">height</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="kt">float</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="n">cudaMalloc</span><span class="p">(</span><span class="o">&amp;</span><span class="n">d_C</span><span class="p">.</span><span class="n">elements</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="c1">// Invoke kernel</span>
+<span class="w">    </span><span class="n">dim3</span><span class="w"> </span><span class="n">dimBlock</span><span class="p">(</span><span class="n">BLOCK_SIZE</span><span class="p">,</span><span class="w"> </span><span class="n">BLOCK_SIZE</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="n">dim3</span><span class="w"> </span><span class="n">dimGrid</span><span class="p">(</span><span class="n">B</span><span class="p">.</span><span class="n">width</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">dimBlock</span><span class="p">.</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">A</span><span class="p">.</span><span class="n">height</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">dimBlock</span><span class="p">.</span><span class="n">y</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="n">MatMulKernel</span><span class="o">&lt;&lt;&lt;</span><span class="n">dimGrid</span><span class="p">,</span><span class="w"> </span><span class="n">dimBlock</span><span class="o">&gt;&gt;&gt;</span><span class="p">(</span><span class="n">d_A</span><span class="p">,</span><span class="w"> </span><span class="n">d_B</span><span class="p">,</span><span class="w"> </span><span class="n">d_C</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="c1">// Read C from device memory</span>
+<span class="w">    </span><span class="n">cudaMemcpy</span><span class="p">(</span><span class="n">C</span><span class="p">.</span><span class="n">elements</span><span class="p">,</span><span class="w"> </span><span class="n">d_C</span><span class="p">.</span><span class="n">elements</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">,</span><span class="w"></span>
+<span class="w">               </span><span class="n">cudaMemcpyDeviceToHost</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="c1">// Free device memory</span>
+<span class="w">    </span><span class="n">cudaFree</span><span class="p">(</span><span class="n">d_A</span><span class="p">.</span><span class="n">elements</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="n">cudaFree</span><span class="p">(</span><span class="n">d_B</span><span class="p">.</span><span class="n">elements</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="n">cudaFree</span><span class="p">(</span><span class="n">d_C</span><span class="p">.</span><span class="n">elements</span><span class="p">);</span><span class="w"></span>
+<span class="p">}</span><span class="w"></span>
+<span class="c1">// Matrix multiplication kernel called by MatMul()</span>
+<span class="w"> </span><span class="n">__global__</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">MatMulKernel</span><span class="p">(</span><span class="n">Matrix</span><span class="w"> </span><span class="n">A</span><span class="p">,</span><span class="w"> </span><span class="n">Matrix</span><span class="w"> </span><span class="n">B</span><span class="p">,</span><span class="w"> </span><span class="n">Matrix</span><span class="w"> </span><span class="n">C</span><span class="p">)</span><span class="w"></span>
+<span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="c1">// Block row and column</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">blockRow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">blockIdx</span><span class="p">.</span><span class="n">y</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">blockCol</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">blockIdx</span><span class="p">.</span><span class="n">x</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="c1">// Each thread block computes one sub-matrix Csub of C</span>
+<span class="w">    </span><span class="n">Matrix</span><span class="w"> </span><span class="n">Csub</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GetSubMatrix</span><span class="p">(</span><span class="n">C</span><span class="p">,</span><span class="w"> </span><span class="n">blockRow</span><span class="p">,</span><span class="w"> </span><span class="n">blockCol</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="c1">// Each thread computes one element of Csub</span>
+<span class="w">    </span><span class="c1">// by accumulating results into Cvalue</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">Cvalue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="c1">// Thread row and column within Csub</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">threadIdx</span><span class="p">.</span><span class="n">y</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">col</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">threadIdx</span><span class="p">.</span><span class="n">x</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="c1">// Loop over all the sub-matrices of A and B that are</span>
+<span class="w">    </span><span class="c1">// required to compute Csub</span>
+<span class="w">    </span><span class="c1">// Multiply each pair of sub-matrices together</span>
+<span class="w">    </span><span class="c1">// and accumulate the results</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="p">(</span><span class="n">A</span><span class="p">.</span><span class="n">width</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">BLOCK_SIZE</span><span class="p">);</span><span class="w"> </span><span class="o">++</span><span class="n">m</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">        </span><span class="c1">// Get sub-matrix Asub of A</span>
+<span class="w">        </span><span class="n">Matrix</span><span class="w"> </span><span class="n">Asub</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GetSubMatrix</span><span class="p">(</span><span class="n">A</span><span class="p">,</span><span class="w"> </span><span class="n">blockRow</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">);</span><span class="w"></span>
+<span class="w">        </span><span class="c1">// Get sub-matrix Bsub of B</span>
+<span class="w">        </span><span class="n">Matrix</span><span class="w"> </span><span class="n">Bsub</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GetSubMatrix</span><span class="p">(</span><span class="n">B</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">blockCol</span><span class="p">);</span><span class="w"></span>
+<span class="w">        </span><span class="c1">// Shared memory used to store Asub and Bsub respectively</span>
+<span class="w">        </span><span class="n">__shared__</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">As</span><span class="p">[</span><span class="n">BLOCK_SIZE</span><span class="p">][</span><span class="n">BLOCK_SIZE</span><span class="p">];</span><span class="w"></span>
+<span class="w">        </span><span class="n">__shared__</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">Bs</span><span class="p">[</span><span class="n">BLOCK_SIZE</span><span class="p">][</span><span class="n">BLOCK_SIZE</span><span class="p">];</span><span class="w"></span>
+<span class="w">        </span><span class="c1">// Load Asub and Bsub from device memory to shared memory</span>
+<span class="w">        </span><span class="c1">// Each thread loads one element of each sub-matrix</span>
+<span class="w">        </span><span class="n">As</span><span class="p">[</span><span class="n">row</span><span class="p">][</span><span class="n">col</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GetElement</span><span class="p">(</span><span class="n">Asub</span><span class="p">,</span><span class="w"> </span><span class="n">row</span><span class="p">,</span><span class="w"> </span><span class="n">col</span><span class="p">);</span><span class="w"></span>
+<span class="w">        </span><span class="n">Bs</span><span class="p">[</span><span class="n">row</span><span class="p">][</span><span class="n">col</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GetElement</span><span class="p">(</span><span class="n">Bsub</span><span class="p">,</span><span class="w"> </span><span class="n">row</span><span class="p">,</span><span class="w"> </span><span class="n">col</span><span class="p">);</span><span class="w"></span>
+<span class="w">        </span><span class="c1">// Synchronize to make sure the sub-matrices are loaded</span>
+<span class="w">        </span><span class="c1">// before starting the computation</span>
+<span class="w">        </span><span class="n">__syncthreads</span><span class="p">();</span><span class="w"></span>
+<span class="w">        </span><span class="c1">// Multiply Asub and Bsub together</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">BLOCK_SIZE</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">e</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="n">Cvalue</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">As</span><span class="p">[</span><span class="n">row</span><span class="p">][</span><span class="n">e</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Bs</span><span class="p">[</span><span class="n">e</span><span class="p">][</span><span class="n">col</span><span class="p">];</span><span class="w"></span>
+<span class="w">        </span><span class="c1">// Synchronize to make sure that the preceding</span>
+<span class="w">        </span><span class="c1">// computation is done before loading two new</span>
+<span class="w">        </span><span class="c1">// sub-matrices of A and B in the next iteration</span>
+<span class="w">        </span><span class="n">__syncthreads</span><span class="p">();</span><span class="w"></span>
+<span class="w">    </span><span class="p">}</span><span class="w"></span>
+<span class="w">    </span><span class="c1">// Write Csub to device memory</span>
+<span class="w">    </span><span class="c1">// Each thread writes one element</span>
+<span class="w">    </span><span class="n">SetElement</span><span class="p">(</span><span class="n">Csub</span><span class="p">,</span><span class="w"> </span><span class="n">row</span><span class="p">,</span><span class="w"> </span><span class="n">col</span><span class="p">,</span><span class="w"> </span><span class="n">Cvalue</span><span class="p">);</span><span class="w"></span>
+<span class="p">}</span><span class="w"></span>
+</pre></div>
+</div>
+<figure class="align-default" id="shared-memory-matrix-multiplication-shared-memory">
+<img alt="_images/matrix-multiplication-with-shared-memory.png" src="_images/matrix-multiplication-with-shared-memory.png"/>
+<figcaption>
+<p><span class="caption-number">Figure 9 </span><span class="caption-text">Matrix Multiplication with Shared Memory</span><a class="headerlink" href="#shared-memory-matrix-multiplication-shared-memory" title="Permalink to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+</section>
+
+
+
+
+</section>
+
+
+
+<section id="c-language-extensions">
+<span id="id27"></span><h1><span class="section-number">7. </span>C++ Language Extensions<a class="headerlink" href="#c-language-extensions" title="Permalink to this headline"></a></h1>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section id="warp-shuffle-functions">
+<span id="id47"></span><h2><span class="section-number">7.22. </span>Warp Shuffle Functions<a class="headerlink" href="#warp-shuffle-functions" title="Permalink to this headline"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">__shfl_sync</span></code>, <code class="docutils literal notranslate"><span class="pre">__shfl_up_sync</span></code>, <code class="docutils literal notranslate"><span class="pre">__shfl_down_sync</span></code>, and <code class="docutils literal notranslate"><span class="pre">__shfl_xor_sync</span></code> exchange a variable between threads within a <a class="reference external" href="index.html#simt-architecture">warp</a>.</p>
+<p>Supported by devices of compute capability 5.0 or higher.</p>
+<p>Deprecation Notice: <code class="docutils literal notranslate"><span class="pre">__shfl</span></code>, <code class="docutils literal notranslate"><span class="pre">__shfl_up</span></code>, <code class="docutils literal notranslate"><span class="pre">__shfl_down</span></code>, and <code class="docutils literal notranslate"><span class="pre">__shfl_xor</span></code> have been deprecated in CUDA 9.0 for all devices.</p>
+<p>Removal Notice: When targeting devices with compute capability 7.x or higher, <code class="docutils literal notranslate"><span class="pre">__shfl</span></code>, <code class="docutils literal notranslate"><span class="pre">__shfl_up</span></code>, <code class="docutils literal notranslate"><span class="pre">__shfl_down</span></code>, and <code class="docutils literal notranslate"><span class="pre">__shfl_xor</span></code> are no longer available and their sync variants should be used instead.</p>
+<section id="warp-shuffle-synopsis">
+<span id="id48"></span><h3><span class="section-number">7.22.1. </span>Synopsis<a class="headerlink" href="#warp-shuffle-synopsis" title="Permalink to this headline"></a></h3>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">T</span><span class="w"> </span><span class="nf">__shfl_sync</span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="n">mask</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">var</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">srcLane</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">width</span><span class="o">=</span><span class="n">warpSize</span><span class="p">);</span><span class="w"></span>
+<span class="n">T</span><span class="w"> </span><span class="nf">__shfl_up_sync</span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="n">mask</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">var</span><span class="p">,</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">delta</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">width</span><span class="o">=</span><span class="n">warpSize</span><span class="p">);</span><span class="w"></span>
+<span class="n">T</span><span class="w"> </span><span class="nf">__shfl_down_sync</span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="n">mask</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">var</span><span class="p">,</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">delta</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">width</span><span class="o">=</span><span class="n">warpSize</span><span class="p">);</span><span class="w"></span>
+<span class="n">T</span><span class="w"> </span><span class="nf">__shfl_xor_sync</span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="n">mask</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">var</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">laneMask</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">width</span><span class="o">=</span><span class="n">warpSize</span><span class="p">);</span><span class="w"></span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">T</span></code> can be <code class="docutils literal notranslate"><span class="pre">int</span></code>, <code class="docutils literal notranslate"><span class="pre">unsigned</span> <span class="pre">int</span></code>, <code class="docutils literal notranslate"><span class="pre">long</span></code>, <code class="docutils literal notranslate"><span class="pre">unsigned</span> <span class="pre">long</span></code>, <code class="docutils literal notranslate"><span class="pre">long</span> <span class="pre">long</span></code>, <code class="docutils literal notranslate"><span class="pre">unsigned</span> <span class="pre">long</span> <span class="pre">long</span></code>, <code class="docutils literal notranslate"><span class="pre">float</span></code> or <code class="docutils literal notranslate"><span class="pre">double</span></code>. With the <code class="docutils literal notranslate"><span class="pre">cuda_fp16.h</span></code> header included, <code class="docutils literal notranslate"><span class="pre">T</span></code> can also be <code class="docutils literal notranslate"><span class="pre">__half</span></code> or <code class="docutils literal notranslate"><span class="pre">__half2</span></code>. Similarly, with the <code class="docutils literal notranslate"><span class="pre">cuda_bf16.h</span></code> header included, <code class="docutils literal notranslate"><span class="pre">T</span></code> can also be <code class="docutils literal notranslate"><span class="pre">__nv_bfloat16</span></code> or <code class="docutils literal notranslate"><span class="pre">__nv_bfloat162</span></code>.</p>
+</section>
+<section id="warp-shuffle-description">
+<span id="id49"></span><h3><span class="section-number">7.22.2. </span>Description<a class="headerlink" href="#warp-shuffle-description" title="Permalink to this headline"></a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">__shfl_sync()</span></code> intrinsics permit exchanging of a variable between threads within a warp without use of shared memory. The exchange occurs simultaneously for all <a class="reference external" href="index.html#simt-architecture-notes">active</a> threads within the warp (and named in <code class="docutils literal notranslate"><span class="pre">mask</span></code>), moving 4 or 8 bytes of data per thread depending on the type.</p>
+<p>Threads within a warp are referred to as <em>lanes</em>, and may have an index between 0 and <code class="docutils literal notranslate"><span class="pre">warpSize-1</span></code> (inclusive). Four source-lane addressing modes are supported:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">__shfl_sync()</span></code></dt><dd><p>Direct copy from indexed lane</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">__shfl_up_sync()</span></code></dt><dd><p>Copy from a lane with lower ID relative to caller</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">__shfl_down_sync()</span></code></dt><dd><p>Copy from a lane with higher ID relative to caller</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">__shfl_xor_sync()</span></code></dt><dd><p>Copy from a lane based on bitwise XOR of own lane ID</p>
+</dd>
+</dl>
+<p>Threads may only read data from another thread which is actively participating in the <code class="docutils literal notranslate"><span class="pre">__shfl_sync()</span></code> command. If the target thread is <a class="reference external" href="index.html#simt-architecture-notes">inactive</a>, the retrieved value is undefined.</p>
+<p>All of the <code class="docutils literal notranslate"><span class="pre">__shfl_sync()</span></code> intrinsics take an optional <code class="docutils literal notranslate"><span class="pre">width</span></code> parameter which alters the behavior of the intrinsic. <code class="docutils literal notranslate"><span class="pre">width</span></code> must have a value which is a power of two in the range [1, warpSize] (i.e., 1, 2, 4, 8, 16 or 32). Results are undefined for other values.</p>
+<p><code class="docutils literal notranslate"><span class="pre">__shfl_sync()</span></code> returns the value of <code class="docutils literal notranslate"><span class="pre">var</span></code> held by the thread whose ID is given by <code class="docutils literal notranslate"><span class="pre">srcLane</span></code>. If width is less than <code class="docutils literal notranslate"><span class="pre">warpSize</span></code> then each subsection of the warp behaves as a separate entity with a starting logical lane ID of 0. If <code class="docutils literal notranslate"><span class="pre">srcLane</span></code> is outside the range <code class="docutils literal notranslate"><span class="pre">[0:width-1]</span></code>, the value returned corresponds to the value of var held by the <code class="docutils literal notranslate"><span class="pre">srcLane</span> <span class="pre">modulo</span> <span class="pre">width</span></code> (i.e. within the same subsection).</p>
+<p><code class="docutils literal notranslate"><span class="pre">__shfl_up_sync()</span></code> calculates a source lane ID by subtracting <code class="docutils literal notranslate"><span class="pre">delta</span></code> from the caller’s lane ID. The value of <code class="docutils literal notranslate"><span class="pre">var</span></code> held by the resulting lane ID is returned: in effect, <code class="docutils literal notranslate"><span class="pre">var</span></code> is shifted up the warp by <code class="docutils literal notranslate"><span class="pre">delta</span></code> lanes. If width is less than <code class="docutils literal notranslate"><span class="pre">warpSize</span></code> then each subsection of the warp behaves as a separate entity with a starting logical lane ID of 0. The source lane index will not wrap around the value of <code class="docutils literal notranslate"><span class="pre">width</span></code>, so effectively the lower <code class="docutils literal notranslate"><span class="pre">delta</span></code> lanes will be unchanged.</p>
+<p><code class="docutils literal notranslate"><span class="pre">__shfl_down_sync()</span></code> calculates a source lane ID by adding <code class="docutils literal notranslate"><span class="pre">delta</span></code> to the caller’s lane ID. The value of <code class="docutils literal notranslate"><span class="pre">var</span></code> held by the resulting lane ID is returned: this has the effect of shifting <code class="docutils literal notranslate"><span class="pre">var</span></code> down the warp by <code class="docutils literal notranslate"><span class="pre">delta</span></code> lanes. If width is less than <code class="docutils literal notranslate"><span class="pre">warpSize</span></code> then each subsection of the warp behaves as a separate entity with a starting logical lane ID of 0. As for <code class="docutils literal notranslate"><span class="pre">__shfl_up_sync()</span></code>, the ID number of the source lane will not wrap around the value of width and so the upper <code class="docutils literal notranslate"><span class="pre">delta</span></code> lanes will remain unchanged.</p>
+<p><code class="docutils literal notranslate"><span class="pre">__shfl_xor_sync()</span></code> calculates a source line ID by performing a bitwise XOR of the caller’s lane ID with <code class="docutils literal notranslate"><span class="pre">laneMask</span></code>: the value of <code class="docutils literal notranslate"><span class="pre">var</span></code> held by the resulting lane ID is returned. If <code class="docutils literal notranslate"><span class="pre">width</span></code> is less than <code class="docutils literal notranslate"><span class="pre">warpSize</span></code> then each group of <code class="docutils literal notranslate"><span class="pre">width</span></code> consecutive threads are able to access elements from earlier groups of threads, however if they attempt to access elements from later groups of threads their own value of <code class="docutils literal notranslate"><span class="pre">var</span></code> will be returned. This mode implements a butterfly addressing pattern such as is used in tree reduction and broadcast.</p>
+<p>The new <code class="docutils literal notranslate"><span class="pre">*_sync</span></code> shfl intrinsics take in a mask indicating the threads participating in the call. A bit, representing the thread’s lane id, must be set for each participating thread to ensure they are properly converged before the intrinsic is executed by the hardware. Each calling thread must have its own bit set in the mask and all non-exited threads named in mask must execute the same intrinsic with the same mask, or the result is undefined.</p>
+<p>Threads may only read data from another thread which is actively participating in the <code class="docutils literal notranslate"><span class="pre">__shfl_sync()</span></code> command. If the target thread is inactive, the retrieved value is undefined.</p>
+<p>These intrinsics do not imply a memory barrier. They do not guarantee any memory ordering.</p>
+</section>
+<section id="examples">
+<span id="warp-examples"></span><h3><span class="section-number">7.22.3. </span>Examples<a class="headerlink" href="#examples" title="Permalink to this headline"></a></h3>
+<section id="broadcast-of-a-single-value-across-a-warp">
+<span id="warp-examples-broadcast"></span><h4><span class="section-number">7.22.3.1. </span>Broadcast of a single value across a warp<a class="headerlink" href="#broadcast-of-a-single-value-across-a-warp" title="Permalink to this headline"></a></h4>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span><span class="cp"></span>
+
+<span class="n">__global__</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">bcast</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">arg</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">laneId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">threadIdx</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mh">0x1f</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">value</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">laneId</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w">        </span><span class="c1">// Note unused variable for</span>
+<span class="w">        </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">arg</span><span class="p">;</span><span class="w">        </span><span class="c1">// all threads except lane 0</span>
+<span class="w">    </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">__shfl_sync</span><span class="p">(</span><span class="mh">0xffffffff</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span><span class="w">   </span><span class="c1">// Synchronize all threads in warp, and get &#34;value&#34; from lane 0</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">value</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">arg</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&#34;Thread %d failed.</span><span class="se">\n</span><span class="s">&#34;</span><span class="p">,</span><span class="w"> </span><span class="n">threadIdx</span><span class="p">.</span><span class="n">x</span><span class="p">);</span><span class="w"></span>
+<span class="p">}</span><span class="w"></span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="n">bcast</span><span class="o">&lt;&lt;&lt;</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">32</span><span class="w"> </span><span class="o">&gt;&gt;&gt;</span><span class="p">(</span><span class="mi">1234</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="n">cudaDeviceSynchronize</span><span class="p">();</span><span class="w"></span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"></span>
+<span class="p">}</span><span class="w"></span>
+</pre></div>
+</div>
+</section>
+<section id="inclusive-plus-scan-across-sub-partitions-of-8-threads">
+<span id="warp-examples-inclusive"></span><h4><span class="section-number">7.22.3.2. </span>Inclusive plus-scan across sub-partitions of 8 threads<a class="headerlink" href="#inclusive-plus-scan-across-sub-partitions-of-8-threads" title="Permalink to this headline"></a></h4>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span><span class="cp"></span>
+
+<span class="n">__global__</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">scan4</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">laneId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">threadIdx</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mh">0x1f</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="c1">// Seed sample starting value (inverse of lane ID)</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">31</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">laneId</span><span class="p">;</span><span class="w"></span>
+
+<span class="w">    </span><span class="c1">// Loop to accumulate scan within my partition.</span>
+<span class="w">    </span><span class="c1">// Scan requires log2(n) == 3 steps for 8 threads</span>
+<span class="w">    </span><span class="c1">// It works by an accumulated sum up the warp</span>
+<span class="w">    </span><span class="c1">// by 1, 2, 4, 8 etc. steps.</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="o">=</span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">&lt;=</span><span class="mi">4</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">*=</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">        </span><span class="c1">// We do the __shfl_sync unconditionally so that we</span>
+<span class="w">        </span><span class="c1">// can read even from threads which won&#39;t do a</span>
+<span class="w">        </span><span class="c1">// sum, and then conditionally assign the result.</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">__shfl_up_sync</span><span class="p">(</span><span class="mh">0xffffffff</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">);</span><span class="w"></span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">laneId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mi">7</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="n">value</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="p">}</span><span class="w"></span>
+
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&#34;Thread %d final value = %d</span><span class="se">\n</span><span class="s">&#34;</span><span class="p">,</span><span class="w"> </span><span class="n">threadIdx</span><span class="p">.</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">);</span><span class="w"></span>
+<span class="p">}</span><span class="w"></span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="n">scan4</span><span class="o">&lt;&lt;&lt;</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">32</span><span class="w"> </span><span class="o">&gt;&gt;&gt;</span><span class="p">();</span><span class="w"></span>
+<span class="w">    </span><span class="n">cudaDeviceSynchronize</span><span class="p">();</span><span class="w"></span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"></span>
+<span class="p">}</span><span class="w"></span>
+</pre></div>
+</div>
+</section>
+<section id="reduction-across-a-warp">
+<span id="warp-examples-reduction"></span><h4><span class="section-number">7.22.3.3. </span>Reduction across a warp<a class="headerlink" href="#reduction-across-a-warp" title="Permalink to this headline"></a></h4>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span><span class="cp"></span>
+
+<span class="n">__global__</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">warpReduce</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">laneId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">threadIdx</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mh">0x1f</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="c1">// Seed starting value as inverse lane ID</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">31</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">laneId</span><span class="p">;</span><span class="w"></span>
+
+<span class="w">    </span><span class="c1">// Use XOR mode to perform butterfly reduction</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="o">=</span><span class="mi">16</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">&gt;=</span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">/=</span><span class="mi">2</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="n">value</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">__shfl_xor_sync</span><span class="p">(</span><span class="mh">0xffffffff</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="mi">32</span><span class="p">);</span><span class="w"></span>
+
+<span class="w">    </span><span class="c1">// &#34;value&#34; now contains the sum across all threads</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&#34;Thread %d final value = %d</span><span class="se">\n</span><span class="s">&#34;</span><span class="p">,</span><span class="w"> </span><span class="n">threadIdx</span><span class="p">.</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">);</span><span class="w"></span>
+<span class="p">}</span><span class="w"></span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="n">warpReduce</span><span class="o">&lt;&lt;&lt;</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">32</span><span class="w"> </span><span class="o">&gt;&gt;&gt;</span><span class="p">();</span><span class="w"></span>
+<span class="w">    </span><span class="n">cudaDeviceSynchronize</span><span class="p">();</span><span class="w"></span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"></span>
+<span class="p">}</span><span class="w"></span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+<img src="../_static/NVIDIA-LogoBlack.svg" class="only-light"/>
+<img src="../_static/NVIDIA-LogoWhite.svg" class="only-dark"/>
+
+<p class="notices">
+<a href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/" target="_blank">Privacy Policy</a>
+|
+<a href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/" target="_blank">Manage My Privacy</a>
+|
+<a href="https://www.nvidia.com/en-us/preferences/start/" target="_blank">Do Not Sell or Share My Data</a>
+|
+<a href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/" target="_blank">Terms of Service</a>
+|
+<a href="https://www.nvidia.com/en-us/about-nvidia/accessibility/" target="_blank">Accessibility</a>
+|
+<a href="https://www.nvidia.com/en-us/about-nvidia/company-policies/" target="_blank">Corporate Policies</a>
+|
+<a href="https://www.nvidia.com/en-us/product-security/" target="_blank">Product Security</a>
+|
+<a href="https://www.nvidia.com/en-us/contact/" target="_blank">Contact</a>
+</p>
+
+<p>
+  Copyright © 2007-2024, NVIDIA Corporation &amp; affiliates. All rights reserved.
+</p>
+
+    <p>
+      <span class="lastupdated">Last updated on Aug 1, 2024.
+      </span></p>
+
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+ 
+
+
+
+
+</body></html>

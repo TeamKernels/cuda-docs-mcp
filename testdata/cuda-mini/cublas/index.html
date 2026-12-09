@@ -1,0 +1,619 @@
+<!DOCTYPE html><html class="writer-html5" lang="en"><head>
+  <meta charset="utf-8"/>
+<meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/"/>
+<meta content="The API Reference guide for cuBLAS, the CUDA Basic Linear Algebra Subroutine library." name="description"/>
+<meta content="CUDA cuBLAS, CUDA cuBLAS data, CUDA cuBLAS API, CUDA cuBLAS layout, CUDA cuBLAS function, CUDA cuBLAS BLAS, CUDA cuBLAS BLAS-extension, CUDA cuBLAS legacy, CUDA cuBLAS conversion, CUDA cuBLAS Fortran" name="keywords"/>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>cuBLAS</title>
+      
+      
+      
+      
+      
+      
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    
+    <link rel="index" title="Index" href="genindex.html"/>
+    <link rel="search" title="Search" href="search.html"/>
+    <link rel="prev" title="Contents" href="contents.html"/>
+ 
+
+ 
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+
+
+  
+
+<li>
+<a class="icon icon-home" href="../index.html"></a> »</li>
+  
+<li>
+<span class="section-number">1. </span>Introduction</li>
+
+      <li class="wy-breadcrumbs-aside">
+      </li>
+<li class="wy-breadcrumbs-aside">
+
+
+  <span>v12.6 |</span>
+
+
+
+  <a class="reference external" href="../pdf/CUBLAS_Library.pdf">PDF</a>
+
+
+
+  <span>|</span>
+
+
+
+  <a class="reference external" href="https://developer.nvidia.com/cuda-toolkit-archive">Archive</a>
+
+
+  <span> </span>
+</li>
+
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rubric-h1 rubric">cuBLAS</p>
+<p>The API Reference guide for cuBLAS, the CUDA Basic Linear Algebra Subroutine library.</p>
+<section id="introduction">
+<h1>
+<span class="section-number">1. </span>Introduction<a class="headerlink" href="#introduction" title="Permalink to this headline"></a>
+</h1>
+<p>The cuBLAS library is an implementation of BLAS (Basic Linear Algebra Subprograms) on top of the NVIDIA®CUDA™ runtime. It allows the user to access the computational resources of NVIDIA Graphics Processing Unit (GPU).</p>
+<p>The cuBLAS Library exposes four sets of APIs:</p>
+<ul class="simple">
+<li><p>The <a class="reference internal" href="#using-the-cublas-api"><span class="std std-ref">cuBLAS API</span></a>, which is simply called cuBLAS API in this document (starting with CUDA 6.0),</p></li>
+<li><p>The <a class="reference internal" href="#using-the-cublasxt-api"><span class="std std-ref">cuBLASXt API</span></a> (starting with CUDA 6.0), and</p></li>
+<li><p>The <a class="reference internal" href="#using-the-cublaslt-api"><span class="std std-ref">cuBLASLt API</span></a> (starting with CUDA 10.1)</p></li>
+<li><p>The <a class="reference internal" href="#using-the-cublasdx-api"><span class="std std-ref">cuBLASDx API</span></a> (not shipped with the CUDA Toolkit)</p></li>
+</ul>
+<p>To use the cuBLAS API, the application must allocate the required matrices and vectors in the GPU memory space, fill them with data, call the sequence of desired cuBLAS functions, and then upload the results from the GPU memory space back to the host. The cuBLAS API also provides helper functions for writing and retrieving data from the GPU.</p>
+<p>To use the cuBLASXt API, the application may have the data on the Host or any of the devices involved in the computation, and the Library will take care of dispatching the operation to, and transferring the data to, one or multiple GPUs present in the system, depending on the user request.</p>
+<p>The cuBLASLt is a lightweight library dedicated to GEneral Matrix-to-matrix Multiply (GEMM) operations with a new flexible API. This library adds flexibility in matrix data layouts, input types, compute types, and also in choosing the algorithmic implementations and heuristics through parameter programmability. After a set of options for the intended GEMM operation are identified by the user, these options can be used repeatedly for different inputs. This is analogous to how cuFFT and FFTW first create a plan and reuse for same size and type FFTs with different input data.</p>
+<section id="data-layout">
+<h2>
+<span class="section-number">1.1. </span>Data Layout<a class="headerlink" href="#data-layout" title="Permalink to this headline"></a>
+</h2>
+<p>For maximum compatibility with existing Fortran environments, the cuBLAS library uses column-major storage, and 1-based indexing. Since C and C++ use row-major storage, applications written in these languages can not use the native array semantics for two-dimensional arrays. Instead, macros or inline functions should be defined to implement matrices on top of one-dimensional arrays. For Fortran code ported to C in mechanical fashion, one may chose to retain 1-based indexing to avoid the need to transform loops. In this case, the array index of a matrix element in row “i” and column “j” can be computed via the following macro</p>
+<div class="highlight-c++ notranslate">
+<div class="highlight"><pre><span></span><span class="cp">#define IDX2F(i,j,ld) ((((j)-1)*(ld))+((i)-1))</span>
+</pre></div>
+</div>
+<p>Here, ld refers to the leading dimension of the matrix, which in the case of column-major storage is the number of rows of the allocated matrix (even if only a submatrix of it is being used). For natively written C and C++ code, one would most likely choose 0-based indexing, in which case the array index of a matrix element in row “i” and column “j” can be computed via the following macro</p>
+<div class="highlight-c++ notranslate">
+<div class="highlight"><pre><span></span><span class="cp">#define IDX2C(i,j,ld) (((j)*(ld))+(i))</span>
+</pre></div>
+</div>
+</section>
+<section id="new-and-legacy-cublas-api">
+<h2>
+<span class="section-number">1.2. </span>New and Legacy cuBLAS API<a class="headerlink" href="#new-and-legacy-cublas-api" title="Permalink to this headline"></a>
+</h2>
+<p>Starting with version 4.0, the cuBLAS Library provides a new API, in addition to the existing legacy API. This section discusses why a new API is provided, the advantages of using it, and the differences with the existing legacy API.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The legacy cuBLAS API is deprecated and will be removed in future release.</p>
+</div>
+<p>The new cuBLAS library API can be used by including the header file <code class="docutils literal notranslate"><span class="pre">cublas_v2.h</span></code>. It has the following features that the legacy cuBLAS API does not have:</p>
+<ul class="simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">handle</span></code> to the cuBLAS library context is initialized using the function and is explicitly passed to every subsequent library function call. This allows the user to have more control over the library setup when using multiple host threads and multiple GPUs. This also allows the cuBLAS APIs to be reentrant.</p></li>
+<li><p>The scalars <span class="math notranslate nohighlight">\(\alpha\)</span> and <span class="math notranslate nohighlight">\(\beta\)</span> can be passed by reference on the host or the device, instead of only being allowed to be passed by value on the host. This change allows library functions to execute asynchronously using streams even when <span class="math notranslate nohighlight">\(\alpha\)</span> and <span class="math notranslate nohighlight">\(\beta\)</span> are generated by a previous kernel.</p></li>
+<li><p>When a library routine returns a scalar result, it can be returned by reference on the host or the device, instead of only being allowed to be returned by value only on the host. This change allows library routines to be called asynchronously when the scalar result is generated and returned by reference on the device resulting in maximum parallelism.</p></li>
+<li><p>The error status <code class="docutils literal notranslate"><span class="pre">cublasStatus_t</span></code> is returned by all cuBLAS library function calls. This change facilitates debugging and simplifies software development. Note that <code class="docutils literal notranslate"><span class="pre">cublasStatus</span></code> was renamed <code class="docutils literal notranslate"><span class="pre">cublasStatus_t</span></code> to be more consistent with other types in the cuBLAS library.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">cublasAlloc()</span></code> and <code class="docutils literal notranslate"><span class="pre">cublasFree()</span></code> functions have been deprecated. This change removes these unnecessary wrappers around <code class="docutils literal notranslate"><span class="pre">cudaMalloc()</span></code> and <code class="docutils literal notranslate"><span class="pre">cudaFree()</span></code>, respectively.</p></li>
+<li><p>The function <code class="docutils literal notranslate"><span class="pre">cublasSetKernelStream()</span></code> was renamed <code class="docutils literal notranslate"><span class="pre">cublasSetStream()</span></code> to be more consistent with the other CUDA libraries.</p></li>
+</ul>
+<p>The legacy cuBLAS API, explained in more detail in <a class="reference internal" href="#id98">Using the cuBLAS Legacy API</a>, can be used by including the header file <code class="docutils literal notranslate"><span class="pre">cublas.h</span></code>. Since the legacy API is identical to the previously released cuBLAS library API, existing applications will work out of the box and automatically use this legacy API without any source code changes.</p>
+<p>The current and the legacy cuBLAS APIs cannot be used simultaneously in a single translation unit: including both <code class="docutils literal notranslate"><span class="pre">cublas.h</span></code> and <code class="docutils literal notranslate"><span class="pre">cublas_v2.h</span></code> header files will lead to compilation errors due to incompatible symbol redeclarations.</p>
+<p>In general, new applications should not use the legacy cuBLAS API, and existing applications should convert to using the new API if it requires sophisticated and optimal stream parallelism, or if it calls cuBLAS routines concurrently from multiple threads.</p>
+<p>For the rest of the document, the new cuBLAS Library API will simply be referred to as the cuBLAS Library API.</p>
+<p>As mentioned earlier the interfaces to the legacy and the cuBLAS library APIs are the header file <code class="docutils literal notranslate"><span class="pre">cublas.h</span></code> and <code class="docutils literal notranslate"><span class="pre">cublas_v2.h</span></code>, respectively. In addition, applications using the cuBLAS library need to link against:</p>
+<ul class="simple">
+<li><p>The DSO <code class="docutils literal notranslate"><span class="pre">cublas.so</span></code> for Linux,</p></li>
+<li><p>The DLL <code class="docutils literal notranslate"><span class="pre">cublas.dll</span></code> for Windows, or</p></li>
+<li><p>The dynamic library <code class="docutils literal notranslate"><span class="pre">cublas.dylib</span></code> for Mac OS X.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The same dynamic library implements both the new and legacy cuBLAS APIs.</p>
+</div>
+</section>
+<section id="example-code">
+<h2>
+<span class="section-number">1.3. </span>Example Code<a class="headerlink" href="#example-code" title="Permalink to this headline"></a>
+</h2>
+<p>For sample code references please see the two examples below. They show an application written in C using the cuBLAS library API with two indexing styles (Example 1. “Application Using C and cuBLAS: 1-based indexing” and Example 2. “Application Using C and cuBLAS: 0-based Indexing”).</p>
+<div class="highlight-c++ notranslate">
+<div class="highlight"><pre><span></span><span class="c1">//Example 1. Application Using C and cuBLAS: 1-based indexing</span>
+<span class="c1">//-----------------------------------------------------------</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span><span class="cp"></span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdlib.h&gt;</span><span class="cp"></span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;math.h&gt;</span><span class="cp"></span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cuda_runtime.h&gt;</span><span class="cp"></span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&#34;cublas_v2.h&#34;</span><span class="cp"></span>
+<span class="cp">#define M 6</span>
+<span class="cp">#define N 5</span>
+<span class="cp">#define IDX2F(i,j,ld) ((((j)-1)*(ld))+((i)-1))</span>
+
+<span class="k">static</span><span class="w"> </span><span class="n">__inline__</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">modify</span><span class="w"> </span><span class="p">(</span><span class="n">cublasHandle_t</span><span class="w"> </span><span class="n">handle</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="o">*</span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">ldm</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">q</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">alpha</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">beta</span><span class="p">){</span><span class="w"></span>
+<span class="w">    </span><span class="n">cublasSscal</span><span class="w"> </span><span class="p">(</span><span class="n">handle</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="o">-</span><span class="n">q</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">alpha</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">m</span><span class="p">[</span><span class="n">IDX2F</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">q</span><span class="p">,</span><span class="n">ldm</span><span class="p">)],</span><span class="w"> </span><span class="n">ldm</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="n">cublasSscal</span><span class="w"> </span><span class="p">(</span><span class="n">handle</span><span class="p">,</span><span class="w"> </span><span class="n">ldm</span><span class="o">-</span><span class="n">p</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">beta</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">m</span><span class="p">[</span><span class="n">IDX2F</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">q</span><span class="p">,</span><span class="n">ldm</span><span class="p">)],</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w"></span>
+<span class="p">}</span><span class="w"></span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="w"> </span><span class="p">(</span><span class="kt">void</span><span class="p">){</span><span class="w"></span>
+<span class="w">    </span><span class="n">cudaError_t</span><span class="w"> </span><span class="n">cudaStat</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="n">cublasStatus_t</span><span class="w"> </span><span class="n">stat</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="n">cublasHandle_t</span><span class="w"> </span><span class="n">handle</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="kt">float</span><span class="o">*</span><span class="w"> </span><span class="n">devPtrA</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="kt">float</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">malloc</span><span class="w"> </span><span class="p">(</span><span class="n">M</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">N</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">sizeof</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">a</span><span class="p">));</span><span class="w"></span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">        </span><span class="n">printf</span><span class="w"> </span><span class="p">(</span><span class="s">&#34;host memory allocation failed&#34;</span><span class="p">);</span><span class="w"></span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">EXIT_FAILURE</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="p">}</span><span class="w"></span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">N</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">M</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">            </span><span class="n">a</span><span class="p">[</span><span class="n">IDX2F</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">,</span><span class="n">M</span><span class="p">)]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">float</span><span class="p">)((</span><span class="n">i</span><span class="mi">-1</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">N</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">j</span><span class="p">);</span><span class="w"></span>
+<span class="w">        </span><span class="p">}</span><span class="w"></span>
+<span class="w">    </span><span class="p">}</span><span class="w"></span>
+<span class="w">    </span><span class="n">cudaStat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cudaMalloc</span><span class="w"> </span><span class="p">((</span><span class="kt">void</span><span class="o">**</span><span class="p">)</span><span class="o">&amp;</span><span class="n">devPtrA</span><span class="p">,</span><span class="w"> </span><span class="n">M</span><span class="o">*</span><span class="n">N</span><span class="o">*</span><span class="k">sizeof</span><span class="p">(</span><span class="o">*</span><span class="n">a</span><span class="p">));</span><span class="w"></span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">cudaStat</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">cudaSuccess</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">        </span><span class="n">printf</span><span class="w"> </span><span class="p">(</span><span class="s">&#34;device memory allocation failed&#34;</span><span class="p">);</span><span class="w"></span>
+<span class="w">        </span><span class="n">free</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">);</span><span class="w"></span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">EXIT_FAILURE</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="p">}</span><span class="w"></span>
+<span class="w">    </span><span class="n">stat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cublasCreate</span><span class="p">(</span><span class="o">&amp;</span><span class="n">handle</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">stat</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">CUBLAS_STATUS_SUCCESS</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">        </span><span class="n">printf</span><span class="w"> </span><span class="p">(</span><span class="s">&#34;CUBLAS initialization failed</span><span class="se">\n</span><span class="s">&#34;</span><span class="p">);</span><span class="w"></span>
+<span class="w">        </span><span class="n">free</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">);</span><span class="w"></span>
+<span class="w">        </span><span class="n">cudaFree</span><span class="w"> </span><span class="p">(</span><span class="n">devPtrA</span><span class="p">);</span><span class="w"></span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">EXIT_FAILURE</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="p">}</span><span class="w"></span>
+<span class="w">    </span><span class="n">stat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cublasSetMatrix</span><span class="w"> </span><span class="p">(</span><span class="n">M</span><span class="p">,</span><span class="w"> </span><span class="n">N</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="o">*</span><span class="n">a</span><span class="p">),</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">M</span><span class="p">,</span><span class="w"> </span><span class="n">devPtrA</span><span class="p">,</span><span class="w"> </span><span class="n">M</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">stat</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">CUBLAS_STATUS_SUCCESS</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">        </span><span class="n">printf</span><span class="w"> </span><span class="p">(</span><span class="s">&#34;data download failed&#34;</span><span class="p">);</span><span class="w"></span>
+<span class="w">        </span><span class="n">free</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">);</span><span class="w"></span>
+<span class="w">        </span><span class="n">cudaFree</span><span class="w"> </span><span class="p">(</span><span class="n">devPtrA</span><span class="p">);</span><span class="w"></span>
+<span class="w">        </span><span class="n">cublasDestroy</span><span class="p">(</span><span class="n">handle</span><span class="p">);</span><span class="w"></span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">EXIT_FAILURE</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="p">}</span><span class="w"></span>
+<span class="w">    </span><span class="n">modify</span><span class="w"> </span><span class="p">(</span><span class="n">handle</span><span class="p">,</span><span class="w"> </span><span class="n">devPtrA</span><span class="p">,</span><span class="w"> </span><span class="n">M</span><span class="p">,</span><span class="w"> </span><span class="n">N</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mf">16.0f</span><span class="p">,</span><span class="w"> </span><span class="mf">12.0f</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="n">stat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cublasGetMatrix</span><span class="w"> </span><span class="p">(</span><span class="n">M</span><span class="p">,</span><span class="w"> </span><span class="n">N</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="o">*</span><span class="n">a</span><span class="p">),</span><span class="w"> </span><span class="n">devPtrA</span><span class="p">,</span><span class="w"> </span><span class="n">M</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">M</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">stat</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">CUBLAS_STATUS_SUCCESS</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">        </span><span class="n">printf</span><span class="w"> </span><span class="p">(</span><span class="s">&#34;data upload failed&#34;</span><span class="p">);</span><span class="w"></span>
+<span class="w">        </span><span class="n">free</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">);</span><span class="w"></span>
+<span class="w">        </span><span class="n">cudaFree</span><span class="w"> </span><span class="p">(</span><span class="n">devPtrA</span><span class="p">);</span><span class="w"></span>
+<span class="w">        </span><span class="n">cublasDestroy</span><span class="p">(</span><span class="n">handle</span><span class="p">);</span><span class="w"></span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">EXIT_FAILURE</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="p">}</span><span class="w"></span>
+<span class="w">    </span><span class="n">cudaFree</span><span class="w"> </span><span class="p">(</span><span class="n">devPtrA</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="n">cublasDestroy</span><span class="p">(</span><span class="n">handle</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">N</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">M</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">            </span><span class="n">printf</span><span class="w"> </span><span class="p">(</span><span class="s">&#34;%7.0f&#34;</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="n">IDX2F</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">,</span><span class="n">M</span><span class="p">)]);</span><span class="w"></span>
+<span class="w">        </span><span class="p">}</span><span class="w"></span>
+<span class="w">        </span><span class="n">printf</span><span class="w"> </span><span class="p">(</span><span class="s">&#34;</span><span class="se">\n</span><span class="s">&#34;</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="p">}</span><span class="w"></span>
+<span class="w">    </span><span class="n">free</span><span class="p">(</span><span class="n">a</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">EXIT_SUCCESS</span><span class="p">;</span><span class="w"></span>
+<span class="p">}</span><span class="w"></span>
+</pre></div>
+</div>
+<hr class="docutils"/>
+<div class="highlight-c++ notranslate">
+<div class="highlight"><pre><span></span><span class="c1">//Example 2. Application Using C and cuBLAS: 0-based indexing</span>
+<span class="c1">//-----------------------------------------------------------</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span><span class="cp"></span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdlib.h&gt;</span><span class="cp"></span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;math.h&gt;</span><span class="cp"></span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cuda_runtime.h&gt;</span><span class="cp"></span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&#34;cublas_v2.h&#34;</span><span class="cp"></span>
+<span class="cp">#define M 6</span>
+<span class="cp">#define N 5</span>
+<span class="cp">#define IDX2C(i,j,ld) (((j)*(ld))+(i))</span>
+
+<span class="k">static</span><span class="w"> </span><span class="n">__inline__</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">modify</span><span class="w"> </span><span class="p">(</span><span class="n">cublasHandle_t</span><span class="w"> </span><span class="n">handle</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="o">*</span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">ldm</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">q</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">alpha</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">beta</span><span class="p">){</span><span class="w"></span>
+<span class="w">    </span><span class="n">cublasSscal</span><span class="w"> </span><span class="p">(</span><span class="n">handle</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="o">-</span><span class="n">q</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">alpha</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">m</span><span class="p">[</span><span class="n">IDX2C</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">q</span><span class="p">,</span><span class="n">ldm</span><span class="p">)],</span><span class="w"> </span><span class="n">ldm</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="n">cublasSscal</span><span class="w"> </span><span class="p">(</span><span class="n">handle</span><span class="p">,</span><span class="w"> </span><span class="n">ldm</span><span class="o">-</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">beta</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">m</span><span class="p">[</span><span class="n">IDX2C</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">q</span><span class="p">,</span><span class="n">ldm</span><span class="p">)],</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w"></span>
+<span class="p">}</span><span class="w"></span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="w"> </span><span class="p">(</span><span class="kt">void</span><span class="p">){</span><span class="w"></span>
+<span class="w">    </span><span class="n">cudaError_t</span><span class="w"> </span><span class="n">cudaStat</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="n">cublasStatus_t</span><span class="w"> </span><span class="n">stat</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="n">cublasHandle_t</span><span class="w"> </span><span class="n">handle</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="kt">float</span><span class="o">*</span><span class="w"> </span><span class="n">devPtrA</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="kt">float</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">malloc</span><span class="w"> </span><span class="p">(</span><span class="n">M</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">N</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">sizeof</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">a</span><span class="p">));</span><span class="w"></span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">        </span><span class="n">printf</span><span class="w"> </span><span class="p">(</span><span class="s">&#34;host memory allocation failed&#34;</span><span class="p">);</span><span class="w"></span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">EXIT_FAILURE</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="p">}</span><span class="w"></span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">N</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">M</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">            </span><span class="n">a</span><span class="p">[</span><span class="n">IDX2C</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">,</span><span class="n">M</span><span class="p">)]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">float</span><span class="p">)(</span><span class="n">i</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">N</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w"></span>
+<span class="w">        </span><span class="p">}</span><span class="w"></span>
+<span class="w">    </span><span class="p">}</span><span class="w"></span>
+<span class="w">    </span><span class="n">cudaStat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cudaMalloc</span><span class="w"> </span><span class="p">((</span><span class="kt">void</span><span class="o">**</span><span class="p">)</span><span class="o">&amp;</span><span class="n">devPtrA</span><span class="p">,</span><span class="w"> </span><span class="n">M</span><span class="o">*</span><span class="n">N</span><span class="o">*</span><span class="k">sizeof</span><span class="p">(</span><span class="o">*</span><span class="n">a</span><span class="p">));</span><span class="w"></span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">cudaStat</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">cudaSuccess</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">        </span><span class="n">printf</span><span class="w"> </span><span class="p">(</span><span class="s">&#34;device memory allocation failed&#34;</span><span class="p">);</span><span class="w"></span>
+<span class="w">        </span><span class="n">free</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">);</span><span class="w"></span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">EXIT_FAILURE</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="p">}</span><span class="w"></span>
+<span class="w">    </span><span class="n">stat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cublasCreate</span><span class="p">(</span><span class="o">&amp;</span><span class="n">handle</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">stat</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">CUBLAS_STATUS_SUCCESS</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">        </span><span class="n">printf</span><span class="w"> </span><span class="p">(</span><span class="s">&#34;CUBLAS initialization failed</span><span class="se">\n</span><span class="s">&#34;</span><span class="p">);</span><span class="w"></span>
+<span class="w">        </span><span class="n">free</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">);</span><span class="w"></span>
+<span class="w">        </span><span class="n">cudaFree</span><span class="w"> </span><span class="p">(</span><span class="n">devPtrA</span><span class="p">);</span><span class="w"></span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">EXIT_FAILURE</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="p">}</span><span class="w"></span>
+<span class="w">    </span><span class="n">stat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cublasSetMatrix</span><span class="w"> </span><span class="p">(</span><span class="n">M</span><span class="p">,</span><span class="w"> </span><span class="n">N</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="o">*</span><span class="n">a</span><span class="p">),</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">M</span><span class="p">,</span><span class="w"> </span><span class="n">devPtrA</span><span class="p">,</span><span class="w"> </span><span class="n">M</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">stat</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">CUBLAS_STATUS_SUCCESS</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">        </span><span class="n">printf</span><span class="w"> </span><span class="p">(</span><span class="s">&#34;data download failed&#34;</span><span class="p">);</span><span class="w"></span>
+<span class="w">        </span><span class="n">free</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">);</span><span class="w"></span>
+<span class="w">        </span><span class="n">cudaFree</span><span class="w"> </span><span class="p">(</span><span class="n">devPtrA</span><span class="p">);</span><span class="w"></span>
+<span class="w">        </span><span class="n">cublasDestroy</span><span class="p">(</span><span class="n">handle</span><span class="p">);</span><span class="w"></span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">EXIT_FAILURE</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="p">}</span><span class="w"></span>
+<span class="w">    </span><span class="n">modify</span><span class="w"> </span><span class="p">(</span><span class="n">handle</span><span class="p">,</span><span class="w"> </span><span class="n">devPtrA</span><span class="p">,</span><span class="w"> </span><span class="n">M</span><span class="p">,</span><span class="w"> </span><span class="n">N</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mf">16.0f</span><span class="p">,</span><span class="w"> </span><span class="mf">12.0f</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="n">stat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cublasGetMatrix</span><span class="w"> </span><span class="p">(</span><span class="n">M</span><span class="p">,</span><span class="w"> </span><span class="n">N</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="o">*</span><span class="n">a</span><span class="p">),</span><span class="w"> </span><span class="n">devPtrA</span><span class="p">,</span><span class="w"> </span><span class="n">M</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">M</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">stat</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">CUBLAS_STATUS_SUCCESS</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">        </span><span class="n">printf</span><span class="w"> </span><span class="p">(</span><span class="s">&#34;data upload failed&#34;</span><span class="p">);</span><span class="w"></span>
+<span class="w">        </span><span class="n">free</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">);</span><span class="w"></span>
+<span class="w">        </span><span class="n">cudaFree</span><span class="w"> </span><span class="p">(</span><span class="n">devPtrA</span><span class="p">);</span><span class="w"></span>
+<span class="w">        </span><span class="n">cublasDestroy</span><span class="p">(</span><span class="n">handle</span><span class="p">);</span><span class="w"></span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">EXIT_FAILURE</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="p">}</span><span class="w"></span>
+<span class="w">    </span><span class="n">cudaFree</span><span class="w"> </span><span class="p">(</span><span class="n">devPtrA</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="n">cublasDestroy</span><span class="p">(</span><span class="n">handle</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">N</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">M</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">            </span><span class="n">printf</span><span class="w"> </span><span class="p">(</span><span class="s">&#34;%7.0f&#34;</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="n">IDX2C</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">,</span><span class="n">M</span><span class="p">)]);</span><span class="w"></span>
+<span class="w">        </span><span class="p">}</span><span class="w"></span>
+<span class="w">        </span><span class="n">printf</span><span class="w"> </span><span class="p">(</span><span class="s">&#34;</span><span class="se">\n</span><span class="s">&#34;</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="p">}</span><span class="w"></span>
+<span class="w">    </span><span class="n">free</span><span class="p">(</span><span class="n">a</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">EXIT_SUCCESS</span><span class="p">;</span><span class="w"></span>
+<span class="p">}</span><span class="w"></span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="using-the-cublas-api">
+<span id="id1"></span><h1>
+<span class="section-number">2. </span>Using the cuBLAS API<a class="headerlink" href="#using-the-cublas-api" title="Permalink to this headline"></a>
+</h1>
+
+
+
+
+
+
+<section id="cublas-level-3-function-reference">
+<h2>
+<span class="section-number">2.7. </span>cuBLAS Level-3 Function Reference<a class="headerlink" href="#cublas-level-3-function-reference" title="Permalink to this headline"></a>
+</h2>
+<p>In this chapter we describe the Level-3 Basic Linear Algebra Subprograms (BLAS3) functions that perform matrix-matrix operations.</p>
+<section id="cublas-t-gemm">
+<h3>
+<span class="section-number">2.7.1. </span>cublas&lt;t&gt;gemm()<a class="headerlink" href="#cublas-t-gemm" title="Permalink to this headline"></a>
+</h3>
+<div class="highlight-c++ notranslate">
+<div class="highlight"><pre><span></span><span class="n">cublasStatus_t</span><span class="w"> </span><span class="n">cublasSgemm</span><span class="p">(</span><span class="n">cublasHandle_t</span><span class="w"> </span><span class="n">handle</span><span class="p">,</span><span class="w"></span>
+<span class="w">                           </span><span class="n">cublasOperation_t</span><span class="w"> </span><span class="n">transa</span><span class="p">,</span><span class="w"> </span><span class="n">cublasOperation_t</span><span class="w"> </span><span class="n">transb</span><span class="p">,</span><span class="w"></span>
+<span class="w">                           </span><span class="kt">int</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"></span>
+<span class="w">                           </span><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w">           </span><span class="o">*</span><span class="n">alpha</span><span class="p">,</span><span class="w"></span>
+<span class="w">                           </span><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w">           </span><span class="o">*</span><span class="n">A</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">lda</span><span class="p">,</span><span class="w"></span>
+<span class="w">                           </span><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w">           </span><span class="o">*</span><span class="n">B</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">ldb</span><span class="p">,</span><span class="w"></span>
+<span class="w">                           </span><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w">           </span><span class="o">*</span><span class="n">beta</span><span class="p">,</span><span class="w"></span>
+<span class="w">                           </span><span class="kt">float</span><span class="w">           </span><span class="o">*</span><span class="n">C</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">ldc</span><span class="p">)</span><span class="w"></span>
+<span class="n">cublasStatus_t</span><span class="w"> </span><span class="n">cublasDgemm</span><span class="p">(</span><span class="n">cublasHandle_t</span><span class="w"> </span><span class="n">handle</span><span class="p">,</span><span class="w"></span>
+<span class="w">                           </span><span class="n">cublasOperation_t</span><span class="w"> </span><span class="n">transa</span><span class="p">,</span><span class="w"> </span><span class="n">cublasOperation_t</span><span class="w"> </span><span class="n">transb</span><span class="p">,</span><span class="w"></span>
+<span class="w">                           </span><span class="kt">int</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"></span>
+<span class="w">                           </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w">          </span><span class="o">*</span><span class="n">alpha</span><span class="p">,</span><span class="w"></span>
+<span class="w">                           </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w">          </span><span class="o">*</span><span class="n">A</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">lda</span><span class="p">,</span><span class="w"></span>
+<span class="w">                           </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w">          </span><span class="o">*</span><span class="n">B</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">ldb</span><span class="p">,</span><span class="w"></span>
+<span class="w">                           </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w">          </span><span class="o">*</span><span class="n">beta</span><span class="p">,</span><span class="w"></span>
+<span class="w">                           </span><span class="kt">double</span><span class="w">          </span><span class="o">*</span><span class="n">C</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">ldc</span><span class="p">)</span><span class="w"></span>
+<span class="n">cublasStatus_t</span><span class="w"> </span><span class="n">cublasCgemm</span><span class="p">(</span><span class="n">cublasHandle_t</span><span class="w"> </span><span class="n">handle</span><span class="p">,</span><span class="w"></span>
+<span class="w">                           </span><span class="n">cublasOperation_t</span><span class="w"> </span><span class="n">transa</span><span class="p">,</span><span class="w"> </span><span class="n">cublasOperation_t</span><span class="w"> </span><span class="n">transb</span><span class="p">,</span><span class="w"></span>
+<span class="w">                           </span><span class="kt">int</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"></span>
+<span class="w">                           </span><span class="k">const</span><span class="w"> </span><span class="n">cuComplex</span><span class="w">       </span><span class="o">*</span><span class="n">alpha</span><span class="p">,</span><span class="w"></span>
+<span class="w">                           </span><span class="k">const</span><span class="w"> </span><span class="n">cuComplex</span><span class="w">       </span><span class="o">*</span><span class="n">A</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">lda</span><span class="p">,</span><span class="w"></span>
+<span class="w">                           </span><span class="k">const</span><span class="w"> </span><span class="n">cuComplex</span><span class="w">       </span><span class="o">*</span><span class="n">B</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">ldb</span><span class="p">,</span><span class="w"></span>
+<span class="w">                           </span><span class="k">const</span><span class="w"> </span><span class="n">cuComplex</span><span class="w">       </span><span class="o">*</span><span class="n">beta</span><span class="p">,</span><span class="w"></span>
+<span class="w">                           </span><span class="n">cuComplex</span><span class="w">       </span><span class="o">*</span><span class="n">C</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">ldc</span><span class="p">)</span><span class="w"></span>
+<span class="n">cublasStatus_t</span><span class="w"> </span><span class="n">cublasZgemm</span><span class="p">(</span><span class="n">cublasHandle_t</span><span class="w"> </span><span class="n">handle</span><span class="p">,</span><span class="w"></span>
+<span class="w">                           </span><span class="n">cublasOperation_t</span><span class="w"> </span><span class="n">transa</span><span class="p">,</span><span class="w"> </span><span class="n">cublasOperation_t</span><span class="w"> </span><span class="n">transb</span><span class="p">,</span><span class="w"></span>
+<span class="w">                           </span><span class="kt">int</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"></span>
+<span class="w">                           </span><span class="k">const</span><span class="w"> </span><span class="n">cuDoubleComplex</span><span class="w"> </span><span class="o">*</span><span class="n">alpha</span><span class="p">,</span><span class="w"></span>
+<span class="w">                           </span><span class="k">const</span><span class="w"> </span><span class="n">cuDoubleComplex</span><span class="w"> </span><span class="o">*</span><span class="n">A</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">lda</span><span class="p">,</span><span class="w"></span>
+<span class="w">                           </span><span class="k">const</span><span class="w"> </span><span class="n">cuDoubleComplex</span><span class="w"> </span><span class="o">*</span><span class="n">B</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">ldb</span><span class="p">,</span><span class="w"></span>
+<span class="w">                           </span><span class="k">const</span><span class="w"> </span><span class="n">cuDoubleComplex</span><span class="w"> </span><span class="o">*</span><span class="n">beta</span><span class="p">,</span><span class="w"></span>
+<span class="w">                           </span><span class="n">cuDoubleComplex</span><span class="w"> </span><span class="o">*</span><span class="n">C</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">ldc</span><span class="p">)</span><span class="w"></span>
+<span class="n">cublasStatus_t</span><span class="w"> </span><span class="n">cublasHgemm</span><span class="p">(</span><span class="n">cublasHandle_t</span><span class="w"> </span><span class="n">handle</span><span class="p">,</span><span class="w"></span>
+<span class="w">                           </span><span class="n">cublasOperation_t</span><span class="w"> </span><span class="n">transa</span><span class="p">,</span><span class="w"> </span><span class="n">cublasOperation_t</span><span class="w"> </span><span class="n">transb</span><span class="p">,</span><span class="w"></span>
+<span class="w">                           </span><span class="kt">int</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"></span>
+<span class="w">                           </span><span class="k">const</span><span class="w"> </span><span class="n">__half</span><span class="w"> </span><span class="o">*</span><span class="n">alpha</span><span class="p">,</span><span class="w"></span>
+<span class="w">                           </span><span class="k">const</span><span class="w"> </span><span class="n">__half</span><span class="w"> </span><span class="o">*</span><span class="n">A</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">lda</span><span class="p">,</span><span class="w"></span>
+<span class="w">                           </span><span class="k">const</span><span class="w"> </span><span class="n">__half</span><span class="w"> </span><span class="o">*</span><span class="n">B</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">ldb</span><span class="p">,</span><span class="w"></span>
+<span class="w">                           </span><span class="k">const</span><span class="w"> </span><span class="n">__half</span><span class="w"> </span><span class="o">*</span><span class="n">beta</span><span class="p">,</span><span class="w"></span>
+<span class="w">                           </span><span class="n">__half</span><span class="w"> </span><span class="o">*</span><span class="n">C</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">ldc</span><span class="p">)</span><span class="w"></span>
+</pre></div>
+</div>
+<p>This function supports the <a class="reference internal" href="#bit-integer-interface">64-bit Integer Interface</a>.</p>
+<p>This function performs the matrix-matrix multiplication</p>
+<p><span class="math notranslate nohighlight">\(C = \alpha\text{op}(A)\text{op}(B) + \beta C\)</span></p>
+<p>where <span class="math notranslate nohighlight">\(\alpha\)</span> and <span class="math notranslate nohighlight">\(\beta\)</span> are scalars, and <span class="math notranslate nohighlight">\(A\)</span> , <span class="math notranslate nohighlight">\(B\)</span> and <span class="math notranslate nohighlight">\(C\)</span> are matrices stored in column-major format with dimensions <span class="math notranslate nohighlight">\(\text{op}(A)\)</span> <span class="math notranslate nohighlight">\(m \times k\)</span> , <span class="math notranslate nohighlight">\(\text{op}(B)\)</span> <span class="math notranslate nohighlight">\(k \times n\)</span> and <span class="math notranslate nohighlight">\(C\)</span> <span class="math notranslate nohighlight">\(m \times n\)</span> , respectively. Also, for matrix <span class="math notranslate nohighlight">\(A\)</span></p>
+<p><span class="math notranslate nohighlight">\(\text{op}(A) = \left\{ \begin{matrix}
+A &amp; {\text{if }\textsf{transa == $\mathrm{CUBLAS\_OP\_N}$}} \\
+A^{T} &amp; {\text{if }\textsf{transa == $\mathrm{CUBLAS\_OP\_T}$}} \\
+A^{H} &amp; {\text{if }\textsf{transa == $\mathrm{CUBLAS\_OP\_C}$}} \\
+\end{matrix} \right.\)</span></p>
+<p>and <span class="math notranslate nohighlight">\(\text{op}(B)\)</span> is defined similarly for matrix <span class="math notranslate nohighlight">\(B\)</span> .</p>
+<table class="table-no-stripes docutils align-default">
+<colgroup>
+<col style="width: 5%"/>
+<col style="width: 9%"/>
+<col style="width: 5%"/>
+<col style="width: 82%"/>
+</colgroup>
+<thead>
+<tr class="row-odd">
+<th class="head"><p>Param.</p></th>
+<th class="head"><p>Memory</p></th>
+<th class="head"><p>In/out</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even">
+<td><p>handle</p></td>
+<td></td>
+<td><p>input</p></td>
+<td><p>handle to the cuBLAS library context.</p></td>
+</tr>
+<tr class="row-odd">
+<td><p>transa</p></td>
+<td></td>
+<td><p>input</p></td>
+<td><p>operation op(<code class="docutils literal notranslate"><span class="pre">A</span></code>) that is non- or (conj.) transpose.</p></td>
+</tr>
+<tr class="row-even">
+<td><p>transb</p></td>
+<td></td>
+<td><p>input</p></td>
+<td><p>operation op(<code class="docutils literal notranslate"><span class="pre">B</span></code>) that is non- or (conj.) transpose.</p></td>
+</tr>
+<tr class="row-odd">
+<td><p>m</p></td>
+<td></td>
+<td><p>input</p></td>
+<td><p>number of rows of matrix op(<code class="docutils literal notranslate"><span class="pre">A</span></code>) and <code class="docutils literal notranslate"><span class="pre">C</span></code>.</p></td>
+</tr>
+<tr class="row-even">
+<td><p>n</p></td>
+<td></td>
+<td><p>input</p></td>
+<td><p>number of columns of matrix op(<code class="docutils literal notranslate"><span class="pre">B</span></code>) and <code class="docutils literal notranslate"><span class="pre">C</span></code>.</p></td>
+</tr>
+<tr class="row-odd">
+<td><p>k</p></td>
+<td></td>
+<td><p>input</p></td>
+<td><p>number of columns of op(<code class="docutils literal notranslate"><span class="pre">A</span></code>) and rows of op(<code class="docutils literal notranslate"><span class="pre">B</span></code>).</p></td>
+</tr>
+<tr class="row-even">
+<td><p>alpha</p></td>
+<td><p>host or device</p></td>
+<td><p>input</p></td>
+<td><p>&lt;type&gt; scalar used for multiplication.</p></td>
+</tr>
+<tr class="row-odd">
+<td><p>A</p></td>
+<td><p>device</p></td>
+<td><p>input</p></td>
+<td><p>&lt;type&gt; array of dimensions <code class="docutils literal notranslate"><span class="pre">lda</span> <span class="pre">x</span> <span class="pre">k</span></code> with <code class="docutils literal notranslate"><span class="pre">lda&gt;=max(1,m)</span></code> if <code class="docutils literal notranslate"><span class="pre">transa</span> <span class="pre">==</span> <span class="pre">CUBLAS_OP_N</span></code> and <code class="docutils literal notranslate"><span class="pre">lda</span> <span class="pre">x</span> <span class="pre">m</span></code> with <code class="docutils literal notranslate"><span class="pre">lda&gt;=max(1,k)</span></code> otherwise.</p></td>
+</tr>
+<tr class="row-even">
+<td><p>lda</p></td>
+<td></td>
+<td><p>input</p></td>
+<td><p>leading dimension of two-dimensional array used to store the matrix <code class="docutils literal notranslate"><span class="pre">A</span></code>.</p></td>
+</tr>
+<tr class="row-odd">
+<td><p>B</p></td>
+<td><p>device</p></td>
+<td><p>input</p></td>
+<td><p>&lt;type&gt; array of dimension <code class="docutils literal notranslate"><span class="pre">ldb</span> <span class="pre">x</span> <span class="pre">n</span></code> with <code class="docutils literal notranslate"><span class="pre">ldb&gt;=max(1,k)</span></code> if <code class="docutils literal notranslate"><span class="pre">transb</span> <span class="pre">==</span> <span class="pre">CUBLAS_OP_N</span></code> and <code class="docutils literal notranslate"><span class="pre">ldb</span> <span class="pre">x</span> <span class="pre">k</span></code> with <code class="docutils literal notranslate"><span class="pre">ldb&gt;=max(1,n)</span></code> otherwise.</p></td>
+</tr>
+<tr class="row-even">
+<td><p>ldb</p></td>
+<td></td>
+<td><p>input</p></td>
+<td><p>leading dimension of two-dimensional array used to store matrix <code class="docutils literal notranslate"><span class="pre">B</span></code>.</p></td>
+</tr>
+<tr class="row-odd">
+<td><p>beta</p></td>
+<td><p>host or device</p></td>
+<td><p>input</p></td>
+<td><p>&lt;type&gt; scalar used for multiplication. If <code class="docutils literal notranslate"><span class="pre">beta==0</span></code>, <code class="docutils literal notranslate"><span class="pre">C</span></code> does not have to be a valid input.</p></td>
+</tr>
+<tr class="row-even">
+<td><p>C</p></td>
+<td><p>device</p></td>
+<td><p>in/out</p></td>
+<td><p>&lt;type&gt; array of dimensions <code class="docutils literal notranslate"><span class="pre">ldc</span> <span class="pre">x</span> <span class="pre">n</span></code> with <code class="docutils literal notranslate"><span class="pre">ldc&gt;=max(1,m)</span></code>.</p></td>
+</tr>
+<tr class="row-odd">
+<td><p>ldc</p></td>
+<td></td>
+<td><p>input</p></td>
+<td><p>leading dimension of a two-dimensional array used to store the matrix <code class="docutils literal notranslate"><span class="pre">C</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The possible error values returned by this function and their meanings are listed below.</p>
+<table class="table-no-stripes docutils align-default">
+<colgroup>
+<col style="width: 26%"/>
+<col style="width: 74%"/>
+</colgroup>
+<thead>
+<tr class="row-odd">
+<th class="head"><p>Error Value</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even">
+<td><p><code class="docutils literal notranslate"><span class="pre">CUBLAS_STATUS_SUCCESS</span></code></p></td>
+<td><p>the operation completed successfully</p></td>
+</tr>
+<tr class="row-odd">
+<td><p><code class="docutils literal notranslate"><span class="pre">CUBLAS_STATUS_NOT_INITIALIZED</span></code></p></td>
+<td><p>the library was not initialized</p></td>
+</tr>
+<tr class="row-even">
+<td><p><code class="docutils literal notranslate"><span class="pre">CUBLAS_STATUS_INVALID_VALUE</span></code></p></td>
+<td>
+<ul class="simple">
+<li><p>If <code class="docutils literal notranslate"><span class="pre">m</span></code>, <code class="docutils literal notranslate"><span class="pre">n</span></code>, <code class="docutils literal notranslate"><span class="pre">k</span></code> &lt; 0 or</p></li>
+<li><p>if <code class="docutils literal notranslate"><span class="pre">transa</span></code>, <code class="docutils literal notranslate"><span class="pre">transb</span></code> != <code class="docutils literal notranslate"><span class="pre">CUBLAS_OP_N</span></code>, <code class="docutils literal notranslate"><span class="pre">CUBLAS_OP_C</span></code>, <code class="docutils literal notranslate"><span class="pre">CUBLAS_OP_T</span></code> or</p></li>
+<li><p>if <code class="docutils literal notranslate"><span class="pre">lda</span></code> &lt; max(1, <code class="docutils literal notranslate"><span class="pre">m</span></code>) if <code class="docutils literal notranslate"><span class="pre">transa</span></code> == <code class="docutils literal notranslate"><span class="pre">CUBLAS_OP_N</span></code> and <code class="docutils literal notranslate"><span class="pre">lda</span></code> &lt; max(1, <code class="docutils literal notranslate"><span class="pre">k</span></code>) otherwise or</p></li>
+<li><p>if <code class="docutils literal notranslate"><span class="pre">ldb</span></code> &lt; max(1, <code class="docutils literal notranslate"><span class="pre">k</span></code>) if <code class="docutils literal notranslate"><span class="pre">transb</span></code> == <code class="docutils literal notranslate"><span class="pre">CUBLAS_OP_N</span></code> and <code class="docutils literal notranslate"><span class="pre">ldb</span></code> &lt; max(1, <code class="docutils literal notranslate"><span class="pre">n</span></code>) otherwise or</p></li>
+<li><p>if <code class="docutils literal notranslate"><span class="pre">ldc</span></code> &lt; max(1, <code class="docutils literal notranslate"><span class="pre">m</span></code>) or</p></li>
+<li><p>if <code class="docutils literal notranslate"><span class="pre">alpha</span></code>, <code class="docutils literal notranslate"><span class="pre">beta</span></code> == NULL or</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">C</span></code> == NULL if <code class="docutils literal notranslate"><span class="pre">C</span></code> needs to be scaled</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd">
+<td><p><code class="docutils literal notranslate"><span class="pre">CUBLAS_STATUS_ARCH_MISMATCH</span></code></p></td>
+<td><p>in the case of <a class="reference external" href="#cublas-t-gemm">cublasHgemm()</a> the device does not support math in half precision.</p></td>
+</tr>
+<tr class="row-even">
+<td><p><code class="docutils literal notranslate"><span class="pre">CUBLAS_STATUS_EXECUTION_FAILED</span></code></p></td>
+<td><p>the function failed to launch on the GPU</p></td>
+</tr>
+</tbody>
+</table>
+<p>For references please refer to:</p>
+<p><a class="reference external" href="http://www.netlib.org/blas/sgemm.f">sgemm</a>, <a class="reference external" href="http://www.netlib.org/blas/dgemm.f">dgemm</a>, <a class="reference external" href="http://www.netlib.org/blas/cgemm.f">cgemm</a>, <a class="reference external" href="http://www.netlib.org/blas/zgemm.f">zgemm</a></p>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</section>
+
+</section>
+
+
+
+
+
+
+
+
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+<img src="../_static/NVIDIA-LogoBlack.svg" class="only-light"/>
+<img src="../_static/NVIDIA-LogoWhite.svg" class="only-dark"/>
+
+<p class="notices">
+<a href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/" target="_blank">Privacy Policy</a>
+|
+<a href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/" target="_blank">Manage My Privacy</a>
+|
+<a href="https://www.nvidia.com/en-us/preferences/start/" target="_blank">Do Not Sell or Share My Data</a>
+|
+<a href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/" target="_blank">Terms of Service</a>
+|
+<a href="https://www.nvidia.com/en-us/about-nvidia/accessibility/" target="_blank">Accessibility</a>
+|
+<a href="https://www.nvidia.com/en-us/about-nvidia/company-policies/" target="_blank">Corporate Policies</a>
+|
+<a href="https://www.nvidia.com/en-us/product-security/" target="_blank">Product Security</a>
+|
+<a href="https://www.nvidia.com/en-us/contact/" target="_blank">Contact</a>
+</p>
+
+<p>
+  Copyright © 2012-2024, NVIDIA Corporation &amp; affiliates. All rights reserved.
+</p>
+
+    <p>
+      <span class="lastupdated">Last updated on Aug 1, 2024.
+      </span></p>
+
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+ 
+
+ 
+
+
+
+
+</body></html>

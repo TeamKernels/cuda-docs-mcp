@@ -1,0 +1,340 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en-us" xml:lang="en-us"><head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+      <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+      <meta name="copyright" content="(C) Copyright 2005"/>
+      <meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+      <meta name="DC.Type" content="cppModule"/>
+      <meta name="DC.Title" content="Memory Management"/>
+      <meta name="abstract" content=""/>
+      <meta name="description" content=""/>
+      <meta name="DC.Format" content="XHTML"/>
+      <meta name="DC.Identifier" content="group__CUDART__MEMORY"/>
+      
+      
+      <title>CUDA Runtime API :: CUDA Toolkit Documentation</title>
+      <!--[if lt IE 9]>
+      <script src="../common/formatting/html5shiv-printshiv.min.js"></script>
+      <![endif]-->
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      <link rel="canonical" href="https://docs.nvidia.com/cuda/cuda-runtime-api/index.html"/>
+      
+   </head>
+   <body>
+      
+      <header id="header"><span id="company">NVIDIA</span><span id="site-title">CUDA Toolkit Documentation</span><form id="search" method="get" action="search">
+            <input type="text" name="search-text"/><fieldset id="search-location">
+               <legend>Search In:</legend>
+               <label><input type="radio" name="search-type" value="site"/>Entire Site</label>
+               <label><input type="radio" name="search-type" value="document"/>Just This Document</label>
+</fieldset>
+            <button type="reset">clear search</button>
+            <button id="submit" type="submit">search</button>
+</form>
+      </header>
+      <div id="site-content">
+         
+         <div id="resize-nav"></div>
+         
+         
+         <div id="contents-container">
+            <div id="breadcrumbs-container">
+               <div id="breadcrumbs">
+<a href="group__CUDART__OCCUPANCY.html" shape="rect">&lt; Previous</a> | <a href="group__CUDART__MEMORY__DEPRECATED.html" shape="rect">Next &gt;</a>
+</div>
+               <div id="release-info">CUDA Runtime API
+                  (<a href="../pdf/CUDA_Runtime_API.pdf">PDF</a>)
+                  -
+                   
+                  
+                  
+                  v12.6.0
+                  (<a href="https://developer.nvidia.com/cuda-toolkit-archive">older</a>)
+                  -
+                  Last updated August 1, 2024
+                  -
+                  <a href="mailto:CUDAIssues@nvidia.com?subject=CUDA%20Toolkit%20Documentation%20Feedback:%20CUDA%20Runtime%20API">Send Feedback</a>
+</div>
+            </div>
+            <article id="contents">
+               <div class="topic reference apiRef apiPackage cppModule" id="group__CUDART__MEMORY">
+<a name="group__CUDART__MEMORY" shape="rect">
+                     <!-- --></a><h2 class="topictitle2 cppModule">6.11. Memory Management</h2>
+                  <div class="section">
+                     <p>This section describes the memory management functions of the CUDA runtime application programming interface.</p>
+                     <p class="p">Some functions have overloaded C++ API template versions documented separately in the <a class="xref" href="group__CUDART__HIGHLEVEL.html#group__CUDART__HIGHLEVEL" shape="rect" title="C++-style interface built on top of CUDA runtime API.">C++ API Routines</a> module. 
+                     </p>
+                  </div>
+                  <h3 class="fake_sectiontitle member_header">Functions</h3>
+                  <dl class="members"><dt>
+<span class="member_long_type"><span class="keyword keyword apiItemName">__host__</span>
+                           ​
+                           <span class="keyword keyword apiItemName">__device__</span>
+                           ​<a href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gf599e5b8b829ce7db0f5216928f6ecb6" shape="rect" title="">cudaError_t</a> </span><span class="member_name_long_type"><a href="#group__CUDART__MEMORY_1g37d37965bfb4803b6d4e59ff26856356" shape="rect">cudaMalloc</a> (  void**<span> </span><span class="keyword keyword apiItemName">devPtr</span>, size_t<span> </span><span class="keyword keyword apiItemName">size</span> ) </span>
+</dt>
+                     <dd class="shortdesc">
+<span></span><span class="desc">Allocate memory on the device. </span>
+</dd>
+                     <dt>
+<span class="member_type"><span class="keyword keyword apiItemName">__host__</span>
+                           ​<a href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gf599e5b8b829ce7db0f5216928f6ecb6" shape="rect" title="">cudaError_t</a> </span><span class="member_name"><a href="#group__CUDART__MEMORY_1gc263dbe6574220cc776b45438fc351e8" shape="rect">cudaMemcpy</a> (  void*<span> </span><span class="keyword keyword apiItemName">dst</span>, const void*<span> </span><span class="keyword keyword apiItemName">src</span>, size_t<span> </span><span class="keyword keyword apiItemName">count</span>, <a href="group__CUDART__TYPES.html#group__CUDART__TYPES_1g18fa99055ee694244a270e4d5101e95b" shape="rect" title="">cudaMemcpyKind</a><span> </span><span class="keyword keyword apiItemName">kind</span> ) </span>
+</dt>
+                     <dd class="shortdesc">
+<span></span><span class="desc">Copies data between host and device. </span>
+</dd>
+                     <dt>
+<span class="member_long_type"><span class="keyword keyword apiItemName">__host__</span>
+                           ​
+                           <span class="keyword keyword apiItemName">__device__</span>
+                           ​<a href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gf599e5b8b829ce7db0f5216928f6ecb6" shape="rect" title="">cudaError_t</a> </span><span class="member_name_long_type"><a href="#group__CUDART__MEMORY_1g85073372f776b4c4d5f89f7124b7bf79" shape="rect">cudaMemcpyAsync</a> (  void*<span> </span><span class="keyword keyword apiItemName">dst</span>, const void*<span> </span><span class="keyword keyword apiItemName">src</span>, size_t<span> </span><span class="keyword keyword apiItemName">count</span>, <a href="group__CUDART__TYPES.html#group__CUDART__TYPES_1g18fa99055ee694244a270e4d5101e95b" shape="rect" title="">cudaMemcpyKind</a><span> </span><span class="keyword keyword apiItemName">kind</span>, <a href="group__CUDART__TYPES.html#group__CUDART__TYPES_1ge15d9c8b7a240312b533d6122558085a" shape="rect" title="">cudaStream_t</a><span> </span><span class="keyword keyword apiItemName">stream</span> = <span class="ph ph apiData">0</span> ) </span>
+</dt>
+                     <dd class="shortdesc">
+<span></span><span class="desc">Copies data between host and device. </span>
+</dd>
+                     </dl>
+                  <div class="description">
+                     <h3 class="sectiontitle">Functions</h3>
+                     <dl class="description"><dt class="description">
+<a id="group__CUDART__MEMORY_1g37d37965bfb4803b6d4e59ff26856356" name="group__CUDART__MEMORY_1g37d37965bfb4803b6d4e59ff26856356" shape="rect">
+                              <!-- --></a><span><span class="keyword keyword apiItemName">__host__</span>
+                              ​
+                              <span class="keyword keyword apiItemName">__device__</span>
+                              ​<a href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gf599e5b8b829ce7db0f5216928f6ecb6" shape="rect" title="">cudaError_t</a> cudaMalloc (  void**<span> </span><span class="keyword keyword apiItemName">devPtr</span>, size_t<span> </span><span class="keyword keyword apiItemName">size</span> ) </span>
+</dt>
+                        <dd class="description">
+                           <div class="section">Allocate memory on the device. </div>
+                           <div class="section">
+                              <h6 class="parameter_header">
+                                 Parameters
+                                 
+                              </h6>
+                              <dl class="table-display-params">
+                                 <dt><tt class="code"><span class="keyword keyword apiItemName">devPtr</span></tt></dt>
+                                 <dd>- Pointer to allocated device memory </dd>
+                                 <dt><tt class="code"><span class="keyword keyword apiItemName">size</span></tt></dt>
+                                 <dd>- Requested allocation size in bytes</dd>
+                              </dl>
+                           </div>
+                           <div class="section">
+                              <h6 class="return_header">Returns</h6>
+                              <p class="return"><a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e0038e355f04607d824883b4a50662830d591" shape="rect">cudaSuccess</a>, <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e00383e8aef5398ee38e28ed41e357b48917c" shape="rect">cudaErrorInvalidValue</a>, <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e0038f210f50ae7f17f655e0504929606add9" shape="rect">cudaErrorMemoryAllocation</a></p>
+                           </div>
+                           <div class="section">
+                              <h6 class="description_header">Description</h6>
+                              <p>Allocates <tt class="ph tt code">size</tt> bytes of linear memory on the device and returns in <tt class="ph tt code">*devPtr</tt> a pointer to the allocated memory. The allocated memory is suitably aligned for any kind of variable. The memory is not cleared.
+                                 <a class="xref" href="group__CUDART__MEMORY.html#group__CUDART__MEMORY_1g37d37965bfb4803b6d4e59ff26856356" shape="rect" title="Allocate memory on the device.">cudaMalloc()</a> returns <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e0038f210f50ae7f17f655e0504929606add9" shape="rect">cudaErrorMemoryAllocation</a> in case of failure.
+                              </p>
+                              <p class="p">The device version of <a class="xref" href="group__CUDART__MEMORY.html#group__CUDART__MEMORY_1ga042655cbbf3408f01061652a075e094" shape="rect" title="Frees memory on the device.">cudaFree</a> cannot be used with a <tt class="ph tt code">*devPtr</tt> allocated using the host API, and vice versa.
+                              </p>
+                              <p class="p"></p>
+                              <p class="p"></p>
+                              <p class="p">
+                                 </p>
+<div class="note note">
+<span class="notetitle">Note:</span><ul class="ul">
+                                       <li class="li">
+                                          <p class="p">Note that this function may also return error codes from previous, asynchronous launches. </p>
+                                       </li>
+                                       <li class="li">
+                                          <p class="p">Note that this function may also return <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e0038ce7993a88ecf2c57b8102d55d997a18c" shape="rect">cudaErrorInitializationError</a>, <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e0038f5e52d1774934b77ba55d2aa2c063067" shape="rect">cudaErrorInsufficientDriver</a> or <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e0038e942e4cbbd2bef6e92e293253f055613" shape="rect">cudaErrorNoDevice</a> if this call tries to initialize internal CUDA RT state. 
+                                          </p>
+                                       </li>
+                                       <li class="li">
+                                          <p class="p">Note that as specified by <a class="xref" href="group__CUDART__STREAM.html#group__CUDART__STREAM_1g74aa9f4b1c2f12d994bf13876a5a2498" shape="rect" title="Add a callback to a compute stream.">cudaStreamAddCallback</a> no CUDA function may be called from callback. <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e003867b6095ab719b21659a400b553963eb3" shape="rect">cudaErrorNotPermitted</a> may, but is not guaranteed to, be returned as a diagnostic in such case.
+                                          </p>
+                                       </li>
+                                    </ul>
+                                 </div>
+                              
+                              <p class="p"></p>
+                              <p class="p apiDesc_subtitle"><strong class="ph b">See also:</strong></p>
+                              <p class="p see_subsection"><a class="xref" href="group__CUDART__MEMORY.html#group__CUDART__MEMORY_1g32bd7a39135594788a542ae72217775c" shape="rect" title="Allocates pitched memory on the device.">cudaMallocPitch</a>, <a class="xref" href="group__CUDART__MEMORY.html#group__CUDART__MEMORY_1ga042655cbbf3408f01061652a075e094" shape="rect" title="Frees memory on the device.">cudaFree</a>, <a class="xref" href="group__CUDART__MEMORY.html#group__CUDART__MEMORY_1g6728eb7dc25f332f50bdb16a19620d3d" shape="rect" title="Allocate an array on the device.">cudaMallocArray</a>, <a class="xref" href="group__CUDART__MEMORY.html#group__CUDART__MEMORY_1g1b553f5f4806d67525230ac305d50900" shape="rect" title="Frees an array on the device.">cudaFreeArray</a>, <a class="xref" href="group__CUDART__MEMORY.html#group__CUDART__MEMORY_1g188300e599ded65c925e79eab2a57347" shape="rect" title="Allocates logical 1D, 2D, or 3D memory objects on the device.">cudaMalloc3D</a>, <a class="xref" href="group__CUDART__MEMORY.html#group__CUDART__MEMORY_1g948143cf2423a072ac6a31fb635efd88" shape="rect" title="Allocate an array on the device.">cudaMalloc3DArray</a>, <a class="xref" href="group__CUDART__MEMORY.html#group__CUDART__MEMORY_1gab84100ae1fa1b12eaca660207ef585b" shape="rect" title="Allocates page-locked memory on the host.">cudaMallocHost ( C API)</a>, <a class="xref" href="group__CUDART__MEMORY.html#group__CUDART__MEMORY_1g71c078689c17627566b2a91989184969" shape="rect" title="Frees page-locked memory.">cudaFreeHost</a>, <a class="xref" href="group__CUDART__MEMORY.html#group__CUDART__MEMORY_1gb65da58f444e7230d3322b6126bb4902" shape="rect" title="Allocates page-locked memory on the host.">cudaHostAlloc</a>, <a class="xref" href="../cuda-driver-api/group__CUDA__MEM.html#group__CUDA__MEM_1gb82d2a09844a58dd9e744dc31e8aa467" shape="rect" target="_blank">cuMemAlloc</a></p>
+                              <p class="p"></p>
+                           </div>
+                        </dd>
+                        <dt class="description">
+<a id="group__CUDART__MEMORY_1gc263dbe6574220cc776b45438fc351e8" name="group__CUDART__MEMORY_1gc263dbe6574220cc776b45438fc351e8" shape="rect">
+                              <!-- --></a><span><span class="keyword keyword apiItemName">__host__</span>
+                              ​<a href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gf599e5b8b829ce7db0f5216928f6ecb6" shape="rect" title="">cudaError_t</a> cudaMemcpy (  void*<span> </span><span class="keyword keyword apiItemName">dst</span>, const void*<span> </span><span class="keyword keyword apiItemName">src</span>, size_t<span> </span><span class="keyword keyword apiItemName">count</span>, <a href="group__CUDART__TYPES.html#group__CUDART__TYPES_1g18fa99055ee694244a270e4d5101e95b" shape="rect" title="">cudaMemcpyKind</a><span> </span><span class="keyword keyword apiItemName">kind</span> ) </span>
+</dt>
+                        <dd class="description">
+                           <div class="section">Copies data between host and device. </div>
+                           <div class="section">
+                              <h6 class="parameter_header">
+                                 Parameters
+                                 
+                              </h6>
+                              <dl class="table-display-params">
+                                 <dt><tt class="code"><span class="keyword keyword apiItemName">dst</span></tt></dt>
+                                 <dd>- Destination memory address </dd>
+                                 <dt><tt class="code"><span class="keyword keyword apiItemName">src</span></tt></dt>
+                                 <dd>- Source memory address </dd>
+                                 <dt><tt class="code"><span class="keyword keyword apiItemName">count</span></tt></dt>
+                                 <dd>- Size in bytes to copy </dd>
+                                 <dt><tt class="code"><span class="keyword keyword apiItemName">kind</span></tt></dt>
+                                 <dd>- Type of transfer</dd>
+                              </dl>
+                           </div>
+                           <div class="section">
+                              <h6 class="return_header">Returns</h6>
+                              <p class="return"><a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e0038e355f04607d824883b4a50662830d591" shape="rect">cudaSuccess</a>, <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e00383e8aef5398ee38e28ed41e357b48917c" shape="rect">cudaErrorInvalidValue</a>, <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e003872ce39cee8ef48a83b0191b2e33d2630" shape="rect">cudaErrorInvalidMemcpyDirection</a></p>
+                           </div>
+                           <div class="section">
+                              <h6 class="description_header">Description</h6>
+                              <p>Copies <tt class="ph tt code">count</tt> bytes from the memory area pointed to by <tt class="ph tt code">src</tt> to the memory area pointed to by <tt class="ph tt code">dst</tt>, where <tt class="ph tt code">kind</tt> specifies the direction of the copy, and must be one of <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg18fa99055ee694244a270e4d5101e95bdeec295de8a74ac2a74f98ffb6c5d7c7" shape="rect">cudaMemcpyHostToHost</a>, <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg18fa99055ee694244a270e4d5101e95b1a03d03a676ea8ec51b9b1e193617568" shape="rect">cudaMemcpyHostToDevice</a>, <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg18fa99055ee694244a270e4d5101e95b5653197602d3455a530db5a7edb1a253" shape="rect">cudaMemcpyDeviceToHost</a>, <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg18fa99055ee694244a270e4d5101e95b783338534304281650c6cb1363f5a00a" shape="rect">cudaMemcpyDeviceToDevice</a>, or <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg18fa99055ee694244a270e4d5101e95b715aff8fb2b8f4f1bb553fee802db57a" shape="rect">cudaMemcpyDefault</a>. Passing <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg18fa99055ee694244a270e4d5101e95b715aff8fb2b8f4f1bb553fee802db57a" shape="rect">cudaMemcpyDefault</a> is recommended, in which case the type of transfer is inferred from the pointer values. However, <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg18fa99055ee694244a270e4d5101e95b715aff8fb2b8f4f1bb553fee802db57a" shape="rect">cudaMemcpyDefault</a> is only allowed on systems that support unified virtual addressing. Calling <a class="xref" href="group__CUDART__MEMORY.html#group__CUDART__MEMORY_1gc263dbe6574220cc776b45438fc351e8" shape="rect" title="Copies data between host and device.">cudaMemcpy()</a> with dst and src pointers that do not match the direction of the copy results in an undefined behavior.
+                              </p>
+                              <p class="p"></p>
+                              <p class="p"></p>
+                              <p class="p">
+                                 </p>
+<div class="note note">
+<span class="notetitle">Note:</span><ul class="ul">
+                                       <li class="li">
+                                          <p class="p">Note that this function may also return error codes from previous, asynchronous launches. </p>
+                                       </li>
+                                       <li class="li">
+                                          <p class="p">Note that this function may also return <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e0038ce7993a88ecf2c57b8102d55d997a18c" shape="rect">cudaErrorInitializationError</a>, <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e0038f5e52d1774934b77ba55d2aa2c063067" shape="rect">cudaErrorInsufficientDriver</a> or <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e0038e942e4cbbd2bef6e92e293253f055613" shape="rect">cudaErrorNoDevice</a> if this call tries to initialize internal CUDA RT state. 
+                                          </p>
+                                       </li>
+                                       <li class="li">
+                                          <p class="p">Note that as specified by <a class="xref" href="group__CUDART__STREAM.html#group__CUDART__STREAM_1g74aa9f4b1c2f12d994bf13876a5a2498" shape="rect" title="Add a callback to a compute stream.">cudaStreamAddCallback</a> no CUDA function may be called from callback. <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e003867b6095ab719b21659a400b553963eb3" shape="rect">cudaErrorNotPermitted</a> may, but is not guaranteed to, be returned as a diagnostic in such case.
+                                          </p>
+                                       </li>
+                                       <li class="li">
+                                          <p class="p">This function exhibits  <a class="xref xmlonly" href="api-sync-behavior.html#api-sync-behavior__memcpy-sync" shape="rect">synchronous</a> behavior for most use cases. 
+                                          </p>
+                                       </li>
+                                       <li class="li">
+                                          <p class="p">Memory regions requested must be either entirely registered with CUDA, or in the case of host pageable transfers, not registered
+                                             at all. Memory regions spanning over allocations that are both registered and not registered with CUDA are not supported and
+                                             will return CUDA_ERROR_INVALID_VALUE.
+                                          </p>
+                                       </li>
+                                    </ul>
+                                 </div>
+                              
+                              <p class="p"></p>
+                              <p class="p apiDesc_subtitle"><strong class="ph b">See also:</strong></p>
+                              <p class="p see_subsection"><a class="xref" href="group__CUDART__MEMORY.html#group__CUDART__MEMORY_1g3a58270f6775efe56c65ac47843e7cee" shape="rect" title="Copies data between host and device.">cudaMemcpy2D</a>, <a class="xref" href="group__CUDART__MEMORY.html#group__CUDART__MEMORY_1g9509226164aaa58baf0c5b8ed165df58" shape="rect" title="Copies data between host and device.">cudaMemcpy2DToArray</a>, <a class="xref" href="group__CUDART__MEMORY.html#group__CUDART__MEMORY_1g0f944b3fd3c81edad0a352cf22de24f0" shape="rect" title="Copies data between host and device.">cudaMemcpy2DFromArray</a>, <a class="xref" href="group__CUDART__MEMORY.html#group__CUDART__MEMORY_1gf111724f090f2a73d5302e03d6f82488" shape="rect" title="Copies data between host and device.">cudaMemcpy2DArrayToArray</a>, <a class="xref" href="group__CUDART__HIGHLEVEL.html#group__CUDART__HIGHLEVEL_1g4561bf9c99d91c92684a91a0bd356bfe" shape="rect" title="[C++ API] Copies data to the given symbol on the device">cudaMemcpyToSymbol</a>, <a class="xref" href="group__CUDART__HIGHLEVEL.html#group__CUDART__HIGHLEVEL_1g99db510d18d37fbb0f5c075a8caf3b5f" shape="rect" title="[C++ API] Copies data from the given symbol on the device">cudaMemcpyFromSymbol</a>, <a class="xref" href="group__CUDART__MEMORY.html#group__CUDART__MEMORY_1g85073372f776b4c4d5f89f7124b7bf79" shape="rect" title="Copies data between host and device.">cudaMemcpyAsync</a>, <a class="xref" href="group__CUDART__MEMORY.html#group__CUDART__MEMORY_1ge529b926e8fb574c2666a9a1d58b0dc1" shape="rect" title="Copies data between host and device.">cudaMemcpy2DAsync</a>, <a class="xref" href="group__CUDART__MEMORY.html#group__CUDART__MEMORY_1g217af4b9e2de79d9252418fc661e6a6a" shape="rect" title="Copies data between host and device.">cudaMemcpy2DToArrayAsync</a>, <a class="xref" href="group__CUDART__MEMORY.html#group__CUDART__MEMORY_1g1c81de45e9ed5e72008a8f28e706b599" shape="rect" title="Copies data between host and device.">cudaMemcpy2DFromArrayAsync</a>, <a class="xref" href="group__CUDART__HIGHLEVEL.html#group__CUDART__HIGHLEVEL_1gd00b41ade29161aafbf6ff8aee3d6eb5" shape="rect" title="[C++ API] Copies data to the given symbol on the device">cudaMemcpyToSymbolAsync</a>, <a class="xref" href="group__CUDART__HIGHLEVEL.html#group__CUDART__HIGHLEVEL_1g2d9f7a440f1e522555dfe994245a5946" shape="rect" title="[C++ API] Copies data from the given symbol on the device">cudaMemcpyFromSymbolAsync</a>, <a class="xref" href="../cuda-driver-api/group__CUDA__MEM.html#group__CUDA__MEM_1g3480368ee0208a98f75019c9a8450893" shape="rect" target="_blank">cuMemcpyDtoH</a>, <a class="xref" href="../cuda-driver-api/group__CUDA__MEM.html#group__CUDA__MEM_1g4d32266788c440b0220b1a9ba5795169" shape="rect" target="_blank">cuMemcpyHtoD</a>, <a class="xref" href="../cuda-driver-api/group__CUDA__MEM.html#group__CUDA__MEM_1g1725774abf8b51b91945f3336b778c8b" shape="rect" target="_blank">cuMemcpyDtoD</a>, <a class="xref" href="../cuda-driver-api/group__CUDA__MEM.html#group__CUDA__MEM_1g8d0ff510f26d4b87bd3a51e731e7f698" shape="rect" target="_blank">cuMemcpy</a></p>
+                              <p class="p"></p>
+                           </div>
+                        </dd>
+                        <dt class="description">
+<a id="group__CUDART__MEMORY_1g85073372f776b4c4d5f89f7124b7bf79" name="group__CUDART__MEMORY_1g85073372f776b4c4d5f89f7124b7bf79" shape="rect">
+                              <!-- --></a><span><span class="keyword keyword apiItemName">__host__</span>
+                              ​
+                              <span class="keyword keyword apiItemName">__device__</span>
+                              ​<a href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gf599e5b8b829ce7db0f5216928f6ecb6" shape="rect" title="">cudaError_t</a> cudaMemcpyAsync (  void*<span> </span><span class="keyword keyword apiItemName">dst</span>, const void*<span> </span><span class="keyword keyword apiItemName">src</span>, size_t<span> </span><span class="keyword keyword apiItemName">count</span>, <a href="group__CUDART__TYPES.html#group__CUDART__TYPES_1g18fa99055ee694244a270e4d5101e95b" shape="rect" title="">cudaMemcpyKind</a><span> </span><span class="keyword keyword apiItemName">kind</span>, <a href="group__CUDART__TYPES.html#group__CUDART__TYPES_1ge15d9c8b7a240312b533d6122558085a" shape="rect" title="">cudaStream_t</a><span> </span><span class="keyword keyword apiItemName">stream</span> = <span class="ph ph apiData">0</span> ) </span>
+</dt>
+                        <dd class="description">
+                           <div class="section">Copies data between host and device. </div>
+                           <div class="section">
+                              <h6 class="parameter_header">
+                                 Parameters
+                                 
+                              </h6>
+                              <dl class="table-display-params">
+                                 <dt><tt class="code"><span class="keyword keyword apiItemName">dst</span></tt></dt>
+                                 <dd>- Destination memory address </dd>
+                                 <dt><tt class="code"><span class="keyword keyword apiItemName">src</span></tt></dt>
+                                 <dd>- Source memory address </dd>
+                                 <dt><tt class="code"><span class="keyword keyword apiItemName">count</span></tt></dt>
+                                 <dd>- Size in bytes to copy </dd>
+                                 <dt><tt class="code"><span class="keyword keyword apiItemName">kind</span></tt></dt>
+                                 <dd>- Type of transfer </dd>
+                                 <dt><tt class="code"><span class="keyword keyword apiItemName">stream</span></tt></dt>
+                                 <dd>- Stream identifier</dd>
+                              </dl>
+                           </div>
+                           <div class="section">
+                              <h6 class="return_header">Returns</h6>
+                              <p class="return"><a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e0038e355f04607d824883b4a50662830d591" shape="rect">cudaSuccess</a>, <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e00383e8aef5398ee38e28ed41e357b48917c" shape="rect">cudaErrorInvalidValue</a>, <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e003872ce39cee8ef48a83b0191b2e33d2630" shape="rect">cudaErrorInvalidMemcpyDirection</a></p>
+                           </div>
+                           <div class="section">
+                              <h6 class="description_header">Description</h6>
+                              <p>Copies <tt class="ph tt code">count</tt> bytes from the memory area pointed to by <tt class="ph tt code">src</tt> to the memory area pointed to by <tt class="ph tt code">dst</tt>, where <tt class="ph tt code">kind</tt> specifies the direction of the copy, and must be one of <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg18fa99055ee694244a270e4d5101e95bdeec295de8a74ac2a74f98ffb6c5d7c7" shape="rect">cudaMemcpyHostToHost</a>, <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg18fa99055ee694244a270e4d5101e95b1a03d03a676ea8ec51b9b1e193617568" shape="rect">cudaMemcpyHostToDevice</a>, <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg18fa99055ee694244a270e4d5101e95b5653197602d3455a530db5a7edb1a253" shape="rect">cudaMemcpyDeviceToHost</a>, <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg18fa99055ee694244a270e4d5101e95b783338534304281650c6cb1363f5a00a" shape="rect">cudaMemcpyDeviceToDevice</a>, or <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg18fa99055ee694244a270e4d5101e95b715aff8fb2b8f4f1bb553fee802db57a" shape="rect">cudaMemcpyDefault</a>. Passing <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg18fa99055ee694244a270e4d5101e95b715aff8fb2b8f4f1bb553fee802db57a" shape="rect">cudaMemcpyDefault</a> is recommended, in which case the type of transfer is inferred from the pointer values. However, <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg18fa99055ee694244a270e4d5101e95b715aff8fb2b8f4f1bb553fee802db57a" shape="rect">cudaMemcpyDefault</a> is only allowed on systems that support unified virtual addressing.
+                              </p>
+                              <p class="p">The memory areas may not overlap. Calling <a class="xref" href="group__CUDART__MEMORY.html#group__CUDART__MEMORY_1g85073372f776b4c4d5f89f7124b7bf79" shape="rect" title="Copies data between host and device.">cudaMemcpyAsync()</a> with <tt class="ph tt code">dst</tt> and <tt class="ph tt code">src</tt> pointers that do not match the direction of the copy results in an undefined behavior.
+                              </p>
+                              <p class="p"><a class="xref" href="group__CUDART__MEMORY.html#group__CUDART__MEMORY_1g85073372f776b4c4d5f89f7124b7bf79" shape="rect" title="Copies data between host and device.">cudaMemcpyAsync()</a> is asynchronous with respect to the host, so the call may return before the copy is complete. The copy can optionally be
+                                 associated to a stream by passing a non-zero <tt class="ph tt code">stream</tt> argument. If <tt class="ph tt code">kind</tt> is <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg18fa99055ee694244a270e4d5101e95b1a03d03a676ea8ec51b9b1e193617568" shape="rect">cudaMemcpyHostToDevice</a> or <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg18fa99055ee694244a270e4d5101e95b5653197602d3455a530db5a7edb1a253" shape="rect">cudaMemcpyDeviceToHost</a> and the <tt class="ph tt code">stream</tt> is non-zero, the copy may overlap with operations in other streams.
+                              </p>
+                              <p class="p">The device version of this function only handles device to device copies and cannot be given local or shared pointers.</p>
+                              <p class="p"></p>
+                              <p class="p"></p>
+                              <p class="p">
+                                 </p>
+<div class="note note">
+<span class="notetitle">Note:</span><ul class="ul">
+                                       <li class="li">
+                                          <p class="p">Note that this function may also return error codes from previous, asynchronous launches. </p>
+                                       </li>
+                                       <li class="li">
+                                          <p class="p">This function exhibits  <a class="xref xmlonly" href="api-sync-behavior.html#api-sync-behavior__memcpy-async" shape="rect">asynchronous</a> behavior for most use cases. 
+                                          </p>
+                                       </li>
+                                       <li class="li">
+                                          <p class="p">This function uses standard  <a class="xref xmlonly" href="stream-sync-behavior.html#stream-sync-behavior__default-stream" shape="rect">default stream</a> semantics. 
+                                          </p>
+                                       </li>
+                                       <li class="li">
+                                          <p class="p">Note that this function may also return <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e0038ce7993a88ecf2c57b8102d55d997a18c" shape="rect">cudaErrorInitializationError</a>, <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e0038f5e52d1774934b77ba55d2aa2c063067" shape="rect">cudaErrorInsufficientDriver</a> or <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e0038e942e4cbbd2bef6e92e293253f055613" shape="rect">cudaErrorNoDevice</a> if this call tries to initialize internal CUDA RT state. 
+                                          </p>
+                                       </li>
+                                       <li class="li">
+                                          <p class="p">Note that as specified by <a class="xref" href="group__CUDART__STREAM.html#group__CUDART__STREAM_1g74aa9f4b1c2f12d994bf13876a5a2498" shape="rect" title="Add a callback to a compute stream.">cudaStreamAddCallback</a> no CUDA function may be called from callback. <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e003867b6095ab719b21659a400b553963eb3" shape="rect">cudaErrorNotPermitted</a> may, but is not guaranteed to, be returned as a diagnostic in such case. 
+                                          </p>
+                                       </li>
+                                       <li class="li">
+                                          <p class="p">Memory regions requested must be either entirely registered with CUDA, or in the case of host pageable transfers, not registered
+                                             at all. Memory regions spanning over allocations that are both registered and not registered with CUDA are not supported and
+                                             will return CUDA_ERROR_INVALID_VALUE.
+                                          </p>
+                                       </li>
+                                    </ul>
+                                 </div>
+                              
+                              <p class="p"></p>
+                              <p class="p apiDesc_subtitle"><strong class="ph b">See also:</strong></p>
+                              <p class="p see_subsection"><a class="xref" href="group__CUDART__MEMORY.html#group__CUDART__MEMORY_1gc263dbe6574220cc776b45438fc351e8" shape="rect" title="Copies data between host and device.">cudaMemcpy</a>, <a class="xref" href="group__CUDART__MEMORY.html#group__CUDART__MEMORY_1g3a58270f6775efe56c65ac47843e7cee" shape="rect" title="Copies data between host and device.">cudaMemcpy2D</a>, <a class="xref" href="group__CUDART__MEMORY.html#group__CUDART__MEMORY_1g9509226164aaa58baf0c5b8ed165df58" shape="rect" title="Copies data between host and device.">cudaMemcpy2DToArray</a>, <a class="xref" href="group__CUDART__MEMORY.html#group__CUDART__MEMORY_1g0f944b3fd3c81edad0a352cf22de24f0" shape="rect" title="Copies data between host and device.">cudaMemcpy2DFromArray</a>, <a class="xref" href="group__CUDART__MEMORY.html#group__CUDART__MEMORY_1gf111724f090f2a73d5302e03d6f82488" shape="rect" title="Copies data between host and device.">cudaMemcpy2DArrayToArray</a>, <a class="xref" href="group__CUDART__HIGHLEVEL.html#group__CUDART__HIGHLEVEL_1g4561bf9c99d91c92684a91a0bd356bfe" shape="rect" title="[C++ API] Copies data to the given symbol on the device">cudaMemcpyToSymbol</a>, <a class="xref" href="group__CUDART__HIGHLEVEL.html#group__CUDART__HIGHLEVEL_1g99db510d18d37fbb0f5c075a8caf3b5f" shape="rect" title="[C++ API] Copies data from the given symbol on the device">cudaMemcpyFromSymbol</a>, <a class="xref" href="group__CUDART__MEMORY.html#group__CUDART__MEMORY_1ge529b926e8fb574c2666a9a1d58b0dc1" shape="rect" title="Copies data between host and device.">cudaMemcpy2DAsync</a>, <a class="xref" href="group__CUDART__MEMORY.html#group__CUDART__MEMORY_1g217af4b9e2de79d9252418fc661e6a6a" shape="rect" title="Copies data between host and device.">cudaMemcpy2DToArrayAsync</a>, <a class="xref" href="group__CUDART__MEMORY.html#group__CUDART__MEMORY_1g1c81de45e9ed5e72008a8f28e706b599" shape="rect" title="Copies data between host and device.">cudaMemcpy2DFromArrayAsync</a>, <a class="xref" href="group__CUDART__HIGHLEVEL.html#group__CUDART__HIGHLEVEL_1gd00b41ade29161aafbf6ff8aee3d6eb5" shape="rect" title="[C++ API] Copies data to the given symbol on the device">cudaMemcpyToSymbolAsync</a>, <a class="xref" href="group__CUDART__HIGHLEVEL.html#group__CUDART__HIGHLEVEL_1g2d9f7a440f1e522555dfe994245a5946" shape="rect" title="[C++ API] Copies data from the given symbol on the device">cudaMemcpyFromSymbolAsync</a>, <a class="xref" href="../cuda-driver-api/group__CUDA__MEM.html#group__CUDA__MEM_1g5f26aaf5582ade791e5688727a178d78" shape="rect" target="_blank">cuMemcpyAsync</a>, <a class="xref" href="../cuda-driver-api/group__CUDA__MEM.html#group__CUDA__MEM_1g56f30236c7c5247f8e061b59d3268362" shape="rect" target="_blank">cuMemcpyDtoHAsync</a>, <a class="xref" href="../cuda-driver-api/group__CUDA__MEM.html#group__CUDA__MEM_1g1572263fe2597d7ba4f6964597a354a3" shape="rect" target="_blank">cuMemcpyHtoDAsync</a>, <a class="xref" href="../cuda-driver-api/group__CUDA__MEM.html#group__CUDA__MEM_1g39ea09ba682b8eccc9c3e0c04319b5c8" shape="rect" target="_blank">cuMemcpyDtoDAsync</a></p>
+                              <p class="p"></p>
+                           </div>
+                        </dd>
+                        </dl>
+                  </div>
+               </div>
+               
+               
+            </article>
+            <footer id="footer"><img src="../common/formatting/NVIDIA-LogoBlack.svg"/><div>
+<a href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/" target="_blank">Privacy Policy</a> |
+                  <a href="https://www.nvidia.com/en-us/privacy-center/" target="_blank">Manage My Privacy</a> |
+                  <a href="https://www.nvidia.com/en-us/preferences/email-preferences/" target="_blank">Do Not Sell or Share My Data</a> |
+                  <a href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/" target="_blank">Terms of Service</a> |
+                  <a href="https://www.nvidia.com/en-us/about-nvidia/accessibility/" target="_blank">Accessibility</a> |
+                  <a href="https://www.nvidia.com/en-us/about-nvidia/company-policies/" target="_blank">Corporate Policies</a> |
+                  <a href="https://www.nvidia.com/en-us/product-security/" target="_blank">Product Security</a> |
+                  <a href="https://www.nvidia.com/en-us/contact/" target="_blank">Contact</a>
+</div>
+               <div class="copyright">Copyright ©2007-2024 NVIDIA Corporation</div>
+            </footer>
+         </div>
+      </div>
+      
+      
+      
+      
+
+
+</body></html>

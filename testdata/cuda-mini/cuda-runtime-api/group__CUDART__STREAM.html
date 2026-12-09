@@ -1,0 +1,401 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en-us" xml:lang="en-us"><head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+      <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+      <meta name="copyright" content="(C) Copyright 2005"/>
+      <meta name="DC.rights.owner" content="(C) Copyright 2005"/>
+      <meta name="DC.Type" content="cppModule"/>
+      <meta name="DC.Title" content="Stream Management"/>
+      <meta name="abstract" content=""/>
+      <meta name="description" content=""/>
+      <meta name="DC.Format" content="XHTML"/>
+      <meta name="DC.Identifier" content="group__CUDART__STREAM"/>
+      
+      
+      <title>CUDA Runtime API :: CUDA Toolkit Documentation</title>
+      <!--[if lt IE 9]>
+      <script src="../common/formatting/html5shiv-printshiv.min.js"></script>
+      <![endif]-->
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      <link rel="canonical" href="https://docs.nvidia.com/cuda/cuda-runtime-api/index.html"/>
+      
+   </head>
+   <body>
+      
+      <header id="header"><span id="company">NVIDIA</span><span id="site-title">CUDA Toolkit Documentation</span><form id="search" method="get" action="search">
+            <input type="text" name="search-text"/><fieldset id="search-location">
+               <legend>Search In:</legend>
+               <label><input type="radio" name="search-type" value="site"/>Entire Site</label>
+               <label><input type="radio" name="search-type" value="document"/>Just This Document</label>
+</fieldset>
+            <button type="reset">clear search</button>
+            <button id="submit" type="submit">search</button>
+</form>
+      </header>
+      <div id="site-content">
+         
+         <div id="resize-nav"></div>
+         
+         
+         <div id="contents-container">
+            <div id="breadcrumbs-container">
+               <div id="breadcrumbs">
+<a href="group__CUDART__ERROR.html" shape="rect">&lt; Previous</a> | <a href="group__CUDART__EVENT.html" shape="rect">Next &gt;</a>
+</div>
+               <div id="release-info">CUDA Runtime API
+                  (<a href="../pdf/CUDA_Runtime_API.pdf">PDF</a>)
+                  -
+                   
+                  
+                  
+                  v12.6.0
+                  (<a href="https://developer.nvidia.com/cuda-toolkit-archive">older</a>)
+                  -
+                  Last updated August 1, 2024
+                  -
+                  <a href="mailto:CUDAIssues@nvidia.com?subject=CUDA%20Toolkit%20Documentation%20Feedback:%20CUDA%20Runtime%20API">Send Feedback</a>
+</div>
+            </div>
+            <article id="contents">
+               <div class="topic reference apiRef apiPackage cppModule" id="group__CUDART__STREAM">
+<a name="group__CUDART__STREAM" shape="rect">
+                     <!-- --></a><h2 class="topictitle2 cppModule">6.5. Stream Management</h2>
+                  <div class="section">
+                     <p>This section describes the stream management functions of the CUDA runtime application programming interface. </p>
+                  </div>
+                  <h3 class="fake_sectiontitle member_header">Typedefs</h3>
+                  <dl class="members"><dt>
+<span class="member_type">typedef 
+                           void(CUDART_CB*
+                            </span><span class="member_name"><a href="#group__CUDART__STREAM_1g11c9452045db759adb77a40d7c98f648" shape="rect">cudaStreamCallback_t</a> )(  cudaStream_t<span> </span><span class="keyword keyword apiItemName">stream</span>, <span> </span><span class="keyword keyword apiItemName">cudaError_t status</span>,  void*
+                           <span> </span><span class="keyword keyword apiItemName">userData</span> ) </span>
+</dt>
+                     <dd class="shortdesc">
+<span></span><span class="desc"></span>
+</dd>
+                  </dl>
+                  <h3 class="fake_sectiontitle member_header">Functions</h3>
+                  <dl class="members"><dt>
+<span class="member_type"><span class="keyword keyword apiItemName">__host__</span>
+                           ​<a href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gf599e5b8b829ce7db0f5216928f6ecb6" shape="rect" title="">cudaError_t</a> </span><span class="member_name"><a href="#group__CUDART__STREAM_1g74aa9f4b1c2f12d994bf13876a5a2498" shape="rect">cudaStreamAddCallback</a> (  <a href="group__CUDART__TYPES.html#group__CUDART__TYPES_1ge15d9c8b7a240312b533d6122558085a" shape="rect" title="">cudaStream_t</a><span> </span><span class="keyword keyword apiItemName">stream</span>, <a href="group__CUDART__STREAM.html#group__CUDART__STREAM_1g11c9452045db759adb77a40d7c98f648" shape="rect" title="">cudaStreamCallback_t</a><span> </span><span class="keyword keyword apiItemName">callback</span>, void*<span> </span><span class="keyword keyword apiItemName">userData</span>, unsigned int <span> </span><span class="keyword keyword apiItemName">flags</span> ) </span>
+</dt>
+                     <dd class="shortdesc">
+<span></span><span class="desc">Add a callback to a compute stream. </span>
+</dd>
+                     <dt>
+<span class="member_type"><span class="keyword keyword apiItemName">__host__</span>
+                           ​<a href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gf599e5b8b829ce7db0f5216928f6ecb6" shape="rect" title="">cudaError_t</a> </span><span class="member_name"><a href="#group__CUDART__STREAM_1g6a3c4b819e6a994c26d0c4824a4c80da" shape="rect">cudaStreamCreate</a> (  <a href="group__CUDART__TYPES.html#group__CUDART__TYPES_1ge15d9c8b7a240312b533d6122558085a" shape="rect" title="">cudaStream_t</a>*<span> </span><span class="keyword keyword apiItemName">pStream</span> ) </span>
+</dt>
+                     <dd class="shortdesc">
+<span></span><span class="desc">Create an asynchronous stream. </span>
+</dd>
+                     <dt>
+<span class="member_type"><span class="keyword keyword apiItemName">__host__</span>
+                           ​<a href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gf599e5b8b829ce7db0f5216928f6ecb6" shape="rect" title="">cudaError_t</a> </span><span class="member_name"><a href="#group__CUDART__STREAM_1ge2be9e9858849bf62ba4a8b66d1c3540" shape="rect">cudaStreamCreateWithPriority</a> (  <a href="group__CUDART__TYPES.html#group__CUDART__TYPES_1ge15d9c8b7a240312b533d6122558085a" shape="rect" title="">cudaStream_t</a>*<span> </span><span class="keyword keyword apiItemName">pStream</span>, unsigned int <span> </span><span class="keyword keyword apiItemName">flags</span>, int <span> </span><span class="keyword keyword apiItemName">priority</span> ) </span>
+</dt>
+                     <dd class="shortdesc">
+<span></span><span class="desc">Create an asynchronous stream with the specified priority. </span>
+</dd>
+                     </dl>
+                  <div class="description">
+                     <h3 class="sectiontitle">Typedefs</h3>
+                     <dl class="description"><dt class="description">
+<a id="group__CUDART__STREAM_1g11c9452045db759adb77a40d7c98f648" name="group__CUDART__STREAM_1g11c9452045db759adb77a40d7c98f648" shape="rect">
+                              <!-- --></a><span>
+                              void(CUDART_CB*
+                              cudaStreamCallback_t )(  cudaStream_t<span> </span><span class="keyword keyword apiItemName">stream</span>, <span> </span><span class="keyword keyword apiItemName">cudaError_t status</span>,  void*
+                              <span> </span><span class="keyword keyword apiItemName">userData</span> ) </span>
+</dt>
+                        <dd class="description">
+                           <div class="section">
+                              <p> Type of stream callback functions. 
+                                 
+                              </p>
+                           </div>
+                        </dd>
+                        <div class="section">
+                           <h6 class="parameter_header">
+                              Parameters
+                              
+                           </h6>
+                           <dl class="table-display-params">
+                              <dt><tt class="code"><span class="keyword keyword apiItemName">stream</span></tt></dt>
+                              <dd>The stream as passed to <a class="xref" href="group__CUDART__STREAM.html#group__CUDART__STREAM_1g74aa9f4b1c2f12d994bf13876a5a2498" shape="rect" title="Add a callback to a compute stream.">cudaStreamAddCallback</a>, may be NULL. 
+                              </dd>
+                              <dt><tt class="code"><span class="keyword keyword apiItemName">cudaError_t status</span></tt></dt>
+                              <dd></dd>
+                              <dt><tt class="code"><span class="keyword keyword apiItemName">userData</span></tt></dt>
+                              <dd>User parameter provided at registration. </dd>
+                           </dl>
+                        </div>
+                     </dl>
+                  </div>
+                  <div class="description">
+                     <h3 class="sectiontitle">Functions</h3>
+                     <dl class="description"><dt class="description">
+<a id="group__CUDART__STREAM_1g74aa9f4b1c2f12d994bf13876a5a2498" name="group__CUDART__STREAM_1g74aa9f4b1c2f12d994bf13876a5a2498" shape="rect">
+                              <!-- --></a><span><span class="keyword keyword apiItemName">__host__</span>
+                              ​<a href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gf599e5b8b829ce7db0f5216928f6ecb6" shape="rect" title="">cudaError_t</a> cudaStreamAddCallback (  <a href="group__CUDART__TYPES.html#group__CUDART__TYPES_1ge15d9c8b7a240312b533d6122558085a" shape="rect" title="">cudaStream_t</a><span> </span><span class="keyword keyword apiItemName">stream</span>, <a href="group__CUDART__STREAM.html#group__CUDART__STREAM_1g11c9452045db759adb77a40d7c98f648" shape="rect" title="">cudaStreamCallback_t</a><span> </span><span class="keyword keyword apiItemName">callback</span>, void*<span> </span><span class="keyword keyword apiItemName">userData</span>, unsigned int <span> </span><span class="keyword keyword apiItemName">flags</span> ) </span>
+</dt>
+                        <dd class="description">
+                           <div class="section">Add a callback to a compute stream. </div>
+                           <div class="section">
+                              <h6 class="parameter_header">
+                                 Parameters
+                                 
+                              </h6>
+                              <dl class="table-display-params">
+                                 <dt><tt class="code"><span class="keyword keyword apiItemName">stream</span></tt></dt>
+                                 <dd>- Stream to add callback to </dd>
+                                 <dt><tt class="code"><span class="keyword keyword apiItemName">callback</span></tt></dt>
+                                 <dd>- The function to call once preceding stream operations are complete </dd>
+                                 <dt><tt class="code"><span class="keyword keyword apiItemName">userData</span></tt></dt>
+                                 <dd>- User specified data to be passed to the callback function </dd>
+                                 <dt><tt class="code"><span class="keyword keyword apiItemName">flags</span></tt></dt>
+                                 <dd>- Reserved for future use, must be 0</dd>
+                              </dl>
+                           </div>
+                           <div class="section">
+                              <h6 class="return_header">Returns</h6>
+                              <p class="return"><a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e0038e355f04607d824883b4a50662830d591" shape="rect">cudaSuccess</a>, <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e0038c4673247aee4d1ab8d07871f376e0273" shape="rect">cudaErrorInvalidResourceHandle</a>, <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e00383e8aef5398ee38e28ed41e357b48917c" shape="rect">cudaErrorInvalidValue</a>, <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e0038d846fd9f2e8ba5e2fb4f1695b7ab6164" shape="rect">cudaErrorNotSupported</a></p>
+                           </div>
+                           <div class="section">
+                              <h6 class="description_header">Description</h6>
+                              <p>
+                                 </p>
+<div class="note note">
+<span class="notetitle">Note:</span><p class="p">This function is slated for eventual deprecation and removal. If you do not require the callback to execute in case of a device
+                                       error, consider using <a class="xref" href="group__CUDART__EXECUTION.html#group__CUDART__EXECUTION_1g05841eaa5f90f27124241baafb3e856f" shape="rect" title="Enqueues a host function call in a stream.">cudaLaunchHostFunc</a>. Additionally, this function is not supported with <a class="xref" href="group__CUDART__STREAM.html#group__CUDART__STREAM_1g793d7d4e474388ddfda531603dc34aa3" shape="rect" title="Begins graph capture on a stream.">cudaStreamBeginCapture</a> and <a class="xref" href="group__CUDART__STREAM.html#group__CUDART__STREAM_1gf5a0efebc818054ceecd1e3e5e76d93e" shape="rect" title="Ends capture on a stream, returning the captured graph.">cudaStreamEndCapture</a>, unlike <a class="xref" href="group__CUDART__EXECUTION.html#group__CUDART__EXECUTION_1g05841eaa5f90f27124241baafb3e856f" shape="rect" title="Enqueues a host function call in a stream.">cudaLaunchHostFunc</a>.
+                                    </p>
+                                 </div>
+                              
+                              <p class="p">
+                                 Adds a callback to be called on the host after all currently enqueued items in the stream have completed. For each cudaStreamAddCallback
+                                 call, a callback will be executed exactly once. The callback will block later work in the stream until it is finished.
+                              </p>
+                              <p class="p">The callback may be passed <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e0038e355f04607d824883b4a50662830d591" shape="rect">cudaSuccess</a> or an error code. In the event of a device error, all subsequently executed callbacks will receive an appropriate <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gf599e5b8b829ce7db0f5216928f6ecb6" shape="rect">cudaError_t</a>.
+                              </p>
+                              <p class="p">Callbacks must not make any CUDA API calls. Attempting to use CUDA APIs may result in <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e003867b6095ab719b21659a400b553963eb3" shape="rect">cudaErrorNotPermitted</a>. Callbacks must not perform any synchronization that may depend on outstanding device work or other callbacks that are not
+                                 mandated to run earlier. Callbacks without a mandated order (in independent streams) execute in undefined order and may be
+                                 serialized.
+                              </p>
+                              <p class="p">For the purposes of Unified Memory, callback execution makes a number of guarantees: 
+                                 </p>
+<ul class="ul">
+                                    <li class="li">
+                                       <p class="p">The callback stream is considered idle for the duration of the callback. Thus, for example, a callback may always use memory
+                                          attached to the callback stream. 
+                                       </p>
+                                    </li>
+                                    <li class="li">
+                                       <p class="p">The start of execution of a callback has the same effect as synchronizing an event recorded in the same stream immediately
+                                          prior to the callback. It thus synchronizes streams which have been &#34;joined&#34; prior to the callback. 
+                                       </p>
+                                    </li>
+                                    <li class="li">
+                                       <p class="p">Adding device work to any stream does not have the effect of making the stream active until all preceding callbacks have executed.
+                                          Thus, for example, a callback might use global attached memory even if work has been added to another stream, if it has been
+                                          properly ordered with an event. 
+                                       </p>
+                                    </li>
+                                    <li class="li">
+                                       <p class="p">Completion of a callback does not cause a stream to become active except as described above. The callback stream will remain
+                                          idle if no device work follows the callback, and will remain idle across consecutive callbacks without device work in between.
+                                          Thus, for example, stream synchronization can be done by signaling from a callback at the end of the stream. 
+                                       </p>
+                                    </li>
+                                 </ul>
+                              
+                              <p class="p"></p>
+                              <p class="p"></p>
+                              <p class="p">
+                                 </p>
+<div class="note note">
+<span class="notetitle">Note:</span><ul class="ul">
+                                       <li class="li">
+                                          <p class="p">This function uses standard  <a class="xref xmlonly" href="stream-sync-behavior.html#stream-sync-behavior__default-stream" shape="rect">default stream</a> semantics. 
+                                          </p>
+                                       </li>
+                                       <li class="li">
+                                          <p class="p">Note that this function may also return error codes from previous, asynchronous launches. </p>
+                                       </li>
+                                       <li class="li">
+                                          <p class="p">Note that this function may also return <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e0038ce7993a88ecf2c57b8102d55d997a18c" shape="rect">cudaErrorInitializationError</a>, <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e0038f5e52d1774934b77ba55d2aa2c063067" shape="rect">cudaErrorInsufficientDriver</a> or <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e0038e942e4cbbd2bef6e92e293253f055613" shape="rect">cudaErrorNoDevice</a> if this call tries to initialize internal CUDA RT state. 
+                                          </p>
+                                       </li>
+                                       <li class="li">
+                                          <p class="p">Note that as specified by <a class="xref" href="group__CUDART__STREAM.html#group__CUDART__STREAM_1g74aa9f4b1c2f12d994bf13876a5a2498" shape="rect" title="Add a callback to a compute stream.">cudaStreamAddCallback</a> no CUDA function may be called from callback. <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e003867b6095ab719b21659a400b553963eb3" shape="rect">cudaErrorNotPermitted</a> may, but is not guaranteed to, be returned as a diagnostic in such case.
+                                          </p>
+                                       </li>
+                                    </ul>
+                                 </div>
+                              
+                              <p class="p"></p>
+                              <p class="p apiDesc_subtitle"><strong class="ph b">See also:</strong></p>
+                              <p class="p see_subsection"><a class="xref" href="group__CUDART__STREAM.html#group__CUDART__STREAM_1g6a3c4b819e6a994c26d0c4824a4c80da" shape="rect" title="Create an asynchronous stream.">cudaStreamCreate</a>, <a class="xref" href="group__CUDART__STREAM.html#group__CUDART__STREAM_1gb1e32aff9f59119e4d0a9858991c4ad3" shape="rect" title="Create an asynchronous stream.">cudaStreamCreateWithFlags</a>, <a class="xref" href="group__CUDART__STREAM.html#group__CUDART__STREAM_1g2021adeb17905c7ec2a3c1bf125c5435" shape="rect" title="Queries an asynchronous stream for completion status.">cudaStreamQuery</a>, <a class="xref" href="group__CUDART__STREAM.html#group__CUDART__STREAM_1g82b5784f674c17c6df64affe618bf45e" shape="rect" title="Waits for stream tasks to complete.">cudaStreamSynchronize</a>, <a class="xref" href="group__CUDART__STREAM.html#group__CUDART__STREAM_1g7840e3984799941a61839de40413d1d9" shape="rect" title="Make a compute stream wait on an event.">cudaStreamWaitEvent</a>, <a class="xref" href="group__CUDART__STREAM.html#group__CUDART__STREAM_1gfda584f1788ca983cb21c5f4d2033a62" shape="rect" title="Destroys and cleans up an asynchronous stream.">cudaStreamDestroy</a>, <a class="xref" href="group__CUDART__HIGHLEVEL.html#group__CUDART__HIGHLEVEL_1gcf6b9b1019e73c5bc2b39b39fe90816e" shape="rect" title="Allocates memory that will be automatically managed by the Unified Memory system.">cudaMallocManaged</a>, <a class="xref" href="group__CUDART__HIGHLEVEL.html#group__CUDART__HIGHLEVEL_1g496353d630c29c44a2e33f531a3944d1" shape="rect" title="Attach memory to a stream asynchronously.">cudaStreamAttachMemAsync</a>, <a class="xref" href="group__CUDART__EXECUTION.html#group__CUDART__EXECUTION_1g05841eaa5f90f27124241baafb3e856f" shape="rect" title="Enqueues a host function call in a stream.">cudaLaunchHostFunc</a>, <a class="xref" href="../cuda-driver-api/group__CUDA__STREAM.html#group__CUDA__STREAM_1g613d97a277d7640f4cb1c03bd51c2483" shape="rect" target="_blank">cuStreamAddCallback</a></p>
+                              <p class="p"></p>
+                           </div>
+                        </dd>
+                        <dt class="description">
+<a id="group__CUDART__STREAM_1g6a3c4b819e6a994c26d0c4824a4c80da" name="group__CUDART__STREAM_1g6a3c4b819e6a994c26d0c4824a4c80da" shape="rect">
+                              <!-- --></a><span><span class="keyword keyword apiItemName">__host__</span>
+                              ​<a href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gf599e5b8b829ce7db0f5216928f6ecb6" shape="rect" title="">cudaError_t</a> cudaStreamCreate (  <a href="group__CUDART__TYPES.html#group__CUDART__TYPES_1ge15d9c8b7a240312b533d6122558085a" shape="rect" title="">cudaStream_t</a>*<span> </span><span class="keyword keyword apiItemName">pStream</span> ) </span>
+</dt>
+                        <dd class="description">
+                           <div class="section">Create an asynchronous stream. </div>
+                           <div class="section">
+                              <h6 class="parameter_header">
+                                 Parameters
+                                 
+                              </h6>
+                              <dl class="table-display-params">
+                                 <dt><tt class="code"><span class="keyword keyword apiItemName">pStream</span></tt></dt>
+                                 <dd>- Pointer to new stream identifier</dd>
+                              </dl>
+                           </div>
+                           <div class="section">
+                              <h6 class="return_header">Returns</h6>
+                              <p class="return"><a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e0038e355f04607d824883b4a50662830d591" shape="rect">cudaSuccess</a>, <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e00383e8aef5398ee38e28ed41e357b48917c" shape="rect">cudaErrorInvalidValue</a></p>
+                           </div>
+                           <div class="section">
+                              <h6 class="description_header">Description</h6>
+                              <p>Creates a new asynchronous stream on the context that is current to the calling host thread. If no context is current to the
+                                 calling host thread, then the primary context for a device is selected, made current to the calling thread, and initialized
+                                 before creating a stream on it.
+                              </p>
+                              <p class="p"></p>
+                              <p class="p"></p>
+                              <p class="p">
+                                 </p>
+<div class="note note">
+<span class="notetitle">Note:</span><ul class="ul">
+                                       <li class="li">
+                                          <p class="p">Note that this function may also return error codes from previous, asynchronous launches. </p>
+                                       </li>
+                                       <li class="li">
+                                          <p class="p">Note that this function may also return <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e0038ce7993a88ecf2c57b8102d55d997a18c" shape="rect">cudaErrorInitializationError</a>, <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e0038f5e52d1774934b77ba55d2aa2c063067" shape="rect">cudaErrorInsufficientDriver</a> or <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e0038e942e4cbbd2bef6e92e293253f055613" shape="rect">cudaErrorNoDevice</a> if this call tries to initialize internal CUDA RT state. 
+                                          </p>
+                                       </li>
+                                       <li class="li">
+                                          <p class="p">Note that as specified by <a class="xref" href="group__CUDART__STREAM.html#group__CUDART__STREAM_1g74aa9f4b1c2f12d994bf13876a5a2498" shape="rect" title="Add a callback to a compute stream.">cudaStreamAddCallback</a> no CUDA function may be called from callback. <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e003867b6095ab719b21659a400b553963eb3" shape="rect">cudaErrorNotPermitted</a> may, but is not guaranteed to, be returned as a diagnostic in such case.
+                                          </p>
+                                       </li>
+                                    </ul>
+                                 </div>
+                              
+                              <p class="p"></p>
+                              <p class="p apiDesc_subtitle"><strong class="ph b">See also:</strong></p>
+                              <p class="p see_subsection"><a class="xref" href="group__CUDART__STREAM.html#group__CUDART__STREAM_1ge2be9e9858849bf62ba4a8b66d1c3540" shape="rect" title="Create an asynchronous stream with the specified priority.">cudaStreamCreateWithPriority</a>, <a class="xref" href="group__CUDART__STREAM.html#group__CUDART__STREAM_1gb1e32aff9f59119e4d0a9858991c4ad3" shape="rect" title="Create an asynchronous stream.">cudaStreamCreateWithFlags</a>, <a class="xref" href="group__CUDART__STREAM.html#group__CUDART__STREAM_1g192bb727d15c4407c119747de7d198a6" shape="rect" title="Query the priority of a stream.">cudaStreamGetPriority</a>, <a class="xref" href="group__CUDART__STREAM.html#group__CUDART__STREAM_1ga7f311f88126d751b9a7d3302ad6d0f8" shape="rect" title="Query the flags of a stream.">cudaStreamGetFlags</a>, <a class="xref" href="group__CUDART__STREAM.html#group__CUDART__STREAM_1g2021adeb17905c7ec2a3c1bf125c5435" shape="rect" title="Queries an asynchronous stream for completion status.">cudaStreamQuery</a>, <a class="xref" href="group__CUDART__STREAM.html#group__CUDART__STREAM_1g82b5784f674c17c6df64affe618bf45e" shape="rect" title="Waits for stream tasks to complete.">cudaStreamSynchronize</a>, <a class="xref" href="group__CUDART__STREAM.html#group__CUDART__STREAM_1g7840e3984799941a61839de40413d1d9" shape="rect" title="Make a compute stream wait on an event.">cudaStreamWaitEvent</a>, <a class="xref" href="group__CUDART__STREAM.html#group__CUDART__STREAM_1g74aa9f4b1c2f12d994bf13876a5a2498" shape="rect" title="Add a callback to a compute stream.">cudaStreamAddCallback</a>, <a class="xref" href="group__CUDART__DEVICE.html#group__CUDART__DEVICE_1g159587909ffa0791bbe4b40187a4c6bb" shape="rect" title="Set device to be used for GPU executions.">cudaSetDevice</a>, <a class="xref" href="group__CUDART__STREAM.html#group__CUDART__STREAM_1gfda584f1788ca983cb21c5f4d2033a62" shape="rect" title="Destroys and cleans up an asynchronous stream.">cudaStreamDestroy</a>, <a class="xref" href="../cuda-driver-api/group__CUDA__STREAM.html#group__CUDA__STREAM_1ga581f0c5833e21ded8b5a56594e243f4" shape="rect" target="_blank">cuStreamCreate</a></p>
+                              <p class="p"></p>
+                           </div>
+                        </dd>
+                        <dt class="description">
+<a id="group__CUDART__STREAM_1ge2be9e9858849bf62ba4a8b66d1c3540" name="group__CUDART__STREAM_1ge2be9e9858849bf62ba4a8b66d1c3540" shape="rect">
+                              <!-- --></a><span><span class="keyword keyword apiItemName">__host__</span>
+                              ​<a href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gf599e5b8b829ce7db0f5216928f6ecb6" shape="rect" title="">cudaError_t</a> cudaStreamCreateWithPriority (  <a href="group__CUDART__TYPES.html#group__CUDART__TYPES_1ge15d9c8b7a240312b533d6122558085a" shape="rect" title="">cudaStream_t</a>*<span> </span><span class="keyword keyword apiItemName">pStream</span>, unsigned int <span> </span><span class="keyword keyword apiItemName">flags</span>, int <span> </span><span class="keyword keyword apiItemName">priority</span> ) </span>
+</dt>
+                        <dd class="description">
+                           <div class="section">Create an asynchronous stream with the specified priority. </div>
+                           <div class="section">
+                              <h6 class="parameter_header">
+                                 Parameters
+                                 
+                              </h6>
+                              <dl class="table-display-params">
+                                 <dt><tt class="code"><span class="keyword keyword apiItemName">pStream</span></tt></dt>
+                                 <dd>- Pointer to new stream identifier </dd>
+                                 <dt><tt class="code"><span class="keyword keyword apiItemName">flags</span></tt></dt>
+                                 <dd>- Flags for stream creation. See <a class="xref" href="group__CUDART__STREAM.html#group__CUDART__STREAM_1gb1e32aff9f59119e4d0a9858991c4ad3" shape="rect" title="Create an asynchronous stream.">cudaStreamCreateWithFlags</a> for a list of valid flags that can be passed 
+                                 </dd>
+                                 <dt><tt class="code"><span class="keyword keyword apiItemName">priority</span></tt></dt>
+                                 <dd>- Priority of the stream. Lower numbers represent higher priorities. See <a class="xref" href="group__CUDART__DEVICE.html#group__CUDART__DEVICE_1gfdb79818f7c0ee7bc585648c91770275" shape="rect" title="Returns numerical values that correspond to the least and greatest stream priorities.">cudaDeviceGetStreamPriorityRange</a> for more information about the meaningful stream priorities that can be passed.
+                                 </dd>
+                              </dl>
+                           </div>
+                           <div class="section">
+                              <h6 class="return_header">Returns</h6>
+                              <p class="return"><a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e0038e355f04607d824883b4a50662830d591" shape="rect">cudaSuccess</a>, <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e00383e8aef5398ee38e28ed41e357b48917c" shape="rect">cudaErrorInvalidValue</a></p>
+                           </div>
+                           <div class="section">
+                              <h6 class="description_header">Description</h6>
+                              <p>Creates a stream with the specified priority and returns a handle in <tt class="ph tt code">pStream</tt>. The stream is created on the context that is current to the calling host thread. If no context is current to the calling
+                                 host thread, then the primary context for a device is selected, made current to the calling thread, and initialized before
+                                 creating a stream on it. This affects the scheduling priority of work in the stream. Priorities provide a hint to preferentially
+                                 run work with higher priority when possible, but do not preempt already-running work or provide any other functional guarantee
+                                 on execution order.
+                              </p>
+                              <p class="p"><tt class="ph tt code">priority</tt> follows a convention where lower numbers represent higher priorities. &#39;0&#39; represents default priority. The range of meaningful
+                                 numerical priorities can be queried using <a class="xref" href="group__CUDART__DEVICE.html#group__CUDART__DEVICE_1gfdb79818f7c0ee7bc585648c91770275" shape="rect" title="Returns numerical values that correspond to the least and greatest stream priorities.">cudaDeviceGetStreamPriorityRange</a>. If the specified priority is outside the numerical range returned by <a class="xref" href="group__CUDART__DEVICE.html#group__CUDART__DEVICE_1gfdb79818f7c0ee7bc585648c91770275" shape="rect" title="Returns numerical values that correspond to the least and greatest stream priorities.">cudaDeviceGetStreamPriorityRange</a>, it will automatically be clamped to the lowest or the highest number in the range.
+                              </p>
+                              <p class="p"></p>
+                              <p class="p"></p>
+                              <p class="p">
+                                 </p>
+<div class="note note">
+<span class="notetitle">Note:</span><ul class="ul">
+                                       <li class="li">
+                                          <p class="p">Note that this function may also return error codes from previous, asynchronous launches. </p>
+                                       </li>
+                                       <li class="li">
+                                          <p class="p">Note that this function may also return <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e0038ce7993a88ecf2c57b8102d55d997a18c" shape="rect">cudaErrorInitializationError</a>, <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e0038f5e52d1774934b77ba55d2aa2c063067" shape="rect">cudaErrorInsufficientDriver</a> or <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e0038e942e4cbbd2bef6e92e293253f055613" shape="rect">cudaErrorNoDevice</a> if this call tries to initialize internal CUDA RT state. 
+                                          </p>
+                                       </li>
+                                       <li class="li">
+                                          <p class="p">Note that as specified by <a class="xref" href="group__CUDART__STREAM.html#group__CUDART__STREAM_1g74aa9f4b1c2f12d994bf13876a5a2498" shape="rect" title="Add a callback to a compute stream.">cudaStreamAddCallback</a> no CUDA function may be called from callback. <a class="xref" href="group__CUDART__TYPES.html#group__CUDART__TYPES_1gg3f51e3575c2178246db0a94a430e003867b6095ab719b21659a400b553963eb3" shape="rect">cudaErrorNotPermitted</a> may, but is not guaranteed to, be returned as a diagnostic in such case.
+                                          </p>
+                                       </li>
+                                       <li class="li">
+                                          <p class="p">Stream priorities are supported only on GPUs with compute capability 3.5 or higher.</p>
+                                       </li>
+                                       <li class="li">
+                                          <p class="p">In the current implementation, only compute kernels launched in priority streams are affected by the stream&#39;s priority. Stream
+                                             priorities have no effect on host-to-device and device-to-host memory operations.
+                                          </p>
+                                       </li>
+                                    </ul>
+                                 </div>
+                              
+                              <p class="p"></p>
+                              <p class="p apiDesc_subtitle"><strong class="ph b">See also:</strong></p>
+                              <p class="p see_subsection"><a class="xref" href="group__CUDART__STREAM.html#group__CUDART__STREAM_1g6a3c4b819e6a994c26d0c4824a4c80da" shape="rect" title="Create an asynchronous stream.">cudaStreamCreate</a>, <a class="xref" href="group__CUDART__STREAM.html#group__CUDART__STREAM_1gb1e32aff9f59119e4d0a9858991c4ad3" shape="rect" title="Create an asynchronous stream.">cudaStreamCreateWithFlags</a>, <a class="xref" href="group__CUDART__DEVICE.html#group__CUDART__DEVICE_1gfdb79818f7c0ee7bc585648c91770275" shape="rect" title="Returns numerical values that correspond to the least and greatest stream priorities.">cudaDeviceGetStreamPriorityRange</a>, <a class="xref" href="group__CUDART__STREAM.html#group__CUDART__STREAM_1g192bb727d15c4407c119747de7d198a6" shape="rect" title="Query the priority of a stream.">cudaStreamGetPriority</a>, <a class="xref" href="group__CUDART__STREAM.html#group__CUDART__STREAM_1g2021adeb17905c7ec2a3c1bf125c5435" shape="rect" title="Queries an asynchronous stream for completion status.">cudaStreamQuery</a>, <a class="xref" href="group__CUDART__STREAM.html#group__CUDART__STREAM_1g7840e3984799941a61839de40413d1d9" shape="rect" title="Make a compute stream wait on an event.">cudaStreamWaitEvent</a>, <a class="xref" href="group__CUDART__STREAM.html#group__CUDART__STREAM_1g74aa9f4b1c2f12d994bf13876a5a2498" shape="rect" title="Add a callback to a compute stream.">cudaStreamAddCallback</a>, <a class="xref" href="group__CUDART__STREAM.html#group__CUDART__STREAM_1g82b5784f674c17c6df64affe618bf45e" shape="rect" title="Waits for stream tasks to complete.">cudaStreamSynchronize</a>, <a class="xref" href="group__CUDART__DEVICE.html#group__CUDART__DEVICE_1g159587909ffa0791bbe4b40187a4c6bb" shape="rect" title="Set device to be used for GPU executions.">cudaSetDevice</a>, <a class="xref" href="group__CUDART__STREAM.html#group__CUDART__STREAM_1gfda584f1788ca983cb21c5f4d2033a62" shape="rect" title="Destroys and cleans up an asynchronous stream.">cudaStreamDestroy</a>, <a class="xref" href="../cuda-driver-api/group__CUDA__STREAM.html#group__CUDA__STREAM_1g95c1a8c7c3dacb13091692dd9c7f7471" shape="rect" target="_blank">cuStreamCreateWithPriority</a></p>
+                              <p class="p"></p>
+                           </div>
+                        </dd>
+                        </dl>
+                  </div>
+               </div>
+               
+               
+            </article>
+            <footer id="footer"><img src="../common/formatting/NVIDIA-LogoBlack.svg"/><div>
+<a href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/" target="_blank">Privacy Policy</a> |
+                  <a href="https://www.nvidia.com/en-us/privacy-center/" target="_blank">Manage My Privacy</a> |
+                  <a href="https://www.nvidia.com/en-us/preferences/email-preferences/" target="_blank">Do Not Sell or Share My Data</a> |
+                  <a href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/" target="_blank">Terms of Service</a> |
+                  <a href="https://www.nvidia.com/en-us/about-nvidia/accessibility/" target="_blank">Accessibility</a> |
+                  <a href="https://www.nvidia.com/en-us/about-nvidia/company-policies/" target="_blank">Corporate Policies</a> |
+                  <a href="https://www.nvidia.com/en-us/product-security/" target="_blank">Product Security</a> |
+                  <a href="https://www.nvidia.com/en-us/contact/" target="_blank">Contact</a>
+</div>
+               <div class="copyright">Copyright ©2007-2024 NVIDIA Corporation</div>
+            </footer>
+         </div>
+      </div>
+      
+      
+      
+      
+
+
+</body></html>

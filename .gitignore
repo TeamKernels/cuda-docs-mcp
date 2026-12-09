@@ -1,0 +1,3 @@
+CUDA_12.6.0_docs/
+dist/
+*.sqlite*

@@ -1,0 +1,28 @@
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-go@v5
+        with: { go-version-file: go.mod }
+      - run: go test ./...
+      - run: make build-all
+      - name: package
+        run: |
+          V=${GITHUB_REF_NAME}
+          mkdir -p out/l out/w
+          cp dist/cuda-docs-mcp-linux-amd64 out/l/cuda-docs-mcp
+          cp dist/cuda-docs-mcp-windows-amd64.exe out/w/cuda-docs-mcp.exe
+          for d in l w; do cp README.md out/$d/; [ -f LICENSE ] && cp LICENSE out/$d/ || true; done
+          tar -C out/l -czf cuda-docs-mcp_${V}_linux_amd64.tar.gz .
+          (cd out/w && zip -q ../../cuda-docs-mcp_${V}_windows_amd64.zip *)
+          sha256sum cuda-docs-mcp_${V}_* > SHA256SUMS
+      - run: gh release create "$GITHUB_REF_NAME" cuda-docs-mcp_* SHA256SUMS --generate-notes
+        env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }

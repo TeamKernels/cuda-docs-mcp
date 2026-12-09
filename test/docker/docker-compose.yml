@@ -1,0 +1,16 @@
+# e2e mirrors for CUDA_DOCS_DOCKER=1 tests: self-signed HTTPS :18443, HTTP :18080, basic auth :18444, squid proxy :13128
+# Needs test/docker/certs/{tls.crt,tls.key} (openssl req -x509 -nodes -newkey rsa:2048 -subj /CN=127.0.0.1 -days 30 ...) and .htpasswd (user "u", password "p").
+services:
+  nginx:
+    image: nginx:alpine
+    network_mode: host
+    volumes:
+      - ../../testdata/cuda-mini:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./certs:/certs:ro
+      - ./.htpasswd:/etc/nginx/.htpasswd:ro
+  squid:
+    image: ubuntu/squid
+    network_mode: host
+    volumes:
+      - ./squid.conf:/etc/squid/squid.conf:ro
