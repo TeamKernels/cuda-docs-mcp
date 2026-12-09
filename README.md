@@ -1,3 +1,5 @@
+<img src="logo.svg" alt="cuda-docs-mcp logo" width="96" align="left">
+
 # cuda-docs-mcp
 
 A single static executable that serves the CUDA Toolkit documentation to MCP clients (stdio). It indexes the docs into a local SQLite FTS5 database (BM25 plus a symbol table) and exposes 10 tools. No CGO, no runtime dependencies.
